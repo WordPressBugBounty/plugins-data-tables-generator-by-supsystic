@@ -6,24 +6,37 @@
             environment.translate('List your tables and read their data'),
             environment.translate('Ask questions about the numbers'),
             environment.translate('Find patterns and anomalies'),
-            environment.translate('Get a short summary of any table')
+            environment.translate('Get a short summary of any table'),
+            environment.translate('Create and edit pricing tables and WooCommerce product tables'),
+            environment.translate('Change the look: paging, search, fixed header, 5 designs, cell formats, merged cells, column widths, hidden rows and columns')
         ] %}
         {% set proItems = [
             environment.translate('Create tables from a plain description'),
             environment.translate('Edit rows, columns and single cells'),
             environment.translate('Change the settings of a table'),
             environment.translate('Import and export data'),
-            environment.translate('Duplicate or delete tables')
+            environment.translate('Duplicate or delete tables'),
+            environment.translate('Build charts from any range of a table'),
+            environment.translate('Add column filters: dropdowns, sliders, dates, a filter panel'),
+            environment.translate('Conditional formatting, tooltips and collapsible rows'),
+            environment.translate('Monthly/yearly prices in pricing tables'),
+            environment.translate('105 more designs, fonts and export buttons')
         ] %}
         {% set prompts = [
             {'pro': false, 'text': environment.translate('List all my tables.')},
             {'pro': false, 'text': environment.translate('Which product in the Price list has the highest price?')},
             {'pro': false, 'text': environment.translate('Summarise the Sales table in three sentences.')},
             {'pro': false, 'text': environment.translate('Are there any anomalies in the Orders table?')},
+            {'pro': false, 'text': environment.translate('Fix the header of the Sales table and show 25 rows per page.')},
+            {'pro': false, 'text': environment.translate('Make the header row bold and show the Price column as currency.')},
+            {'pro': false, 'text': environment.translate('Create a pricing table with Basic $9 and Pro $29 plans and give me the shortcode.')},
+            {'pro': true, 'text': environment.translate('Show negative numbers in the Profit column in red.')},
             {'pro': true, 'text': environment.translate('Create an Inventory table with Item, Quantity and Price, and add ten sample rows.')},
             {'pro': true, 'text': environment.translate('Add a Total Value column to the Inventory table and fill it in.')},
             {'pro': true, 'text': environment.translate('Raise all prices in the Price list by 5 percent.')},
-            {'pro': true, 'text': environment.translate('Import this CSV into a new table and name it Partners.')}
+            {'pro': true, 'text': environment.translate('Import this CSV into a new table and name it Partners.')},
+            {'pro': true, 'text': environment.translate('Make a column chart of the Sales table by month.')},
+            {'pro': true, 'text': environment.translate('Add a filter panel to the Products table with a Category dropdown and a price slider.')}
         ] %}
 
         <div class="supXs12">
@@ -32,7 +45,7 @@
                 <div class="stb-sc-hero-text">
                     <span class="stb-sc-eyebrow"><i class="fa fa-magic" aria-hidden="true"></i>{{ environment.translate('AI for your tables') }}</span>
                     <h2>{{ environment.translate('Talk to your tables in plain language') }}</h2>
-                    <p>{{ environment.translate('Connect your AI assistant to this site. Asking about your tables is free. With PRO the assistant also creates, edits and imports tables for you.') }}</p>
+                    <p>{{ environment.translate('Connect your AI assistant to this site. Asking about your tables and changing how they look is free. With PRO the assistant also creates, edits and imports tables, and builds charts and filters for you.') }}</p>
                     <div class="stb-sc-actions">
                         <a class="stb-sc-cta" href="{{ url }}" target="_blank" rel="noopener">{{ environment.translate('Get PRO') }}<i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                         <a class="stb-sc-link" href="{{ ai.guideUrl }}" target="_blank" rel="noopener">{{ environment.translate('Connect for free') }}<i class="fa fa-external-link" aria-hidden="true"></i></a>
@@ -83,7 +96,7 @@
                             <em class="stb-sc-source-badge">{{ environment.translate('Free, included') }}</em>
                         </div>
                     </div>
-                    <p>{{ environment.translate('Your assistant reads the tables and answers questions about them.') }}</p>
+                    <p>{{ environment.translate('Your assistant reads the tables, answers questions about them and changes how they look.') }}</p>
                     <ul class="stb-sc-checks">
                         {% for item in freeItems %}
                             <li>{{ item }}</li>

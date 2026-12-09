@@ -520,9 +520,6 @@ msgid ""
 "registration and login. Members Directory, activity, groups, messages."
 msgstr ""
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "پیام شما ارسال شده است, ما به زودی با شما تماس خواهیم گرفت."
-
 msgid "No detected"
 msgstr ""
 

@@ -164,9 +164,6 @@ msgstr "Диаграми"
 msgid "Get PRO"
 msgstr "Вземи PRO"
 
-msgid "Your message successfully send. We contact you soon."
-msgstr ""
-
 msgid "Undefined"
 msgstr ""
 

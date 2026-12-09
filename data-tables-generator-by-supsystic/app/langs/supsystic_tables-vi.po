@@ -2119,9 +2119,6 @@ msgstr ""
 "Bạn sẽ không thể cập nhật phiên bản chuyên nghiệp của mình với giấy phép đã "
 "hết hạn"
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "Tin nhắn của bạn đã gửi thành công. Chúng tôi liên lạc với bạn sớm."
-
 msgid "Your premium support is expired in %s days"
 msgstr "Hỗ trợ phí bảo hiểm của bạn đã hết hạn sau% s ngày"
 

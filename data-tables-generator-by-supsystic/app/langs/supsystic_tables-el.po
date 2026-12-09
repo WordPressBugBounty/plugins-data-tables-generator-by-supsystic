@@ -448,9 +448,6 @@ msgstr "Ιδιότητα μέλους by Supsystic"
 msgid "Create online membership community with custom user profiles, roles, FrontEnd registration and login. Members Directory, activity, groups, messages."
 msgstr "Δημιουργία κοινότητας μέλους με προσαρμοσμένα προφίλ χρηστών, ρόλους, εγγραφή FrontEnd και σύνδεση. Κατάλογος μελών, δραστηριότητα, ομάδες, μηνύματα."
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "Το μήνυμά σας στάλθηκε με επιτυχία. Θα επικοινωνήσουμε μαζί σας σύντομα."
-
 msgid "No detected"
 msgstr "Δεν εντοπίστηκαν"
 

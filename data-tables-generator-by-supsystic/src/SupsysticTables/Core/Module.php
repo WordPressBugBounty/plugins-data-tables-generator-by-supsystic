@@ -484,6 +484,8 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
       update_option($optionName, $currentVersion);
     }
 
+    $this->fixTables();
+
     $revision = [
       'current' => (int) $config->get('revision'),
       'installed' => (int) get_option($config->get('revision_key'), -1),
@@ -494,6 +496,59 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     }
 
     $this->makeDbUpdate($revision);
+  }
+
+  /**
+   * One-time repairs of the plugin's database tables (option supsystic_tbl_db_fixes), in the admin or cron only:
+   * - B138: tables made on a server with explicit_defaults_for_timestamp OFF (MySQL 5.7, MariaDB before 10.10) got
+   *   "ON UPDATE CURRENT_TIMESTAMP" on created_at, so every save changed the creation time. It is taken off; the
+   *   times already changed can not be brought back.
+   * - B135: tables of old installs in utf8 (3 bytes) go to utf8mb4 when WordPress itself uses it, the way WordPress
+   *   converts its own tables (maybe_convert_table_to_utf8mb4() converts only utf8 tables, never latin1 or others).
+   *   Tables of 50 MB and more stay as they are: the text that does not fit is kept as HTML entities instead
+   *   (SupsysticTables_Tables_Model_Tables::fitToColumn()).
+   */
+  private function fixTables()
+  {
+    if (!(is_admin() || wp_doing_cron())) {
+      return;
+    }
+    global $wpdb;
+    $dbPrefix = $this->getEnvironment()->getConfig()->get('db_prefix');
+    $prefix = $wpdb->prefix . $dbPrefix;
+
+    // B110: database tables made from now on print their values as text; the ones made before keep their output
+    if (get_option($dbPrefix . 'db_text_from_id', false) === false) {
+      $maxId = (int) $wpdb->get_var('SELECT MAX(id) FROM `' . esc_sql($prefix . 'tables') . '`');
+      add_option($dbPrefix . 'db_text_from_id', $maxId + 1);
+    }
+
+    $option = $dbPrefix . 'db_fixes';
+    if ((int) get_option($option, 0) >= 1) {
+      return;
+    }
+    update_option($option, 1);
+    $suppress = $wpdb->suppress_errors(true);
+
+    $tablesTable = $prefix . 'tables';
+    $create = $wpdb->get_row('SHOW CREATE TABLE `' . esc_sql($tablesTable) . '`', ARRAY_N);
+    if (is_array($create) && isset($create[1]) && preg_match('/`created_at`[^\n]*on update/i', $create[1])) {
+      $wpdb->query('ALTER TABLE `' . esc_sql($tablesTable) . '` MODIFY `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+    }
+
+    if ($wpdb->charset === 'utf8mb4') {
+      if (!function_exists('maybe_convert_table_to_utf8mb4')) {
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+      }
+      $tables = $wpdb->get_results($wpdb->prepare('SELECT TABLE_NAME AS name, DATA_LENGTH + INDEX_LENGTH AS size FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE %s', $wpdb->esc_like($prefix) . '%'));
+      foreach ((array) $tables as $table) {
+        if ((int) $table->size < 50 * MB_IN_BYTES && function_exists('maybe_convert_table_to_utf8mb4')) {
+          maybe_convert_table_to_utf8mb4($table->name);
+        }
+      }
+    }
+
+    $wpdb->suppress_errors($suppress);
   }
 
   private function makeDbUpdate($revision)

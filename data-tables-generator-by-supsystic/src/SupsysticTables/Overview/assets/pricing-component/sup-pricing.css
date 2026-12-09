@@ -1,0 +1,173 @@
+/*
+ * Supsystic pricing component (2026-12-02): the plugin price matrix of supsystic.com landings and /pricing/
+ * ([supsystic_pricing_table], theme functions.php) + the Bundle block (theme templates/shared/bundle-offer.php),
+ * as one standalone block for plugin Overview pages in wp-admin.
+ * Every class starts with "sup-pr", so nothing leaks into or out of wp-admin and other plugins.
+ * Fonts: Montserrat when the site has it, else the system stack; icons are inline SVG.
+ */
+.sup-pr,
+.sup-pr *,
+.sup-pr *::before,
+.sup-pr *::after { box-sizing: border-box; }
+.sup-pr :where(h2, h3, p, ul, li, div, span, a, button, dl, dt, dd) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: normal; text-transform: none; text-shadow: none; box-shadow: none; float: none; }
+.sup-pr :where(svg) { display: inline-block; vertical-align: middle; }
+
+.sup-pr {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1f2a44;
+  text-align: left;
+}
+
+/* ─── Heading ─── */
+.sup-pr .sup-pr-head { text-align: center; margin: 0 0 22px; }
+.sup-pr .sup-pr-eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 14px; font-size: 12px; line-height: 1; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #0d838d; }
+.sup-pr .sup-pr-eyebrow::before,
+.sup-pr .sup-pr-eyebrow::after { content: ""; flex: 0 0 48px; height: 2px; border-radius: 2px; }
+.sup-pr .sup-pr-eyebrow::before { background: linear-gradient(90deg, rgba(82, 186, 197, 0), #52bac5); }
+.sup-pr .sup-pr-eyebrow::after { background: linear-gradient(90deg, #52bac5, rgba(82, 186, 197, 0)); }
+.sup-pr .sup-pr-title { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -.025em; color: #1f2a44; margin: 0 0 10px; text-align: center; }
+.sup-pr .sup-pr-sub { font-size: 15px; line-height: 1.5; color: #6b7385; margin: 0; text-align: center; }
+
+/* ─── Licence switch ─── */
+.sup-pr .sup-pr-tabs { display: flex; justify-content: center; gap: 10px; margin: 0 auto; }
+.sup-pr .sup-pr-tab { appearance: none; -webkit-appearance: none; display: flex; align-items: center; gap: 14px; flex: 0 1 178px; min-width: 0; margin: 0; padding: 10px 16px; background: #fff; border: 1px solid #dfe3ea; border-radius: 8px; box-shadow: none; cursor: pointer; text-align: left; line-height: 1.25; color: #1f2a44; transition: border-color .15s, background-color .15s; }
+.sup-pr .sup-pr-tab:hover { border-color: #b9c3d3; }
+.sup-pr .sup-pr-tab:focus { outline: none; box-shadow: none; }
+.sup-pr .sup-pr-tab:focus-visible { outline: 2px solid #2b72c6; outline-offset: 2px; }
+.sup-pr .sup-pr-tab.is-active { background: #eef8ec; border: 2px solid #4a8d22; padding: 9px 15px; }
+.sup-pr .sup-pr-tab-icon { flex: 0 0 30px; width: 30px; height: 30px; color: #2b72c6; }
+.sup-pr .sup-pr-tab-icon svg { display: block; width: 100%; height: 100%; }
+.sup-pr .sup-pr-tab.is-active .sup-pr-tab-icon { color: #3f7f1d; }
+.sup-pr .sup-pr-tab-name { display: block; font-size: 14px; font-weight: 700; color: #1f2a44; }
+.sup-pr .sup-pr-tab-sites { display: block; font-size: 12px; font-weight: 400; color: #6b7385; margin-top: 2px; }
+.sup-pr .sup-pr-tab.is-active .sup-pr-tab-sites { color: #3f7f1d; }
+.sup-pr .sup-pr-hint { text-align: center; font-size: 13px; color: #6b7385; margin: 12px 0 18px; }
+
+/* ─── Plugin cards: 1 Year and Lifetime ─── */
+.sup-pr .sup-pr-panel[hidden] { display: none; }
+.sup-pr .sup-pr-grid { display: flex; justify-content: center; align-items: stretch; gap: 18px; }
+.sup-pr .sup-pr-card { flex: 0 1 400px; display: flex; flex-direction: column; background: #f5f7fb; border: 1px solid #e3e7ee; border-radius: 8px; box-shadow: 0 2px 10px rgba(31, 42, 68, .06); text-align: center; overflow: hidden; }
+.sup-pr .sup-pr-card-head { padding: 8px 10px; font-size: 19px; font-weight: 700; letter-spacing: .3px; color: #fff; }
+.sup-pr .sup-pr-year .sup-pr-card-head,
+.sup-pr .sup-pr-year a.sup-pr-btn { background: #2b72c6; }
+.sup-pr .sup-pr-life .sup-pr-card-head,
+.sup-pr .sup-pr-life a.sup-pr-btn { background: #e58b07; }
+.sup-pr .sup-pr-price { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 14px 14px; background: #fff; }
+.sup-pr .sup-pr-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; margin-bottom: 4px; border-radius: 5px; background: #e2f3df; color: #2f6f18; font-size: 12px; font-weight: 600; line-height: 1.3; }
+.sup-pr .sup-pr-badge svg { width: 13px; height: 13px; flex: 0 0 13px; }
+.sup-pr .sup-pr-amount-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; line-height: 1; }
+.sup-pr .sup-pr-amount { position: relative; font-size: 46px; font-weight: 700; color: #111827; letter-spacing: -.5px; }
+.sup-pr .sup-pr-cur { font-size: 24px; font-weight: 600; vertical-align: top; position: relative; top: 4px; margin-right: 2px; color: #111827; }
+.sup-pr .sup-pr-per { font-size: 18px; font-weight: 400; color: #6b7385; }
+.sup-pr .sup-pr-note { font-size: 13px; color: #6b7385; line-height: 1.35; }
+.sup-pr .sup-pr-features { margin: 0; padding: 10px 12% 6px; text-align: left; list-style: none; }
+.sup-pr .sup-pr-feature { display: flex; align-items: center; gap: 12px; padding: 6px 4px; font-size: 14px; font-weight: 400; color: #1f2a44; border-bottom: 1px solid #e1e5ec; list-style: none; }
+.sup-pr .sup-pr-feature:last-child { border-bottom: 0; }
+.sup-pr .sup-pr-feature svg { flex: 0 0 16px; width: 16px; height: 16px; color: #3a8a1c; }
+.sup-pr .sup-pr-cta { padding: 8px 14px 12px; }
+.sup-pr a.sup-pr-btn,
+.sup-pr a.sup-pr-btn:visited,
+.sup-pr a.sup-pr-btn:hover,
+.sup-pr a.sup-pr-btn:focus { display: block; width: 84%; margin: 0 auto; padding: 8px 10px; border-radius: 6px; color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .3px; text-decoration: none; line-height: 1.3; box-shadow: none; outline: none; }
+.sup-pr a.sup-pr-btn:hover { filter: brightness(1.07); }
+.sup-pr a.sup-pr-btn:focus-visible { outline: 2px solid #1f2a44; outline-offset: 2px; }
+.sup-pr .sup-pr-guarantee { margin-top: 6px; font-size: 11.5px; color: #6b7385; }
+.sup-pr .sup-pr-footnote { text-align: center; font-size: 14px; color: #56708f; margin: 18px 0 0; }
+
+/* ─── Bundle (same design as the block under the matrix on supsystic.com) ─── */
+.sup-pr .sup-pr-bndl { position: relative; max-width: 1100px; margin: 34px auto 0; padding: 28px 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 28px; align-items: center; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, #1a2333 0%, #223149 58%, #123c47 100%); border: 1px solid rgba(82, 186, 197, .28); box-shadow: 0 18px 44px rgba(15, 23, 32, .16); color: #e8eef6; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align: left; }
+.sup-pr .sup-pr-bndl::before { content: ""; position: absolute; right: -120px; top: -140px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(82, 186, 197, .22), rgba(82, 186, 197, 0) 70%); pointer-events: none; }
+.sup-pr .sup-pr-bndl > * { position: relative; }
+.sup-pr .sup-pr-bndl-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 12px; line-height: 1; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #52bac5; }
+.sup-pr .sup-pr-bndl-eyebrow::before { content: ""; flex: 0 0 28px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(82, 186, 197, 0), #52bac5); }
+.sup-pr .sup-pr-bndl-title { margin: 0 0 8px; font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.sup-pr .sup-pr-bndl-title span { display: block; color: #ffbe2b; }
+.sup-pr .sup-pr-bndl-sub { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: #a9bbcd; }
+.sup-pr .sup-pr-bndl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.sup-pr .sup-pr-bndl-chip { display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 5px 11px 5px 9px; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); font-size: 12.5px; line-height: 1.2; font-weight: 600; color: #e8eef6; list-style: none; }
+.sup-pr .sup-pr-bndl-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #52bac5); box-shadow: 0 0 0 3px rgba(255, 255, 255, .06); }
+.sup-pr .sup-pr-bndl-chip.is-current { background: rgba(255, 190, 43, .14); border-color: rgba(255, 190, 43, .65); color: #fff; }
+.sup-pr .sup-pr-bndl-chip.is-current::after { content: "this plugin"; margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 190, 43, .22); color: #ffd36b; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; }
+.sup-pr .sup-pr-bndl-safe { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 12.5px; line-height: 1.3; color: #8fa3b8; }
+.sup-pr .sup-pr-bndl-safe svg { flex: 0 0 16px; width: 16px; height: 16px; color: #52bac5; }
+.sup-pr .sup-pr-bndl-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.sup-pr .sup-pr-bndl-opts[hidden] { display: none; }
+.sup-pr .sup-pr-bndl-opt { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+.sup-pr .sup-pr-bndl-opt-life { background: rgba(255, 190, 43, .07); border-color: rgba(255, 190, 43, .5); }
+.sup-pr .sup-pr-bndl-name { font-size: 13.5px; line-height: 1.3; font-weight: 700; color: #fff; }
+.sup-pr .sup-pr-bndl-price { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 0; font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1; color: #fff; }
+.sup-pr .sup-pr-bndl-num { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+.sup-pr .sup-pr-bndl-cur { font-size: 20px; font-weight: 700; align-self: flex-start; margin-top: 4px; }
+.sup-pr .sup-pr-bndl-per { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; color: #a9bbcd; }
+.sup-pr .sup-pr-bndl-note { flex: 1 0 auto; margin: 2px 0 8px; font-size: 13.5px; line-height: 1.45; color: #c6d3e1; }
+.sup-pr a.sup-pr-bndl-btn,
+.sup-pr a.sup-pr-bndl-btn:visited { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 0; padding: 11px 14px; border: 0; border-radius: 10px; font-size: 15px; line-height: 1.25; font-weight: 700; text-align: center; text-decoration: none; box-shadow: none; transition: filter .15s, transform .15s; }
+.sup-pr a.sup-pr-bndl-btn::after { content: "\2192"; font-size: 16px; line-height: 1; }
+.sup-pr a.sup-pr-bndl-btn-year,
+.sup-pr a.sup-pr-bndl-btn-year:visited,
+.sup-pr a.sup-pr-bndl-btn-year:hover,
+.sup-pr a.sup-pr-bndl-btn-year:focus { background: #0d838d; color: #fff; }
+.sup-pr a.sup-pr-bndl-btn-life,
+.sup-pr a.sup-pr-bndl-btn-life:visited,
+.sup-pr a.sup-pr-bndl-btn-life:hover,
+.sup-pr a.sup-pr-bndl-btn-life:focus { background: #ffbe2b; color: #1a2333; }
+.sup-pr a.sup-pr-bndl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.sup-pr a.sup-pr-bndl-btn:focus { outline: none; box-shadow: none; }
+.sup-pr a.sup-pr-bndl-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Button colours over the link rules of wp-admin and of plugin admin pages (e.g. ".plugin .container a:not(.button):hover",
+   specificity up to 0,4,1), without !important: the class of the block is repeated to raise the specificity */
+.sup-pr.sup-pr.sup-pr a.sup-pr-btn,
+.sup-pr.sup-pr.sup-pr a.sup-pr-btn:visited,
+.sup-pr.sup-pr.sup-pr a.sup-pr-btn:hover,
+.sup-pr.sup-pr.sup-pr a.sup-pr-btn:focus,
+.sup-pr.sup-pr.sup-pr a.sup-pr-btn:active { color: #fff; text-decoration: none; }
+.sup-pr.sup-pr.sup-pr .sup-pr-year a.sup-pr-btn,
+.sup-pr.sup-pr.sup-pr .sup-pr-year a.sup-pr-btn:visited,
+.sup-pr.sup-pr.sup-pr .sup-pr-year a.sup-pr-btn:hover,
+.sup-pr.sup-pr.sup-pr .sup-pr-year a.sup-pr-btn:focus,
+.sup-pr.sup-pr.sup-pr .sup-pr-year a.sup-pr-btn:active { background: #2b72c6; }
+.sup-pr.sup-pr.sup-pr .sup-pr-life a.sup-pr-btn,
+.sup-pr.sup-pr.sup-pr .sup-pr-life a.sup-pr-btn:visited,
+.sup-pr.sup-pr.sup-pr .sup-pr-life a.sup-pr-btn:hover,
+.sup-pr.sup-pr.sup-pr .sup-pr-life a.sup-pr-btn:focus,
+.sup-pr.sup-pr.sup-pr .sup-pr-life a.sup-pr-btn:active { background: #e58b07; }
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-year,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-year:visited,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-year:hover,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-year:focus,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-year:active { background: #0d838d; color: #fff; text-decoration: none; }
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-life,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-life:visited,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-life:hover,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-life:focus,
+.sup-pr.sup-pr.sup-pr a.sup-pr-bndl-btn-life:active { background: #ffbe2b; color: #1a2333; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .sup-pr .sup-pr-bndl { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; margin-top: 28px; }
+}
+@media (max-width: 860px) {
+  .sup-pr .sup-pr-grid { flex-direction: column; align-items: center; }
+  .sup-pr .sup-pr-card { flex: none; width: 100%; max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .sup-pr .sup-pr-tabs { gap: 6px; }
+  .sup-pr .sup-pr-tab { flex: 1 1 0; flex-direction: column; gap: 6px; padding: 10px 6px; text-align: center; }
+  .sup-pr .sup-pr-tab.is-active { padding: 9px 5px; }
+  .sup-pr .sup-pr-tab-icon { flex-basis: 26px; width: 26px; height: 26px; }
+  .sup-pr .sup-pr-tab-name { font-size: 13px; }
+  .sup-pr .sup-pr-tab-sites { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .sup-pr .sup-pr-bndl { padding: 22px 16px; border-radius: 16px; }
+  .sup-pr .sup-pr-bndl-opts { grid-template-columns: 1fr; }
+  .sup-pr .sup-pr-bndl-num { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sup-pr .sup-pr-tab, .sup-pr a.sup-pr-bndl-btn { transition: none; }
+  .sup-pr a.sup-pr-bndl-btn:hover { transform: none; }
+}

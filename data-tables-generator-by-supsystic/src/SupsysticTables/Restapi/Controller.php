@@ -24,7 +24,11 @@ class SupsysticTables_Restapi_Controller extends SupsysticTables_Core_BaseContro
     $env = $this->getEnvironment();
     $req = $this->getRequest();
 
-    $subControllers = [new SupsysticTables_Restapi_Controller_Tables($env, $req), new SupsysticTables_Restapi_Controller_Rows($env, $req), new SupsysticTables_Restapi_Controller_Settings($env, $req), new SupsysticTables_Restapi_Controller_ImportExport($env, $req)];
+    $subControllers = [new SupsysticTables_Restapi_Controller_Tables($env, $req), new SupsysticTables_Restapi_Controller_Rows($env, $req), new SupsysticTables_Restapi_Controller_Settings($env, $req), new SupsysticTables_Restapi_Controller_ImportExport($env, $req), new SupsysticTables_Restapi_Controller_Options($env, $req), new SupsysticTables_Restapi_Controller_PricingEdit($env, $req)];
+    // Product tables: create and edit (WooCommerce)
+    if (class_exists('SupsysticTables_Restapi_Controller_Products')) {
+      $subControllers[] = new SupsysticTables_Restapi_Controller_Products($env, $req);
+    }
 
     foreach ($subControllers as $controller) {
       $controller->register(self::REST_NAMESPACE);

@@ -551,11 +551,6 @@ msgstr ""
 "roles, interfaz de registro e inicio de sesión. Directorio de miembros, "
 "actividad, grupos, mensajes."
 
-msgid "Your message successfully send. We contact you soon."
-msgstr ""
-"Su mensaje se ha enviado con éxito. Nos pondremos en contacto con usted muy "
-"pronto."
-
 msgid "No detected"
 msgstr "No detectado"
 

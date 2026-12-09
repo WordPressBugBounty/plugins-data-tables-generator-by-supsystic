@@ -2114,9 +2114,6 @@ msgstr ""
 msgid "You will not be able to update your pro version with expired license"
 msgstr "PRO sürümünüzü süresi geçmiş lisans ile güncelleyemezsiniz"
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "Mesajınız başarıyla gönderildi. Size en yakın zamanda ulaşacağız."
-
 msgid "Your premium support is expired in %s days"
 msgstr "Premium destek süreniz %s gün sonra bitecek"
 

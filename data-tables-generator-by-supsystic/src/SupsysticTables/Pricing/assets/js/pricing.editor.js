@@ -2098,15 +2098,20 @@
       var $button = $(this);
       function save() {
         $button.prop('disabled', true);
-        status.text('Saving…');
+        status.removeClass('is-error').removeAttr('title').text('Saving…');
         var data = collectBuilder();
         window.supsystic.Tables.request(
           { module: 'pricing', action: 'save', nonce: nonce },
           { id: tableId, builder: data }
         ).done(function (response) {
-          status.text(response && response.success === false ? response.message : 'Saved');
-        }).fail(function () {
-          status.text('Could not save the pricing table');
+          var failed = response && response.success === false;
+          var text = failed ? 'Not saved: ' + (response.message || 'unknown error') : 'Saved';
+          status.toggleClass('is-error', !!failed).attr('title', text).text(text);
+        }).fail(function (error) {
+          // The changes stay in the editor: the user can fix the cause and save again
+          var message = typeof error === 'string' && error ? error : (error && (error.message || error.error)) || '',
+            text = 'Not saved' + (message ? ': ' + message : '. Please try again.');
+          status.addClass('is-error').attr('title', text).text(text);
         }).always(function () {
           $button.prop('disabled', false);
         });

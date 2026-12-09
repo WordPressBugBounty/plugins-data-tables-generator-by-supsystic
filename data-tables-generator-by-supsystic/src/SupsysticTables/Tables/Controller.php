@@ -195,6 +195,10 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
       return $this->getEnvironment()->getModule('pricing')->getController()->viewAction($request);
     }
     $table->settings['features']['after_table_loaded_code'] = $this->getModel('tables')->getAfterLoadedCode($table->settings);
+    if (is_array($table->settings) && !isset($table->settings['source']['dbValuesAsText'])) {
+      // The editor shows the state the page uses (see isDbValuesAsText())
+      $table->settings['source']['dbValuesAsText'] = $this->getModel('tables')->isDbValuesAsText($id, $table->settings) ? 'on' : 'off';
+    }
     $table->canEditScript = current_user_can('unfiltered_html');
 
     $settings = get_option($this->getConfig()->get('db_prefix') . 'settings');
@@ -329,6 +333,7 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
       } elseif ($this->getEnvironment()->isPro() && isset($table->settings['source']) && isset($table->settings['source']['database']) && $table->settings['source']['database'] == 'on') {
         $core = $this->getEnvironment()->getModule('core');
         $dbTableModel = $core->getModelsFactory()->get('DBTables', 'tables');
+        $table->settings['source']['dbValuesAsText'] = $this->getModel('tables')->isDbValuesAsText($id, $table->settings) ? 'on' : 'off';
         $rows = $dbTableModel->getRowsByPart($table->settings, $orderCol, $orderAsc, $start, $length, $searchAll['value'] == '' ? false : $searchAll['value'], $searchCols, $searchParams);
       } else {
         $rows = $tables->getRowsByPart($id, $searchAll['value'] == '' ? false : $searchAll['value'], $searchCols, $orderCol, $orderAsc, $start, $length, $header, $footer, $searchParams, $table, $this->getRowFilter($request, $table));
@@ -498,6 +503,9 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
     /** @var SupsysticTables_Tables_Model_Tables $tables */
     $tables = $this->getModel('tables');
     $id = $request->post->get('id');
+    if ($this->isAutoSyncedTable($id)) {
+      return $this->ajaxSuccess(['skipped' => 'source']);
+    }
     $rowsData = $request->post->get('rows');
     $rows = $this->prepareData($rowsData);
 
@@ -539,6 +547,27 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
    * @param RscDtgs_Http_Request $request
    * @return RscDtgs_Http_Response
    */
+  /**
+   * The table takes its data from a Google Sheet or an FTP file (PRO autoimport). The Editor tab is hidden then, and the
+   * rows and meta it sends on Save are the ones loaded with the page: writing them would undo the last sync until the
+   * next one (PRO 1.15.3 also syncs at intervals or manually).
+   * @param int|string $id
+   * @return bool
+   */
+  protected function isAutoSyncedTable($id)
+  {
+    if (!$this->getEnvironment()->isPro()) {
+      return false;
+    }
+    $importer = $this->getEnvironment()->getModule('importer');
+    if (!$importer || !method_exists($importer, 'hasAutoImportSource')) {
+      return false;
+    }
+    $table = $this->getModel('tables')->getById((int) $id);
+
+    return $table && $importer->hasAutoImportSource($table);
+  }
+
   public function updateRowsAction(RscDtgs_Http_Request $request)
   {
     if (!$this->_checkNonce($request)) {
@@ -549,6 +578,9 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
     $id = sanitize_text_field($request->post->get('id'));
     $step = sanitize_text_field($request->post->get('step'));
     $last = (bool) $request->post->get('last');
+    if ($this->isAutoSyncedTable($id)) {
+      return $this->ajaxSuccess(['skipped' => 'source']);
+    }
     $rowsData = $request->post->get('rows');
     $rows = $this->prepareData($rowsData);
 
@@ -671,6 +703,9 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
     /** @var SupsysticTables_Tables_Model_Tables $tables */
     $tables = $this->getModel('tables');
     $id = $request->post->get('id');
+    if ($this->isAutoSyncedTable($id)) {
+      return $this->ajaxSuccess(['skipped' => 'source']);
+    }
     $metaData = $request->post->get('meta');
     $meta = $this->prepareData($metaData);
 

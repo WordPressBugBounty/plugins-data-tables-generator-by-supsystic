@@ -483,9 +483,6 @@ msgid ""
 "messages."
 msgstr ""
 
-msgid "Your message successfully send. We contact you soon."
-msgstr ""
-
 msgid "No detected"
 msgstr ""
 

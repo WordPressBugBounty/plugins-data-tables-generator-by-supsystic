@@ -1938,9 +1938,6 @@ msgstr ""
 msgid "You will not be able to update your pro version with expired license"
 msgstr ""
 
-msgid "Your message successfully send. We contact you soon."
-msgstr ""
-
 msgid "Your premium support is expired in %s days"
 msgstr ""
 

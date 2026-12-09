@@ -101,6 +101,8 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
       }
       var deferred = $.Deferred();
       ((limit = 2000), (offset = 0));
+      // Every call starts empty: a second load (PRO reloads the rows after a Google Sheets sync) must not add to the first
+      allRows = [];
 
       this.getPartRows(id, limit, offset, deferred);
       return deferred.promise();

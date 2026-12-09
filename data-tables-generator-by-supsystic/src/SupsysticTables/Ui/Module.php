@@ -5,6 +5,9 @@ class SupsysticTables_Ui_Module extends SupsysticTables_Core_BaseModule
   /** @var  SupsysticTables_Ui_AssetInterface[] */
   private $assets;
 
+  /** @var array Values for scripts that were not registered yet: [handle => [object name => data]] */
+  private $pendingLocalizations = [];
+
   /**
    * {@inheritdoc}
    */
@@ -128,6 +131,48 @@ class SupsysticTables_Ui_Module extends SupsysticTables_Core_BaseModule
       if ('admin_enqueue_scripts' !== $asset->getHookName() || $isPluginPage) {
         $asset->register();
       }
+    }
+  }
+
+  /**
+   * wp_localize_script() for values made while a table is printed. A block theme prints the content before wp_head, so the
+   * plugin's scripts are not registered yet then (they are on wp_enqueue_scripts) and WordPress drops the values: the
+   * editable fields never started (B153). Such values are kept and added once the script is registered. A classic theme
+   * registers the scripts before the content: nothing changes there.
+   * @param string $handle
+   * @param string $objectName
+   * @param array $data
+   * @return bool
+   */
+  public function localizeScript($handle, $objectName, $data)
+  {
+    if (wp_script_is($handle, 'registered')) {
+      return wp_localize_script($handle, $objectName, $data);
+    }
+    if (!$this->pendingLocalizations) {
+      // After the scripts are registered (priority 10), before the head and footer scripts are printed
+      add_action('wp_enqueue_scripts', [$this, 'addPendingLocalizations'], PHP_INT_MAX);
+      add_action('wp_footer', [$this, 'addPendingLocalizations'], 19);
+    }
+    // A later value of the same name replaces the earlier one, as the later "var" of repeated wp_localize_script() calls does
+    $this->pendingLocalizations[$handle][$objectName] = $data;
+
+    return true;
+  }
+
+  /**
+   * Adds the kept values to their scripts that are registered now.
+   */
+  public function addPendingLocalizations()
+  {
+    foreach ($this->pendingLocalizations as $handle => $objects) {
+      if (!wp_script_is($handle, 'registered')) {
+        continue;
+      }
+      foreach ($objects as $objectName => $data) {
+        wp_localize_script($handle, $objectName, $data);
+      }
+      unset($this->pendingLocalizations[$handle]);
     }
   }
 

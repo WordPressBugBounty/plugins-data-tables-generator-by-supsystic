@@ -2118,9 +2118,6 @@ msgstr ""
 msgid "You will not be able to update your pro version with expired license"
 msgstr "Jūs nevarat atjaunināt savu pro versiju ar izbeigušos licences datumu"
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "Jūsu ziņa ir veiksmīgi nosūtīta. Drīzumā mēs sazināsimies ar jums."
-
 msgid "Your premium support is expired in %s days"
 msgstr "Jūsu piemaksu atbalsts ir beidzies %s dienās"
 

@@ -1,0 +1,47 @@
+{
+  "plugin": "dt",
+  "product": "Data Tables Generator PRO",
+  "current": "dt",
+  "coupon": "",
+  "currency": "$",
+  "defaultTier": 1,
+  "bundle": true,
+  "tiers": {
+    "1": {
+      "year": {
+        "price": 49,
+        "pid": 3443,
+        "renew": 39
+      },
+      "life": {
+        "price": 129,
+        "pid": 24158,
+        "updates": 39
+      }
+    },
+    "5": {
+      "year": {
+        "price": 99,
+        "pid": 5890,
+        "renew": 79
+      },
+      "life": {
+        "price": 249,
+        "pid": 24159,
+        "updates": 79
+      }
+    },
+    "100": {
+      "year": {
+        "price": 249,
+        "pid": 5907,
+        "renew": 199
+      },
+      "life": {
+        "price": 499,
+        "pid": 24188,
+        "updates": 199
+      }
+    }
+  }
+}

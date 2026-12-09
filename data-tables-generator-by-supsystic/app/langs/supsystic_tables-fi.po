@@ -485,9 +485,6 @@ msgid ""
 "messages."
 msgstr ""
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "Viestisi lähetettiin onnistuneesti. Olemme pian yhteydessä sinuun."
-
 msgid "No detected"
 msgstr ""
 

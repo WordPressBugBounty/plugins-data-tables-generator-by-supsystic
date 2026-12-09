@@ -115,6 +115,8 @@
 }
 #st-pricing-status::before { content: "\f00c"; flex: none; margin-right: 5px; color: #0e8a93; font: normal 10px/1 FontAwesome; }
 #st-pricing-status:empty { display: none; }
+#st-pricing-status.is-error { flex-basis: 420px; border-color: #f2b8b5; background: #fdeeee; color: #a11d1d; white-space: normal; }
+#st-pricing-status.is-error::before { content: "\f071"; color: #c62828; }
 
 .st-pricing-collapsible {
   margin-bottom: 10px;

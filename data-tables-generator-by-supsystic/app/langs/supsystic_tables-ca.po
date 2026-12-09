@@ -549,11 +549,6 @@ msgstr ""
 "interfície de registre i inici de sessió. Directori de membres, activitat, "
 "groups, missatges."
 
-msgid "Your message successfully send. We contact you soon."
-msgstr ""
-"El vostre missatge s'ha enviat amb èxit. Ens posarem en contacte amb vosaltres "
-"ben aviat."
-
 msgid "No detected"
 msgstr "Sense definir"
 

@@ -471,9 +471,6 @@ msgid ""
 "registration and login. Members Directory, activity, groups, messages."
 msgstr ""
 
-msgid "Your message successfully send. We contact you soon."
-msgstr "Sua mensagem foi enviada com sucesso. Logo nós vamos contactar você."
-
 msgid "No detected"
 msgstr ""
 

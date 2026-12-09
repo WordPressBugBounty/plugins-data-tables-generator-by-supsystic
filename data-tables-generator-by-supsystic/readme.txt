@@ -2,9 +2,9 @@
 Contributors: supsysticcom
 Tags: table, datatable, table builder, spreadsheet, product table
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.1
+Stable tag: 1.18.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -252,6 +252,25 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 == Changelog ==
 
 = 2026 =
+
+= 1.18.2 — December 9, 2026 =
+
+* Tested up to WordPress 7.2.
+* New: AI assistants (Claude, ChatGPT and other MCP clients) change how a table looks and works by plain words: paging, search, sorting, fixed header and columns, responsive mode, designs, colors, borders, number, currency and date formats, cell formatting, merged cells, column widths, row heights, hidden rows and columns.
+* New: AI assistants create and edit pricing tables: plans, prices, features, buttons, badges and the theme. The design made in the pricing editor stays.
+* New: AI assistants create WooCommerce product tables and choose their columns, column titles, products, categories and filters.
+* New: AI assistants read pricing tables and WooCommerce product tables, and see where the rows of a table come from (Google Sheets, FTP, a database, WooCommerce).
+* Improved: data sources (Google Sheets, FTP, database, WooCommerce), custom JavaScript and editing the table on the site are never changed by an AI assistant: you set them in the table editor.
+* Improved: Cyrillic, accented letters, Asian scripts and emoji stay exactly as typed when an AI assistant writes a table.
+* Improved: the AI tab shows what an assistant can do for free and with PRO, with examples.
+* Fixed: on themes built with blocks (such as Twenty Twenty-Five) editable cells, file upload cells, the "Edit Table" link and the table language work on the page again.
+* Fixed: the same table placed twice on one page works in both places.
+* Fixed: a save the database can not complete no longer leaves the table empty: the table stays as it was. Characters an older database can not store (such as ✓ or emoji) are kept.
+* Fixed: saving a table no longer changes its creation date.
+* Fixed: pricing tables with £, Polish, Turkish and other letters save on sites whose database tables use an older character set. If a save fails, the editor shows why.
+* Improved: when a sync from Google Sheets or FTP fails, visitors see the table with the data of the last sync; the error is shown only to the users who can edit tables. Saving the table keeps the synced data. Update Data Tables PRO to 1.15.3 as well.
+* Updated: the Pro plans on the Overview page: 1 year or Lifetime for 1, 5 or 100 sites with the renewal price on every plan, and the Supsystic Bundle with all PRO plugins.
+* General code improvements and security fixes.
 
 = 1.18.1 — November 25, 2026 =
 

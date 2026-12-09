@@ -13,7 +13,6 @@ class SupsysticTables_Overview_Module extends SupsysticTables_Core_BaseModule
 
     $config = $this->getEnvironment()->getConfig();
     $config->add('post_url', 'http://supsystic.com/news/main.html');
-    $config->add('mail', 'support@supsystic.zendesk.com');
   }
 
   /**
@@ -43,6 +42,9 @@ class SupsysticTables_Overview_Module extends SupsysticTables_Core_BaseModule
     if ($this->showProOffer()) {
       $ui->add($ui->createStyle('supsystic-tables-overview-pro-offer-css')->setHookName($hook)->setModuleSource($this, 'css/pro-offer.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-pro-offer-3'));
       $ui->add($ui->createScript('supsystic-tables-overview-pro-offer-js')->setHookName($hook)->setModuleSource($this, 'js/pro-offer.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-pro-offer-2'));
+      // The price matrix of supsystic.com (licence switch, 1 Year and Lifetime with renewal, the Bundle under them)
+      $ui->add($ui->createStyle('supsystic-tables-overview-pricing')->setHookName($hook)->setModuleSource($this, 'pricing-component/sup-pricing.css')->setCachingAllowed($cachingAllowed)->setVersion('2026.12.02-2'));
+      $ui->add($ui->createScript('supsystic-tables-overview-pricing')->setHookName($hook)->setModuleSource($this, 'pricing-component/sup-pricing.js')->setCachingAllowed($cachingAllowed)->setVersion('2026.12.02'));
     }
   }
 
@@ -56,6 +58,20 @@ class SupsysticTables_Overview_Module extends SupsysticTables_Core_BaseModule
     $show = !$this->getEnvironment()->isPro() && !class_exists('SupsysticTablesPro_Loader', false);
 
     return (bool) apply_filters('supsystic_tables_show_pro_offer', $show);
+  }
+
+  /**
+   * The price block of the PRO offer: the shared Supsystic pricing component with the Data Tables config.
+   * @return string
+   */
+  public function getPricingHtml()
+  {
+    $dir = __DIR__ . '/assets/pricing-component';
+    if (!function_exists('sup_pr_render_file')) {
+      require_once $dir . '/sup-pricing.php';
+    }
+
+    return function_exists('sup_pr_render_file') ? (string) sup_pr_render_file($dir . '/configs/dt.json', ['tier' => 1]) : '';
   }
 
   private function registerMenu()

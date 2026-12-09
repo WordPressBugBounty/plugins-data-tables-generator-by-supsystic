@@ -1,0 +1,85 @@
+{
+  "title": "Get the Bundle",
+  "titleAccent": "\u2014 all PRO plugins",
+  "sub": "Every Supsystic PRO plugin in one purchase.",
+  "chips": [
+    [
+      "ces",
+      "CES",
+      "#ffbe2b"
+    ],
+    [
+      "dt",
+      "Data Tables",
+      "#5aa9ff"
+    ],
+    [
+      "gg",
+      "Photo Gallery",
+      "#b794ff"
+    ],
+    [
+      "gme",
+      "Google Maps Easy",
+      "#3ddc97"
+    ],
+    [
+      "um",
+      "Ultimate Maps",
+      "#6ff3ea"
+    ],
+    [
+      "popup",
+      "Classic Popup",
+      "#f78fb3"
+    ],
+    [
+      "cf",
+      "Contact Form",
+      "#f5a65b"
+    ],
+    [
+      "pt",
+      "Pricing Table",
+      "#8fb8ff"
+    ]
+  ],
+  "tiers": {
+    "1": {
+      "year": {
+        "price": 99,
+        "pid": 3834,
+        "renew": 79
+      },
+      "life": {
+        "price": 199,
+        "pid": 30609,
+        "updates": 79
+      }
+    },
+    "5": {
+      "year": {
+        "price": 199,
+        "pid": 5576,
+        "renew": 159
+      },
+      "life": {
+        "price": 399,
+        "pid": 30646,
+        "updates": 159
+      }
+    },
+    "100": {
+      "year": {
+        "price": 399,
+        "pid": 5580,
+        "renew": 319
+      },
+      "life": {
+        "price": 799,
+        "pid": 30777,
+        "updates": 319
+      }
+    }
+  }
+}

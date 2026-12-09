@@ -368,11 +368,14 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
         return $cached;
       }
     }
+    $syncError = '';
     if ($this->checkSpreadsheet) {
       try {
         $this->getEnvironment()->getModule('importer')->autoUpdateTableFromSource($id, $table);
       } catch (Throwable $e) {
-        return $e->getMessage();
+        // The table shows the rows of the last sync. Why the sync failed is for the users of the plugin only (PRO 1.15.3
+        // throws only to them, older PRO to everyone).
+        $syncError = $e->getMessage();
       }
       // Reload the whole table object after source import to avoid rendering stale settings/meta/rows state.
       $reloadedTable = $tables->getById($id);
@@ -564,6 +567,10 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
     // clean variables for correct render of other tables on the page
     $this->isSingleCell = $this->isTablePart = $this->isFromHistory = $this->historyData = [];
     $this->checkSpreadsheet = false;
+
+    if ($syncError !== '' && is_user_logged_in() && $this->getController()->_currentUserCanUsePlugin()) {
+      $renderData = '<p class="stb-sync-error" role="alert" style="margin:0 0 10px;padding:8px 12px;border-left:4px solid #d63638;background:#fcf0f1;color:#3c434a;font-size:13px;line-height:1.5;">' . esc_html($syncError) . ' <em style="color:#646970;">' . esc_html($this->translate('Visitors see the table with the data of the last successful sync. Only the users who can edit tables see this note.')) . '</em></p>' . $renderData;
+    }
 
     return $renderData;
   }
@@ -961,7 +968,7 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
       }
 
       if ($show_edit_link) {
-        wp_localize_script('tables-core', 'g_stbTblEditLink_' . $tableId, [$show_edit_link]);
+        $ui->localizeScript('tables-core', 'g_stbTblEditLink_' . $tableId, [$show_edit_link]);
       }
     }
 
@@ -1262,7 +1269,7 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
         $ui->add($ui->createStyle('supsystic-tables-header-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.header-ui.css')->addDependency('supsystic-tables-tables-view')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-6'));
         $ui->add($ui->createScript('supsystic-tables-header-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.header-ui.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-6'));
 
-        $ui->add($ui->createScript('supsystic-tables-tables-model')->setHookName($hookName)->setModuleSource($this, 'js/tables.model.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-guard-1'));
+        $ui->add($ui->createScript('supsystic-tables-tables-model')->setHookName($hookName)->setModuleSource($this, 'js/tables.model.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-rows-1'));
 
         if ($isWooProductTableView) {
           $ui->add(
@@ -1616,7 +1623,7 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
         if (is_admin()) {
           $table->settings['translation'] = $langData[$tableLang];
         } else {
-          wp_localize_script('tables-core', 'g_stbTblLangData', $langData[$tableLang]);
+          $this->getEnvironment()->getModule('ui')->localizeScript('tables-core', 'g_stbTblLangData', $langData[$tableLang]);
         }
       }
     }

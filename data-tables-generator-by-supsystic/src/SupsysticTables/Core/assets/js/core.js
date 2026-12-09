@@ -2138,7 +2138,18 @@ var g_stbServerSideProcessingIsActive = false;
       jQuery.fn.dataTable.ext.order.intl();
       // }
       dropDataTablesOptions($table);
+      // The same table printed twice on a page: both copies have the id supsystic-table-<id> (their styles use it), and
+      // DataTables drops the settings of an earlier table with the id of the one it starts, which broke the first copy
+      // (B108). Those settings are put back.
+      var sameIdSettings = jQuery.grep(jQuery.fn.dataTable.settings, function (s) {
+        return s && s.sTableId === $table[0].id && s.nTable !== $table[0];
+      });
       tableInstance = $table.dataTable(jQuery.extend({}, defaultFeatures, config, extraConfig, ajaxSource, reinit));
+      jQuery.each(sameIdSettings, function (i, s) {
+        if (jQuery.inArray(s, jQuery.fn.dataTable.settings) === -1 && s.nTable && document.body.contains(s.nTable)) {
+          jQuery.fn.dataTable.settings.push(s);
+        }
+      });
       tableInstance.table_id = $table.data('id');
       tableInstance.table_view_id = $table.data('view-id');
       if (!g_stbServerSideProcessing && loadedDomRows.length) {

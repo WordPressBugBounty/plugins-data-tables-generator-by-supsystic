@@ -9,10 +9,12 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
   private $allowedHtml = [];
   private $tablesTableColumns = [];
   private $tablesSchemasChecked = [];
+  /** @var string[] MySQL charsets of the columns written, see fitToColumn() */
+  private $columnCharsets = [];
 
   public function add(array $fields)
   {
-    $fields = $this->filterFieldsByTablesSchema($fields);
+    $fields = $this->fitTableFields($this->filterFieldsByTablesSchema($fields));
     return parent::add($fields);
   }
 
@@ -25,8 +27,51 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
     if (isset($fields['settings'])) {
       $fields['settings'] = $this->keepAfterLoadedScript($fields['settings'], $id);
     }
+    $fields = $this->fitTableFields($fields);
 
     return parent::set($id, $fields);
+  }
+
+  /**
+   * Title, settings and meta in the charset of their columns (B135, B166): on old sites the columns may keep latin1 or
+   * cp1251, and WordPress refuses the whole query for one character they can not hold ("£" in cp1251). Settings and meta
+   * are stored serialized, so the characters are replaced inside the values, before serializing; onTablesGet() and
+   * getMeta() turn them back.
+   * @param array $fields
+   * @return array
+   */
+  private function fitTableFields(array $fields)
+  {
+    if (isset($fields['title']) && is_string($fields['title'])) {
+      $fields['title'] = $this->fitToColumn($fields['title'], $this->getTable('tables'), 'title');
+    }
+    foreach (['settings', 'meta'] as $column) {
+      if (isset($fields[$column])) {
+        $fields[$column] = $this->fitSerialized($fields[$column], $column);
+      }
+    }
+
+    return $fields;
+  }
+
+  /**
+   * @param mixed $stored A value as it is stored: htmlspecialchars(serialize($value), ENT_QUOTES)
+   * @param string $column Column of the tables table
+   * @return mixed
+   */
+  private function fitSerialized($stored, $column)
+  {
+    $table = $this->getTable('tables');
+    if (!is_string($stored) || !preg_match('/[^\x00-\x7F]/', $stored) || !$this->columnNeedsFit($table, $column)) {
+      return $stored;
+    }
+    $value = @unserialize($this->fixIncorrectSerialize(htmlspecialchars_decode($stored, ENT_QUOTES)), ['allowed_classes' => false]);
+    if (!is_array($value)) {
+      return $stored;
+    }
+    $fitted = $this->fitToColumn($value, $table, $column);
+
+    return $fitted === $value ? $stored : htmlspecialchars(serialize($fitted), ENT_QUOTES);
   }
 
   public function ensureTablesSchema()
@@ -337,7 +382,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
    */
   public function addRow($id, array $data)
   {
-    $data = $this->prepareRowsData($data);
+    $data = $this->fitToColumn($this->prepareRowsData($data), $this->getTable('rows'), 'data');
 
     $query = $this->getQueryBuilder()->insertInto($this->getTable('rows'))->fields($this->getField('rows', 'table_id'), $this->getField('rows', 'data'))->values((int) $id, serialize($data));
 
@@ -1391,6 +1436,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
     if (isset($source['database']) && $source['database'] == 'on' && isset($source['dbTable'])) {
       $core = $this->environment->getModule('core');
       $dbTableModel = $core->getModelsFactory()->get('DBTables', 'tables');
+      $settings['source']['dbValuesAsText'] = $this->isDbValuesAsText($id, $settings) ? 'on' : 'off';
       return $dbTableModel->getRowsData($settings, false, $attributes);
     }
     if ($this->environment->isWoo() && $this->environment->getModule('woocommerce') !== null) {
@@ -1439,6 +1485,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
     if (isset($source['database']) && $source['database'] == 'on' && isset($source['dbTable'])) {
       $core = $this->environment->getModule('core');
       $dbTableModel = $core->getModelsFactory()->get('DBTables', 'tables');
+      $settings['source']['dbValuesAsText'] = $this->isDbValuesAsText($id, $settings) ? 'on' : 'off';
       return $dbTableModel->getRowsData($settings, $ids, $attributes);
     }
 
@@ -1817,18 +1864,288 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
     if (count($rows) === 0) {
       throw new InvalidArgumentException('Too few rows.');
     }
+    if (!$remove) {
+      $this->addRows($id, $rows);
+      return;
+    }
 
+    // The new rows are written first and the old ones are taken out only when all of them are in: a write that fails
+    // half way (a value the database refuses, a lost connection) keeps the table as it was (B134). Rows are read in
+    // the order of their ids, so the new rows take the places of the old ones.
+    $oldIds = $this->getRowIds($id);
+    $this->addRows($id, $rows, function () use ($id, $oldIds) {
+      $this->deleteRowsById($id, $oldIds);
+    });
+  }
+
+  /**
+   * Adds rows to the table all together or not at all: in a transaction where the engine has them, and the rows
+   * written so far are taken out by hand where it has not (MyISAM).
+   * @param int $id Table id
+   * @param array $rows
+   * @param callable|null $afterInsert Runs in the same transaction after the rows are in
+   * @return int[] Ids of the new rows
+   */
+  public function addRows($id, array $rows, $afterInsert = null)
+  {
+    $newIds = [];
+    $this->transactionStart();
     try {
-      if ($remove) {
-        $this->removeRows($id);
-      }
-
       foreach ($rows as $row) {
-        $this->addRow($id, $row);
+        $newIds[] = (int) $this->addRow($id, (array) $row);
       }
+      if (is_callable($afterInsert)) {
+        call_user_func($afterInsert);
+      }
+      $this->transactionCommit();
     } catch (Throwable $e) {
+      $this->transactionRollback();
+      try {
+        $this->deleteRowsById($id, $newIds);
+      } catch (Throwable $ignored) {
+        // Nothing more can be done here; the first error is the one to report
+      }
       throw new RuntimeException(sprintf('Failed to set rows: %s', $e->getMessage()));
     }
+
+    return $newIds;
+  }
+
+  /**
+   * Deletes the given rows of the table.
+   * @param int $id Table id
+   * @param int[] $rowIds
+   */
+  public function deleteRowsById($id, array $rowIds)
+  {
+    $rowIds = array_values(array_filter(array_map('intval', $rowIds)));
+    foreach (array_chunk($rowIds, 500) as $chunk) {
+      $this->db->query($this->db->prepare('DELETE FROM ' . $this->getTable('rows') . ' WHERE table_id = %d AND id IN (' . implode(',', $chunk) . ')', (int) $id));
+      if ($this->db->last_error) {
+        throw new RuntimeException($this->db->last_error);
+      }
+    }
+  }
+
+  /**
+   * The row at the given place of the table (0 = the first row), with its id.
+   * @param int $id Table id
+   * @param int $index
+   * @return array|null ['id' => row id, 'row' => row data], or null when there is no such row
+   */
+  public function getRowAt($id, $index)
+  {
+    $ids = $this->getRowIds($id, 1, max(0, (int) $index));
+    if (empty($ids)) {
+      return null;
+    }
+    $data = $this->db->get_var($this->db->prepare('SELECT data FROM ' . $this->getTable('rows') . ' WHERE id = %d', (int) $ids[0]));
+    if ($this->db->last_error) {
+      throw new RuntimeException($this->db->last_error);
+    }
+    $row = @unserialize((string) $data, ['allowed_classes' => false]);
+
+    return ['id' => (int) $ids[0], 'row' => $this->prepareRowsData(is_array($row) ? $row : [], false)];
+  }
+
+  /**
+   * Values of a database table (PRO source "Database") are printed as text: no HTML, no shortcodes, so a table that
+   * shows what visitors write (form entries of another plugin) can not carry a script (B110). The table setting
+   * source.dbValuesAsText decides; without it the tables made after 1.18.2 have it on and the older ones off, so
+   * their output stays as it was until the option is switched on.
+   * @param int $id
+   * @param array $settings
+   * @return bool
+   */
+  public function isDbValuesAsText($id, $settings)
+  {
+    if (is_array($settings) && isset($settings['source']['dbValuesAsText'])) {
+      return $settings['source']['dbValuesAsText'] === 'on';
+    }
+    $fromId = (int) get_option($this->environment->getConfig()->get('db_prefix') . 'db_text_from_id', 0);
+
+    return $fromId > 0 && (int) $id >= $fromId;
+  }
+
+  /**
+   * The settings without the logins and passwords of the FTP import and of the external database: the REST API (and the
+   * AI agents on top of it) never gets them (B137).
+   * @param array $settings
+   * @param string[] $hidden Gets the paths that had a value
+   * @return array
+   */
+  public function hideSecretSettings(array $settings, &$hidden = [])
+  {
+    $hidden = [];
+    foreach (['features.import.ftp.login', 'features.import.ftp.password', 'source.dbLogin', 'source.dbPassword', 'source.dbName'] as $path) {
+      $keys = explode('.', $path);
+      $last = array_pop($keys);
+      $node = &$settings;
+      foreach ($keys as $key) {
+        if (!isset($node[$key]) || !is_array($node[$key])) {
+          unset($node);
+          continue 2;
+        }
+        $node = &$node[$key];
+      }
+      if (isset($node[$last]) && $node[$last] !== '') {
+        $node[$last] = '';
+        $hidden[] = $path;
+      }
+      unset($node);
+    }
+
+    return $settings;
+  }
+
+  /**
+   * The text a column of the plugin's tables can hold. Tables made on old sites may keep their text in latin1, cp1251
+   * or utf8 (3 bytes) instead of utf8mb4, and WordPress refuses the whole query when one character does not fit
+   * (B135). Such characters are kept as HTML entities (&#10003;), the way WordPress keeps emoji in utf8 tables; the
+   * page shows them as before. Columns in utf8mb4 get the text as it is.
+   * @param mixed $value A string, or an array of them (any depth)
+   * @param string $table
+   * @param string $column
+   * @return mixed
+   */
+  public function fitToColumn($value, $table, $column)
+  {
+    if (!$this->columnNeedsFit($table, $column)) {
+      return $value;
+    }
+
+    return $this->fitValue($value, $this->getColumnCharset($table, $column));
+  }
+
+  /**
+   * Turns back the entities fitToColumn() made: only the characters the column can not hold, so a value reads as it was
+   * typed. Columns in utf8mb4 are left alone.
+   * @param mixed $value A string, or an array of them (any depth)
+   * @param string $table
+   * @param string $column
+   * @return mixed
+   */
+  public function unfitFromColumn($value, $table, $column)
+  {
+    if (!$this->columnNeedsFit($table, $column)) {
+      return $value;
+    }
+
+    return $this->unfitValue($value, $this->getColumnCharset($table, $column));
+  }
+
+  /**
+   * @param string $table
+   * @param string $column
+   * @return bool The column can not hold every character
+   */
+  private function columnNeedsFit($table, $column)
+  {
+    $charset = $this->getColumnCharset($table, $column);
+
+    return $charset !== '' && $charset !== 'utf8mb4' && $charset !== 'binary';
+  }
+
+  /**
+   * @param string $table
+   * @param string $column
+   * @return string MySQL charset of the column, '' when unknown
+   */
+  private function getColumnCharset($table, $column)
+  {
+    $key = $table . '.' . $column;
+    if (!isset($this->columnCharsets[$key])) {
+      $charset = method_exists($this->db, 'get_col_charset') ? $this->db->get_col_charset($table, $column) : false;
+      $this->columnCharsets[$key] = is_string($charset) ? strtolower($charset) : '';
+    }
+
+    return $this->columnCharsets[$key];
+  }
+
+  /**
+   * @param mixed $value
+   * @param string $charset MySQL charset of the column
+   * @return mixed
+   */
+  private function unfitValue($value, $charset)
+  {
+    if (is_array($value)) {
+      foreach ($value as $k => $v) {
+        $value[$k] = $this->unfitValue($v, $charset);
+      }
+      return $value;
+    }
+    if (!is_string($value) || strpos($value, '&#') === false || !function_exists('mb_chr')) {
+      return $value;
+    }
+    $self = $this;
+    $result = preg_replace_callback('/&#(\d{3,7});/', function ($match) use ($self, $charset) {
+      $code = (int) $match[1];
+      $char = $code > 127 && $code <= 0x10ffff && ($code < 0xd800 || $code > 0xdfff) ? mb_chr($code, 'UTF-8') : false;
+      // Only what fitValue() would have written: a character the column can hold was typed as an entity on purpose
+      return is_string($char) && $self->fitsColumnCharset($char, $charset) === false ? $char : $match[0];
+    }, $value);
+
+    return is_string($result) ? $result : $value;
+  }
+
+  /**
+   * @param string $char One UTF-8 character
+   * @param string $charset MySQL charset
+   * @return bool
+   */
+  public function fitsColumnCharset($char, $charset)
+  {
+    return $this->fitValue($char, $charset) === $char;
+  }
+
+  /**
+   * @param mixed $value
+   * @param string $charset MySQL charset of the column
+   * @return mixed
+   */
+  private function fitValue($value, $charset)
+  {
+    if (is_array($value)) {
+      foreach ($value as $k => $v) {
+        $value[$k] = $this->fitValue($v, $charset);
+      }
+      return $value;
+    }
+    if (!is_string($value) || !preg_match('/[^\x00-\x7F]/', $value)) {
+      return $value;
+    }
+    if ($charset === 'utf8' || $charset === 'utf8mb3') {
+      // Only the characters outside the Basic Multilingual Plane (emoji and the like) need 4 bytes
+      $fitted = preg_replace_callback('/[\x{10000}-\x{10FFFF}]/u', function ($match) {
+        return '&#' . mb_ord($match[0], 'UTF-8') . ';';
+      }, $value);
+      return is_string($fitted) ? $fitted : $value;
+    }
+    $encodings = [
+      'latin1' => 'Windows-1252', 'cp1252' => 'Windows-1252', 'cp1251' => 'Windows-1251', 'cp1250' => 'Windows-1250', 'cp1256' => 'Windows-1256', 'cp1257' => 'Windows-1257',
+      'latin2' => 'ISO-8859-2', 'latin5' => 'ISO-8859-9', 'latin7' => 'ISO-8859-13', 'greek' => 'ISO-8859-7', 'hebrew' => 'ISO-8859-8', 'koi8r' => 'KOI8-R', 'koi8u' => 'KOI8-U',
+      'ascii' => 'ASCII', 'sjis' => 'SJIS', 'cp932' => 'SJIS-win', 'ujis' => 'EUC-JP', 'eucjpms' => 'eucJP-win', 'euckr' => 'EUC-KR', 'gb2312' => 'EUC-CN', 'gbk' => 'CP936', 'big5' => 'BIG-5',
+    ];
+    if (!isset($encodings[$charset]) || !function_exists('mb_convert_encoding') || !function_exists('mb_ord')) {
+      return $value;
+    }
+    $chars = preg_split('//u', $value, -1, PREG_SPLIT_NO_EMPTY);
+    if (!is_array($chars)) {
+      return $value;
+    }
+    $encoding = $encodings[$charset];
+    $fitted = '';
+    foreach ($chars as $char) {
+      if (strlen($char) === 1) {
+        $fitted .= $char;
+        continue;
+      }
+      $back = @mb_convert_encoding((string) @mb_convert_encoding($char, $encoding, 'UTF-8'), 'UTF-8', $encoding);
+      $fitted .= $back === $char ? $char : '&#' . mb_ord($char, 'UTF-8') . ';';
+    }
+
+    return $fitted;
   }
 
   public function setRowsImport($id, array $rows)
@@ -1858,6 +2175,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
     if ($raw) {
       $data = $this->prepareRowsData($data);
     }
+    $data = $this->fitToColumn($data, $this->getTable('rows'), 'data');
     $update = $this->getQueryBuilder()
       ->update($this->getTable('rows'))
       ->where('id', '=', (int) $id)
@@ -1886,6 +2204,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
 
   public function setMeta($id, array $meta)
   {
+    $meta = $this->fitToColumn($meta, $this->getTable('tables'), 'meta');
     $query = $this->getQueryBuilder()
       ->update($this->getTable())
       ->where('id', '=', (int) $id)
@@ -1912,11 +2231,17 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
 
     $table->view_id = $table->id . '_' . mt_rand(1, 99999);
     $table->table_type = !empty($table->table_type) ? sanitize_key($table->table_type) : 'default';
+    if (isset($table->title) && is_string($table->title)) {
+      $table->title = $this->unfitFromColumn($table->title, $this->getTable('tables'), 'title');
+    }
     $table->columns = $this->getColumns($table->id);
 
     $table->settings = htmlspecialchars_decode((string) $table->settings, ENT_QUOTES);
     $table->settings = $this->fixIncorrectSerialize($table->settings);
     $table->settings = unserialize($table->settings, ['allowed_classes' => false]);
+    if (is_array($table->settings)) {
+      $table->settings = $this->unfitFromColumn($table->settings, $this->getTable('tables'), 'settings');
+    }
     if (is_array($table->settings) && (empty($table->settings['tableType']) || ($table->table_type !== 'default' && $table->settings['tableType'] !== $table->table_type))) {
       $table->settings['tableType'] = $table->table_type;
     }
@@ -1926,6 +2251,9 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
       $table->meta = htmlspecialchars_decode((string) $table->meta, ENT_QUOTES);
       $table->meta = $this->fixIncorrectSerialize($table->meta);
       $table->meta = unserialize($table->meta, ['allowed_classes' => false]);
+      if (is_array($table->meta)) {
+        $table->meta = $this->unfitFromColumn($table->meta, $this->getTable('tables'), 'meta');
+      }
     }
 
     return $table;
@@ -2050,6 +2378,9 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
       $resultWithSlashes = htmlspecialchars_decode((string) $result, ENT_QUOTES);
       $resultWithSlashes = $this->fixIncorrectSerialize($resultWithSlashes);
       $result = unserialize($resultWithSlashes, ['allowed_classes' => false]);
+      if (is_array($result)) {
+        $result = $this->unfitFromColumn($result, $this->getTable('tables'), 'settings');
+      }
     }
     return $result;
   }
@@ -2068,6 +2399,9 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
       $resultWithSlashes = htmlspecialchars_decode((string) $result, ENT_QUOTES);
       $resultWithSlashes = $this->fixIncorrectSerialize($resultWithSlashes);
       $result = unserialize($resultWithSlashes, ['allowed_classes' => false]);
+      if (is_array($result)) {
+        $result = $this->unfitFromColumn($result, $this->getTable('tables'), 'meta');
+      }
     }
 
     return $result;

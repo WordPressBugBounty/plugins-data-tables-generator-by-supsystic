@@ -349,7 +349,7 @@ class SupsysticTables_Wizard_Model_Builder extends SupsysticTables_Core_BaseMode
   /**
    * The rules the editor writes for these styles (see the "Table Styling" part of tables.view.js).
    */
-  private function getCustomCss(array $styles)
+  public function getCustomCss(array $styles)
   {
     $table = '#supsystic-table-{id}';
     $wrapper = $table . '_wrapper';
