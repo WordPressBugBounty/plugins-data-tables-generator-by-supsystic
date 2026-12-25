@@ -34,6 +34,10 @@
 .stHidden {
   display: none;
 }
+/* "View cart" waits hidden until a product is added: WooCommerce and themes give a.added_to_cart its own display */
+.supsystic-tables-wrap a.added_to_cart.stHidden {
+  display: none !important;
+}
 .s-notify .woocommerce-error {
   margin-bottom: 0;
 }

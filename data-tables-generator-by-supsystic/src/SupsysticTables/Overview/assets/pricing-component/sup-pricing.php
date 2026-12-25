@@ -3,7 +3,7 @@
  * Supsystic pricing component (2026-12-02): renders the plugin price matrix of supsystic.com (licence switch,
  * "1 Year" and "Lifetime" cards with the renewal line, Buy Now, guarantee) and the Bundle block under it, from a
  * JSON config (configs/<plugin>.json + configs/bundle.json). Pair it with sup-pricing.css and sup-pricing.js.
- * Plain PHP (no WordPress functions needed), safe to include from several plugins.
+ * Needs WordPress (its texts go through gettext), safe to include from several plugins.
  *
  *   require_once __DIR__ . '/pricing-component/sup-pricing.php';
  *   echo sup_pr_render_file(__DIR__ . '/pricing-component/configs/dt.json');
@@ -76,30 +76,30 @@ if (!function_exists('sup_pr_render')) {
     $badge = isset($args['badge']) ? (string) $args['badge'] : '';
     $withBundle = isset($args['bundle']) ? (bool) $args['bundle'] : !empty($cfg['bundle']);
     $licences = [
-      1 => ['Personal', '1 site', '1 Site License', 'user'],
-      5 => ['Multi-site', 'Up to 5 sites', 'Up to 5 Sites', 'users'],
-      100 => ['Agency', 'Up to 100 sites', 'Up to 100 sites', 'building'],
+      1 => [__('Personal', 'data-tables-generator-by-supsystic'), __('1 site', 'data-tables-generator-by-supsystic'), __('1 Site License', 'data-tables-generator-by-supsystic'), 'user'],
+      5 => [__('Multi-site', 'data-tables-generator-by-supsystic'), __('Up to 5 sites', 'data-tables-generator-by-supsystic'), __('Up to 5 Sites', 'data-tables-generator-by-supsystic'), 'users'],
+      100 => [__('Agency', 'data-tables-generator-by-supsystic'), __('Up to 100 sites', 'data-tables-generator-by-supsystic'), __('Up to 100 sites', 'data-tables-generator-by-supsystic'), 'building'],
     ];
 
     $o = '<div class="sup-pr" id="' . sup_pr_e($id) . '" data-tier="' . $tier . '" data-plugin="' . sup_pr_e($cfg['plugin']) . '">';
     if (!isset($args['heading']) || $args['heading']) {
-      $o .= '<div class="sup-pr-head"><div class="sup-pr-eyebrow">' . sup_pr_e(isset($args['eyebrow']) ? $args['eyebrow'] : 'Licensing') . '</div>'
-        . '<h2 class="sup-pr-title">' . sup_pr_e(isset($args['title']) ? $args['title'] : 'Choose your licence and get started') . '</h2>'
-        . '<p class="sup-pr-sub">' . sup_pr_e(isset($args['sub']) ? $args['sub'] : 'Flexible options for individuals, businesses and agencies.') . '</p></div>';
+      $o .= '<div class="sup-pr-head"><div class="sup-pr-eyebrow">' . sup_pr_e(isset($args['eyebrow']) ? $args['eyebrow'] : __('Licensing', 'data-tables-generator-by-supsystic')) . '</div>'
+        . '<h2 class="sup-pr-title">' . sup_pr_e(isset($args['title']) ? $args['title'] : __('Choose your licence and get started', 'data-tables-generator-by-supsystic')) . '</h2>'
+        . '<p class="sup-pr-sub">' . sup_pr_e(isset($args['sub']) ? $args['sub'] : __('Flexible options for individuals, businesses and agencies.', 'data-tables-generator-by-supsystic')) . '</p></div>';
     }
-    $o .= '<div class="sup-pr-tabs" role="tablist" aria-label="Licence">';
+    $o .= '<div class="sup-pr-tabs" role="tablist" aria-label="' . sup_pr_e(__('Licence', 'data-tables-generator-by-supsystic')) . '">';
     foreach ($licences as $t => $l) {
       $on = $t === $tier;
       $o .= '<button type="button" class="sup-pr-tab' . ($on ? ' is-active' : '') . '" role="tab" id="' . sup_pr_e($id . '-tab-' . $t) . '" aria-controls="' . sup_pr_e($id . '-panel-' . $t) . '" aria-selected="' . ($on ? 'true' : 'false') . '" data-sup-pr-tier="' . $t . '">'
-        . '<span class="sup-pr-tab-icon">' . $I[$l[3]] . '</span><span><span class="sup-pr-tab-name">' . $l[0] . '</span><span class="sup-pr-tab-sites">' . $l[1] . '</span></span></button>';
+        . '<span class="sup-pr-tab-icon">' . $I[$l[3]] . '</span><span><span class="sup-pr-tab-name">' . sup_pr_e($l[0]) . '</span><span class="sup-pr-tab-sites">' . sup_pr_e($l[1]) . '</span></span></button>';
     }
-    $o .= '</div><p class="sup-pr-hint">Choose your licence first, then your term.</p>';
+    $o .= '</div><p class="sup-pr-hint">' . sup_pr_e(__('Choose your licence first, then your term.', 'data-tables-generator-by-supsystic')) . '</p>';
 
     $features = function ($t) use ($licences, $I) {
       return '<ul class="sup-pr-features">'
         . '<li class="sup-pr-feature">' . $I['check'] . sup_pr_e($licences[$t][2]) . '</li>'
-        . '<li class="sup-pr-feature">' . $I['check'] . 'All Pro Features</li>'
-        . '<li class="sup-pr-feature">' . $I['check'] . 'Premium Support</li></ul>';
+        . '<li class="sup-pr-feature">' . $I['check'] . sup_pr_e(__('All Pro Features', 'data-tables-generator-by-supsystic')) . '</li>'
+        . '<li class="sup-pr-feature">' . $I['check'] . sup_pr_e(__('Premium Support', 'data-tables-generator-by-supsystic')) . '</li></ul>';
     };
     $badgeHtml = $badge !== '' ? '<span class="sup-pr-badge">' . $I['tag'] . sup_pr_e($badge) . '</span>' : '';
 
@@ -111,44 +111,44 @@ if (!function_exists('sup_pr_render')) {
       $y = $row['year'];
       $f = $row['life'];
       $o .= '<div class="sup-pr-panel" role="tabpanel" id="' . sup_pr_e($id . '-panel-' . $t) . '" aria-labelledby="' . sup_pr_e($id . '-tab-' . $t) . '" data-sup-pr-panel="' . $t . '"' . ($t === $tier ? '' : ' hidden') . '><div class="sup-pr-grid">';
-      $o .= '<div class="sup-pr-card sup-pr-year"><div class="sup-pr-card-head">1 Year</div><div class="sup-pr-price">' . $badgeHtml
-        . '<div class="sup-pr-amount-row"><span class="sup-pr-amount"><span class="sup-pr-cur">' . sup_pr_e($cur) . '</span>' . number_format((float) $y['price']) . '</span><span class="sup-pr-per">/ year</span></div>'
-        . '<div class="sup-pr-note">Renews at ' . sup_pr_money($y['renew'], $cur) . '/year</div></div>'
+      $o .= '<div class="sup-pr-card sup-pr-year"><div class="sup-pr-card-head">' . sup_pr_e(__('1 Year', 'data-tables-generator-by-supsystic')) . '</div><div class="sup-pr-price">' . $badgeHtml
+        . '<div class="sup-pr-amount-row"><span class="sup-pr-amount"><span class="sup-pr-cur">' . sup_pr_e($cur) . '</span>' . number_format((float) $y['price']) . '</span><span class="sup-pr-per">' . sup_pr_e(__('/ year', 'data-tables-generator-by-supsystic')) . '</span></div>'
+        . '<div class="sup-pr-note">' . sprintf(/* translators: %s: price */ sup_pr_e(__('Renews at %s/year', 'data-tables-generator-by-supsystic')), sup_pr_money($y['renew'], $cur)) . '</div></div>'
         . $features($t)
-        . '<div class="sup-pr-cta"><a class="sup-pr-btn" href="' . sup_pr_e(sup_pr_buy_url($y['pid'], $coupon)) . '" target="_blank" rel="noopener">Buy Now</a><div class="sup-pr-guarantee">30-Day Money Back Guarantee</div></div></div>';
-      $o .= '<div class="sup-pr-card sup-pr-life"><div class="sup-pr-card-head">Lifetime</div><div class="sup-pr-price">' . $badgeHtml
+        . '<div class="sup-pr-cta"><a class="sup-pr-btn" href="' . sup_pr_e(sup_pr_buy_url($y['pid'], $coupon)) . '" target="_blank" rel="noopener">' . sup_pr_e(__('Buy Now', 'data-tables-generator-by-supsystic')) . '</a><div class="sup-pr-guarantee">' . sup_pr_e(__('30-Day Money Back Guarantee', 'data-tables-generator-by-supsystic')) . '</div></div></div>';
+      $o .= '<div class="sup-pr-card sup-pr-life"><div class="sup-pr-card-head">' . sup_pr_e(__('Lifetime', 'data-tables-generator-by-supsystic')) . '</div><div class="sup-pr-price">' . $badgeHtml
         . '<div class="sup-pr-amount-row"><span class="sup-pr-amount"><span class="sup-pr-cur">' . sup_pr_e($cur) . '</span>' . number_format((float) $f['price']) . '</span></div>'
-        . '<div class="sup-pr-note">PRO features forever · updates and support for 2 years</div>'
-        . '<div class="sup-pr-note">Then ' . sup_pr_money($f['updates'], $cur) . '/year for updates (optional)</div></div>'
+        . '<div class="sup-pr-note">' . sup_pr_e(__('PRO features forever · updates and support for 2 years', 'data-tables-generator-by-supsystic')) . '</div>'
+        . '<div class="sup-pr-note">' . sprintf(/* translators: %s: price */ sup_pr_e(__('Then %s/year for updates (optional)', 'data-tables-generator-by-supsystic')), sup_pr_money($f['updates'], $cur)) . '</div></div>'
         . $features($t)
-        . '<div class="sup-pr-cta"><a class="sup-pr-btn" href="' . sup_pr_e(sup_pr_buy_url($f['pid'], $coupon)) . '" target="_blank" rel="noopener">Buy Now</a><div class="sup-pr-guarantee">30-Day Money Back Guarantee</div></div></div>';
+        . '<div class="sup-pr-cta"><a class="sup-pr-btn" href="' . sup_pr_e(sup_pr_buy_url($f['pid'], $coupon)) . '" target="_blank" rel="noopener">' . sup_pr_e(__('Buy Now', 'data-tables-generator-by-supsystic')) . '</a><div class="sup-pr-guarantee">' . sup_pr_e(__('30-Day Money Back Guarantee', 'data-tables-generator-by-supsystic')) . '</div></div></div>';
       $o .= '</div></div>';
     }
 
     if ($withBundle && !empty($bundle['tiers'])) {
-      $sizes = [1 => '1 site', 5 => 'up to 5 sites', 100 => 'up to 100 sites'];
+      $sizes = [1 => __('1 site', 'data-tables-generator-by-supsystic'), 5 => __('up to 5 sites', 'data-tables-generator-by-supsystic'), 100 => __('up to 100 sites', 'data-tables-generator-by-supsystic')];
       $o .= '<div class="sup-pr-bndl" role="region" aria-labelledby="' . sup_pr_e($id . '-bndl') . '"><div class="sup-pr-bndl-intro">'
-        . '<div class="sup-pr-bndl-eyebrow">Bundle</div>'
-        . '<h3 class="sup-pr-bndl-title" id="' . sup_pr_e($id . '-bndl') . '">' . sup_pr_e($bundle['title']) . ' <span>' . sup_pr_e($bundle['titleAccent']) . '</span></h3>'
-        . '<p class="sup-pr-bndl-sub">' . sup_pr_e($bundle['sub']) . '</p><ul class="sup-pr-bndl-chips" aria-label="Included PRO plugins">';
+        . '<div class="sup-pr-bndl-eyebrow">' . sup_pr_e(__('Bundle', 'data-tables-generator-by-supsystic')) . '</div>'
+        . '<h3 class="sup-pr-bndl-title" id="' . sup_pr_e($id . '-bndl') . '">' . sup_pr_e(__($bundle['title'], 'data-tables-generator-by-supsystic')) . ' <span>' . sup_pr_e(__($bundle['titleAccent'], 'data-tables-generator-by-supsystic')) . '</span></h3>'
+        . '<p class="sup-pr-bndl-sub">' . sup_pr_e(__($bundle['sub'], 'data-tables-generator-by-supsystic')) . '</p><ul class="sup-pr-bndl-chips" aria-label="' . sup_pr_e(__('Included PRO plugins', 'data-tables-generator-by-supsystic')) . '">';
       foreach ($bundle['chips'] as $c) {
         $o .= '<li class="sup-pr-bndl-chip' . ($c[0] === (isset($cfg['current']) ? $cfg['current'] : '') ? ' is-current' : '') . '" style="--c:' . sup_pr_e($c[2]) . '">' . sup_pr_e($c[1]) . '</li>';
       }
-      $o .= '</ul><p class="sup-pr-bndl-safe">' . $I['shield'] . '30-day money-back guarantee</p></div>';
+      $o .= '</ul><p class="sup-pr-bndl-safe">' . $I['shield'] . sup_pr_e(__('30-day money-back guarantee', 'data-tables-generator-by-supsystic')) . '</p></div>';
       foreach ($sizes as $t => $size) {
         if (empty($bundle['tiers'][(string) $t])) {
           continue;
         }
         $b = $bundle['tiers'][(string) $t];
         $o .= '<div class="sup-pr-bndl-opts" data-sup-pr-panel="' . $t . '"' . ($t === $tier ? '' : ' hidden') . '>'
-          . '<div class="sup-pr-bndl-opt sup-pr-bndl-opt-year"><div class="sup-pr-bndl-name">Bundle ' . $size . ' · 1 year</div>'
-          . '<div class="sup-pr-bndl-price"><span class="sup-pr-bndl-cur">' . sup_pr_e($cur) . '</span><span class="sup-pr-bndl-num">' . number_format((float) $b['year']['price']) . '</span><span class="sup-pr-bndl-per">/ year</span></div>'
-          . '<p class="sup-pr-bndl-note">PRO features and updates for 1 year, renews at ' . sup_pr_money($b['year']['renew'], $cur) . '/year</p>'
-          . '<a class="sup-pr-bndl-btn sup-pr-bndl-btn-year" href="' . sup_pr_e(sup_pr_buy_url($b['year']['pid'])) . '" target="_blank" rel="noopener">Get the 1-year Bundle</a></div>'
-          . '<div class="sup-pr-bndl-opt sup-pr-bndl-opt-life"><div class="sup-pr-bndl-name">Bundle ' . $size . ' · Lifetime</div>'
-          . '<div class="sup-pr-bndl-price"><span class="sup-pr-bndl-cur">' . sup_pr_e($cur) . '</span><span class="sup-pr-bndl-num">' . number_format((float) $b['life']['price']) . '</span><span class="sup-pr-bndl-per">one-time</span></div>'
-          . '<p class="sup-pr-bndl-note">PRO features forever · updates and support for 2 years, then ' . sup_pr_money($b['life']['updates'], $cur) . '/year for updates (optional)</p>'
-          . '<a class="sup-pr-bndl-btn sup-pr-bndl-btn-life" href="' . sup_pr_e(sup_pr_buy_url($b['life']['pid'])) . '" target="_blank" rel="noopener">Get the Lifetime Bundle</a></div>'
+          . '<div class="sup-pr-bndl-opt sup-pr-bndl-opt-year"><div class="sup-pr-bndl-name">' . sprintf(/* translators: %s: number of sites, e.g. up to 5 sites */ sup_pr_e(__('Bundle %s · 1 year', 'data-tables-generator-by-supsystic')), sup_pr_e($size)) . '</div>'
+          . '<div class="sup-pr-bndl-price"><span class="sup-pr-bndl-cur">' . sup_pr_e($cur) . '</span><span class="sup-pr-bndl-num">' . number_format((float) $b['year']['price']) . '</span><span class="sup-pr-bndl-per">' . sup_pr_e(__('/ year', 'data-tables-generator-by-supsystic')) . '</span></div>'
+          . '<p class="sup-pr-bndl-note">' . sprintf(/* translators: %s: price */ sup_pr_e(__('PRO features and updates for 1 year, renews at %s/year', 'data-tables-generator-by-supsystic')), sup_pr_money($b['year']['renew'], $cur)) . '</p>'
+          . '<a class="sup-pr-bndl-btn sup-pr-bndl-btn-year" href="' . sup_pr_e(sup_pr_buy_url($b['year']['pid'])) . '" target="_blank" rel="noopener">' . sup_pr_e(__('Get the 1-year Bundle', 'data-tables-generator-by-supsystic')) . '</a></div>'
+          . '<div class="sup-pr-bndl-opt sup-pr-bndl-opt-life"><div class="sup-pr-bndl-name">' . sprintf(/* translators: %s: number of sites, e.g. up to 5 sites */ sup_pr_e(__('Bundle %s · Lifetime', 'data-tables-generator-by-supsystic')), sup_pr_e($size)) . '</div>'
+          . '<div class="sup-pr-bndl-price"><span class="sup-pr-bndl-cur">' . sup_pr_e($cur) . '</span><span class="sup-pr-bndl-num">' . number_format((float) $b['life']['price']) . '</span><span class="sup-pr-bndl-per">' . sup_pr_e(__('one-time', 'data-tables-generator-by-supsystic')) . '</span></div>'
+          . '<p class="sup-pr-bndl-note">' . sprintf(/* translators: %s: price */ sup_pr_e(__('PRO features forever · updates and support for 2 years, then %s/year for updates (optional)', 'data-tables-generator-by-supsystic')), sup_pr_money($b['life']['updates'], $cur)) . '</p>'
+          . '<a class="sup-pr-bndl-btn sup-pr-bndl-btn-life" href="' . sup_pr_e(sup_pr_buy_url($b['life']['pid'])) . '" target="_blank" rel="noopener">' . sup_pr_e(__('Get the Lifetime Bundle', 'data-tables-generator-by-supsystic')) . '</a></div>'
           . '</div>';
       }
       $o .= '</div>';

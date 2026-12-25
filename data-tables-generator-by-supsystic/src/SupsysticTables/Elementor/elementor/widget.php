@@ -20,7 +20,7 @@ class Widget_Supsystic_Data_Tables extends Widget_Base
   public function get_title()
   {
     // In the shared "Supsystic" panel category, so no "by Supsystic" (plugins/.claude/fix/shared/gutenberg-supsystic-category.md)
-    return esc_html__('Data Tables', 'supsystic_tables');
+    return esc_html__('Data Tables', 'data-tables-generator-by-supsystic');
   }
 
   public function get_icon()
@@ -54,15 +54,15 @@ class Widget_Supsystic_Data_Tables extends Widget_Base
   protected function register_controls()
   {
     $this->start_controls_section('section_supsystic_data_table', [
-      'label' => esc_html__('Table', 'supsystic_tables'),
+      'label' => esc_html__('Table', 'data-tables-generator-by-supsystic'),
     ]);
 
     $options = $this->getTableOptions();
 
     $this->add_control('table_id', [
-      'label' => esc_html__('Select table', 'supsystic_tables'),
+      'label' => esc_html__('Select table', 'data-tables-generator-by-supsystic'),
       'type' => Controls_Manager::SELECT,
-      'options' => $options ?: ['' => esc_html__('No tables yet - create one first', 'supsystic_tables')],
+      'options' => $options ?: ['' => esc_html__('No tables yet - create one first', 'data-tables-generator-by-supsystic')],
       'default' => $options ? (string) array_key_first($options) : '',
     ]);
 
@@ -71,10 +71,10 @@ class Widget_Supsystic_Data_Tables extends Widget_Base
     if (current_user_can('manage_options')) {
       $base = admin_url('admin.php?page=supsystic-tables');
       $links = [
-        '<a class="supsystic-tables-el-edit" href="' . esc_url($base) . '" data-base="' . esc_url($base . '&module=tables&action=view&id=') . '" target="_blank">' . esc_html__('Edit this table in Data Tables', 'supsystic_tables') . '</a>',
-        '<a href="' . esc_url($base . '#add') . '" target="_blank">' . esc_html__('Create a table in Data Tables', 'supsystic_tables') . '</a>',
-        '<a href="' . esc_url($base . '#add-woo') . '" target="_blank">' . esc_html__('Create a WooCommerce product table in Data Tables', 'supsystic_tables') . '</a>',
-        '<a href="' . esc_url($base . '#add-pricing') . '" target="_blank">' . esc_html__('Create a pricing table in Data Tables', 'supsystic_tables') . '</a>',
+        '<a class="supsystic-tables-el-edit" href="' . esc_url($base) . '" data-base="' . esc_url($base . '&module=tables&action=view&id=') . '" target="_blank">' . esc_html__('Edit this table in Data Tables', 'data-tables-generator-by-supsystic') . '</a>',
+        '<a href="' . esc_url($base . '#add') . '" target="_blank">' . esc_html__('Create a table in Data Tables', 'data-tables-generator-by-supsystic') . '</a>',
+        '<a href="' . esc_url($base . '#add-woo') . '" target="_blank">' . esc_html__('Create a WooCommerce product table in Data Tables', 'data-tables-generator-by-supsystic') . '</a>',
+        '<a href="' . esc_url($base . '#add-pricing') . '" target="_blank">' . esc_html__('Create a pricing table in Data Tables', 'data-tables-generator-by-supsystic') . '</a>',
       ];
       $this->add_control('supsystic_tables_links', [
         'type' => Controls_Manager::RAW_HTML,
@@ -95,7 +95,7 @@ class Widget_Supsystic_Data_Tables extends Widget_Base
       if (Plugin::$instance->editor->is_edit_mode()) {
         printf(
           '<div class="elementor-alert elementor-alert-info">%s</div>',
-          esc_html__('Select a Data Table to display it here.', 'supsystic_tables')
+          esc_html__('Select a Data Table to display it here.', 'data-tables-generator-by-supsystic')
         );
       }
       return;

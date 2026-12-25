@@ -33,12 +33,12 @@
                 <div class="stbCopyTextCodeSelectionShell supLg6 supMd12 supSm12 supXs12">
                     {% if not wooEditorBlocked %}
                     <div class="stb-table-title">
-                        <span id="stbTableTitleShell" title="Click to Edit">
+                        <span id="stbTableTitleShell" title="{{ environment.translate('Click to Edit') }}">
                             <span id="stbTableTitleLabel">{{ table.title }}</span>
                             <input type="text" id="stbTableTitleTxt" name="table_title" value="" style="display: none;" />
                             <i class="fa fa-fw fa-pencil"></i>
                         </span>
-                        <span class="stb-table-id">{{ 'ID ' ~ table.id }}</span>
+                        <span class="stb-table-id">{# translators: %s: table ID number #}{{ environment.translate('ID %s')|format(table.id) }}</span>
                         <span id="stbTableTitleEditMsg"></span>
                     </div>
                     {% endif %}
@@ -70,9 +70,9 @@
                     </div>
                         <div class="stbTooltipInfo">
                             {% if isWooProductTable %}
-                            {{ tooltip.icon("<b>Table Shortcode:</b> lets display the WooCommerce product table in the site content.<br /><br /><b>Table PHP code:</b> lets display the WooCommerce product table through themes/plugins files.", 'top', true) }}
+                            {{ tooltip.icon(environment.translate('<b>Table Shortcode:</b> lets display the WooCommerce product table in the site content.') ~ '<br /><br />' ~ environment.translate('<b>Table PHP code:</b> lets display the WooCommerce product table through themes/plugins files.'), 'top', true) }}
                             {% else %}
-                            {{ tooltip.icon("<b>Table Shortcode:</b> lets display the table in the site content.<br /><br /><b>Table Part Shortcode:</b> lets display just a part of table in the site content. You can display several rows or cols, for example, 'row=1,2,3', or set diapazone: 'row=1-3' or 'row=1-3,6'.<br /><br /><b>Value Shortcode:</b> lets display a value of single table cell in the site content.<br /><br /><b>Cell Shortcode:</b> lets display a table with single cell in the site content.<br /><br /><b>History Shortcode:</b> lets display an individual table data for each autorized user. Users can change the table data through editable fields on frontend. All user tables can be shown on Table History tab.<br /><br /><b>SQL Shortcode:</b> lets build a table using SQL-query with variables. SQL-query you can set on Settings->Source Tab.<br /><br /><b>Table PHP code:</b> lets display the table through themes/plugins files (for example in the site footer). You can use any shortcode in this way.", 'top', true) }}
+                            {{ tooltip.icon(environment.translate('<b>Table Shortcode:</b> lets display the table in the site content.') ~ '<br /><br />' ~ environment.translate('<b>Table Part Shortcode:</b> lets display just a part of table in the site content. You can display several rows or cols, for example, \'row=1,2,3\', or set diapazone: \'row=1-3\' or \'row=1-3,6\'.') ~ '<br /><br />' ~ environment.translate('<b>Value Shortcode:</b> lets display a value of single table cell in the site content.') ~ '<br /><br />' ~ environment.translate('<b>Cell Shortcode:</b> lets display a table with single cell in the site content.') ~ '<br /><br />' ~ environment.translate('<b>History Shortcode:</b> lets display an individual table data for each autorized user. Users can change the table data through editable fields on frontend. All user tables can be shown on Table History tab.') ~ '<br /><br />' ~ environment.translate('<b>SQL Shortcode:</b> lets build a table using SQL-query with variables. SQL-query you can set on Settings->Source Tab.') ~ '<br /><br />' ~ environment.translate('<b>Table PHP code:</b> lets display the table through themes/plugins files (for example in the site footer). You can use any shortcode in this way.'), 'top', true) }}
                             {% endif %}
                         </div>
                     </div>
@@ -229,7 +229,7 @@
                                     <div class="setting-label">
                                         <label for="table-elements-caption">
                                             {{ environment.translate('Caption') }}
-                                            {{ tooltip.icon('Check here if you want to show the name of the table above the table', 'top', true) }}
+                                            {{ tooltip.icon(environment.translate('Check here if you want to show the name of the table above the table'), 'top', true) }}
                                         </label>
                                     </div>
                                     <div class="setting-check">
@@ -242,7 +242,7 @@
                                     <div class="setting-label">
                                         <label for="table-elements-description">
                                             {{ environment.translate('Description') }}
-                                            {{ tooltip.icon('You can add short description to the table between title and table', 'top', true) }}
+                                            {{ tooltip.icon(environment.translate('You can add short description to the table between title and table'), 'top', true) }}
                                         </label>
                                     </div>
                                     <div class="setting-check">
@@ -272,7 +272,7 @@
                                     <div class="setting-label">
                                         <label for="table-elements-signature">
                                             {{ environment.translate('Signature') }}
-                                            {{ tooltip.icon('You can add signature under table footer', 'top', true) }}
+                                            {{ tooltip.icon(environment.translate('You can add signature under table footer'), 'top', true) }}
                                         </label>
                                     </div>
                                     <div class="setting-check">
@@ -465,12 +465,12 @@
                                     <div class="setting-label">
                                         <label for="autoIndex">
                                             {{ environment.translate('Auto Index') }}
-                                            {{ tooltip.icon('Add index (row number) to table.', 'top', true) }}
+                                            {{ tooltip.icon(environment.translate('Add index (row number) to table.'), 'top', true) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
                                         <select name="autoIndex" id="autoIndex">
-                                            {% for value, title in {'off': 'No index', 'first': 'Use first column', 'new':'Create new column'} %}
+                                            {% for value, title in {'off': environment.translate('No index'), 'first': environment.translate('Use first column'), 'new': environment.translate('Create new column')} %}
                                                 <option value="{{ value }}"
                                                     {% if table.settings.autoIndex == value %}
                                                         selected="selected"
@@ -543,9 +543,7 @@
                                     <div class="setting-label">
                                         <label for="editor-set-currency-format">
                                             {{ environment.translate('Currency') }}
-                                            {{ tooltip.icon(environment.translate('Set output format for currencies. Supports only 1 currency for 1 table. Besides here you can establish needed divider between integer and fractional parts and quantity of zeros at fractional part. For example:<br />
-                                            $ 1,000.000<br />
-                                            € 1.00')) }}
+                                            {{ tooltip.icon(environment.translate('Set output format for currencies. Supports only 1 currency for 1 table. Besides here you can establish needed divider between integer and fractional parts and quantity of zeros at fractional part. For example:<br /> $ 1,000.000<br /> € 1.00')) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
@@ -556,9 +554,7 @@
                                     <div class="setting-label">
                                         <label for="editor-set-percent-format">
                                             {{ environment.translate('Percent') }}
-                                            {{ tooltip.icon(environment.translate('Set output format for percent numbers. For example:<br />
-                                            10.00%<br />
-                                            10%')) }}
+                                            {{ tooltip.icon(environment.translate('Set output format for percent numbers. For example:<br /> 10.00%<br /> 10%')) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
@@ -569,9 +565,7 @@
                                     <div class="setting-label">
                                         <label for="editor-set-date-format">
                                             {{ environment.translate('Date') }}
-                                            {{ tooltip.icon(environment.translate('Set output format for date. For example:<br />
-                                            YYYY-MM-DD - 1991-12-25<br />
-                                            DD.MM.YY - 25.12.91')) }}
+                                            {{ tooltip.icon(environment.translate('Set output format for date. For example:<br /> YYYY-MM-DD - 1991-12-25<br /> DD.MM.YY - 25.12.91')) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
@@ -582,13 +576,7 @@
                                     <div class="setting-label">
                                         <label for="editor-set-time-duration-format">
                                             {{ environment.translate('Time / Duration') }}
-                                            {{ tooltip.icon(environment.translate('Set output format for time and duration. For example:<br />
-                                             1) time<br />
-                                             HH:mm - 18:00<br />
-                                             hh:mm a - 9:00 pm<br /><br />
-                                             2) duration<br />
-                                             hh:mm - 36:40<br />
-                                             hh:mm:ss - 36:40:12')) }}
+                                            {{ tooltip.icon(environment.translate('Set output format for time and duration. For example:<br /> 1) time<br /> HH:mm - 18:00<br /> hh:mm a - 9:00 pm<br /><br /> 2) duration<br /> hh:mm - 36:40<br /> hh:mm:ss - 36:40:12')) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
@@ -726,7 +714,7 @@
                                     <div class="setting-label">
                                         <label for="features-ordering">
                                             {{ environment.translate('Sorting') }}
-                                            {{ tooltip.icon('<p style="width:227px; padding:5px margin:0">To allow dynamic sorting with arrows you must enable Header option.</p><p style="width:227px; padding:5px margin:0;color:red">Note that if there are merged cells in the table sorting will be disabled.</p><img src="http://supsystic.com/_assets/tables/tooltip/Ordrering.jpg"/>', 'top', true) }}
+                                            {{ tooltip.icon('<p style="width:227px; padding:5px margin:0">' ~ environment.translate('To allow dynamic sorting with arrows you must enable Header option.') ~ '</p><p style="width:227px; padding:5px margin:0;color:red">' ~ environment.translate('Note that if there are merged cells in the table sorting will be disabled.') ~ '</p><img src="http://supsystic.com/_assets/tables/tooltip/Ordrering.jpg"/>', 'top', true) }}
                                         </label>
                                     </div>
                                     <div class="setting-check">
@@ -798,7 +786,7 @@
                                     <div class="setting-label">
                                         <label for="pagination-length">
                                             {{ environment.translate('Pagination List Content') }}
-                                            {{ tooltip.icon('Here you can set the number of rows to display on one Pagination page. Establish several numbers separated by comma to let users choose it personally. First number will be displayed by default. Since that the number of Pagination Pages will be recounted also.', 'top', true) }}
+                                            {{ tooltip.icon(environment.translate('Here you can set the number of rows to display on one Pagination page. Establish several numbers separated by comma to let users choose it personally. First number will be displayed by default. Since that the number of Pagination Pages will be recounted also.'), 'top', true) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
@@ -1262,11 +1250,7 @@
                                     <div class="setting-label">
                                         <label for="features-auto-width">
                                             {{ environment.translate('Auto Table Width') }}
-                                            {{ tooltip.icon(environment.translate('If checked - width of table columns will be calculated automatically for table width 100%.<br /><br />
-                                                Otherwise - you can set table width manually: columns width will be get from Fixed Table Width option
-                                                (toolbar on Editor tab) or calculated depending on the columns width in the table editor.<br /><br />
-                                                If you do not want to apply columns width at all - you should uncheck "Auto Table Width" option, set "Fixed Table Width"
-                                                option to "auto" and check "Compact Table" option.')) }}
+                                            {{ tooltip.icon(environment.translate('If checked - width of table columns will be calculated automatically for table width 100%.<br /><br /> Otherwise - you can set table width manually: columns width will be get from Fixed Table Width option (toolbar on Editor tab) or calculated depending on the columns width in the table editor.<br /><br /> If you do not want to apply columns width at all - you should uncheck "Auto Table Width" option, set "Fixed Table Width" option to "auto" and check "Compact Table" option.')) }}
 										</label>
 									</div>
                                     <div class="setting-check">
@@ -1776,15 +1760,17 @@
                                     <div class="setting-label">
                                         <label for="language-file">
                                             {{ environment.translate('Table Language') }}
-                                            {{ tooltip.icon(environment.translate('Allows to choose language for the table\'s labels (pagination, search ets.). The dafault language is English.')) }}
+                                            {{ tooltip.icon(environment.translate('The language of the table’s own texts: search, pagination, “Showing 1 to 10 of 50 entries”. Default: the plugin’s language (Settings › Language), on your site the site’s language.')) }}
                                         </label>
                                     </div>
                                     <div class="setting-input">
                                         <select name="language[file]" id="language-file">
                                             {% for supportedLanguage in translations %}
-                                                <option value="{{ supportedLanguage }}" {% if table.settings.language.file == supportedLanguage %}selected="selected"{% endif %}>
+                                                <option value="{{ supportedLanguage }}" {% if (table.settings.language.file|default('default')) == supportedLanguage %}selected="selected"{% endif %}>
                                                     {% if supportedLanguage == 'browser' %}
                                                         {{ environment.translate('Get Browser Language') }}
+                                                    {% elseif supportedLanguage == 'default' %}
+                                                        {{ environment.translate('Default (the plugin’s language)') }}
                                                     {% else %}
                                                         {{ supportedLanguage }}
                                                     {% endif %}
@@ -1848,7 +1834,7 @@
                         </li>
                         <li>
                             <button {{ tooltip.attr(environment.translate('Add row above')) }} data-toolbar="#toolbar-rows">
-                                <i class="fa fa-fw fa-th-list"></i><span> Row</span>
+                                <i class="fa fa-fw fa-th-list"></i><span> &#32;{{ environment.translate('Row') }}</span>
                             </button>
                             <div id="toolbar-rows" class="toolbar-content">
                                 <a href="#" data-method="row">
@@ -1861,7 +1847,7 @@
                         </li>
                         <li>
                             <button {{ tooltip.attr(environment.translate('Add column on the left')) }} data-toolbar="#toolbar-cols">
-                                <i class="fa fa-fw fa-th-large"></i><span> Column</span>
+                                <i class="fa fa-fw fa-th-large"></i><span> &#32;{{ environment.translate('Column') }}</span>
                             </button>
                             <div id="toolbar-cols" class="toolbar-content">
                                 <a href="#" data-method="column">
@@ -1967,9 +1953,7 @@
                             </div>
                         </li>
                         <li>
-                            <button {{ tooltip.attr(environment.translate('Formats for cells value. All formats convert cell values to appropriate format types.
-                            <b>Percent with Convert</b> format sets percent format and convert cells value to percentage by division by 100.
-                            ')) }} data-toolbar="#toolbar-formats-list" id="toolbar-formats" data-style="list">
+                            <button {{ tooltip.attr(environment.translate('Formats for cells value. All formats convert cell values to appropriate format types. <b>Percent with Convert</b> format sets percent format and convert cells value to percentage by division by 100.')) }} data-toolbar="#toolbar-formats-list" id="toolbar-formats" data-style="list">
                                 <i class="fa fa-eur" aria-hidden="true"></i>
                             </button>
                             <div id="toolbar-formats-list" class="toolbar-content">
@@ -2186,7 +2170,7 @@ for example:
         <!-- /.container-fluid -->
         {{ environment.getDispatcher().dispatch('tables-view-footer', [table]) }}
 
-        <div id="cloneDialog" style="display: none;" title="Clone Table">
+        <div id="cloneDialog" style="display: none;" title="{{ environment.translate('Clone Table') }}">
             <div class="input-group">
                 <label for="stb-clone-title">{{ environment.translate('Name of Cloned Table') }}</label>
                 <input type="text" id="stb-clone-title">
@@ -2216,18 +2200,18 @@ for example:
             <div id="fixedColumnWidthData" class="dataContainer"></div>
         </div>
 
-        <div id="setMultipleColumnsSortingDialog" style="display: none;" title="Multiple Columns Sorting">
+        <div id="setMultipleColumnsSortingDialog" style="display: none;" title="{{ environment.translate('Multiple Columns Sorting') }}">
             <p style="margin-top: 0;">{{ environment.translate('Set multiple column sorting for selected columns. Press "Clear Multiple Sorting" to clear multiple sorting for all table columns. All changes will be applied after table saving.') }}</p>
             <p style="margin-top: 0;">{{ environment.translate('If multiple sorting for columns is not set - the table will be sorted in the specified order by the column set in the table settings: Settings-> Features-> Sorting Order / Sorting Column. Otherwise - table will be sorted by the specified custom columns in sequense, in which they are listed.') }}</p>
             <div class="input-group">
                 <div>{{ environment.translate('Sort order') }}:</div>
                 <label for="column-sort-order-asc" class="blockLabel">
                     <input type="radio" name="columnSortOrder" id="column-sort-order-asc" value="asc" checked="checked" />
-                    <span>ASC</span>
+                    <span>{# translators: ascending sort order #}{{ environment.translate('ASC') }}</span>
                 </label>
                 <label for="column-sort-order-desc" class="blockLabel">
                     <input type="radio" name="columnSortOrder" id="column-sort-order-desc" value="desc" />
-                    <span>DESC</span>
+                    <span>{# translators: descending sort order #}{{ environment.translate('DESC') }}</span>
                 </label>
                 <label for="column-sort-order-disable" class="blockLabel">
                     <input type="radio" name="columnSortOrder" id="column-sort-order-disable" value="disable" />
@@ -2310,7 +2294,7 @@ for example:
             {% include '@tables/partials/toolbarUpsell.twig' %}
         {% endif %}
 
-        <div id="addContactFormBtnDialog" class="supsystic-plugin" style="display: none;" title="Contact Form by Supsystic Button">
+        <div id="addContactFormBtnDialog" class="supsystic-plugin" style="display: none;" title="{{ environment.translate('Contact Form by Supsystic Button') }}">
             {% if contact_form.is_installed != 'true' %}
                 <p>{{ environment.translate('You need to install <a href="%s" target="_blank" rel="noopener noreferrer">Contact Form by Supsystic</a> to use this feature.') | format(contact_form.install_link) | raw }}</p>
             {% else %}

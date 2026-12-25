@@ -465,6 +465,13 @@ th.sorting_desc>.stb-classic-sort::after {
   background-repeat: no-repeat !important;
   padding-inline-end: 28px;
 }
+/* Right to left (fa, ar, he): the arrow on the left, the value on the right (the rows-per-page list keeps room for it) */
+[dir="rtl"] .stb-classic-design select {
+  background-position: 10px center, 14px center !important;
+}
+[dir="rtl"] .stb-classic-design .dataTables_length select {
+  padding-left: 24px;
+}
 .stb-classic-design .inputArea,
 .stb-classic-design .selectArea,
 .stb-classic-design .datetimeArea {

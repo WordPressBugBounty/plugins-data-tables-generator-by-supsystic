@@ -14,11 +14,29 @@ class SupsysticTables_Settings_Controller extends SupsysticTables_Core_BaseContr
     $settings = get_option($this->getConfig()->get('db_prefix') . 'settings');
 
     try {
-      return $this->response($templates['settings.index'], ['settings' => $settings, 'wpRoles' => wp_roles()->role_names]);
+      return $this->response($templates['settings.index'], ['settings' => $settings, 'wpRoles' => wp_roles()->role_names] + $this->languageData());
     } catch (Throwable $e) {
       return $this->response('error.twig', ['exception' => $e]);
     }
   }
+  /**
+   * Settings › Plugin language: the languages (English + every file in app/langs), the chosen one ('' = Default) and
+   * what Default means for this user now (their WordPress language if the plugin has it, else English)
+   */
+  private function languageData()
+  {
+    if (!class_exists('SupsysticTablesI18n')) {
+      return ['pluginLanguages' => []];
+    }
+    $languages = SupsysticTablesI18n::languages();
+    $auto = SupsysticTablesI18n::bestLocale((string) determine_locale(), array_keys($languages));
+    return [
+      'pluginLanguages' => $languages,
+      'pluginLanguage' => SupsysticTablesI18n::setting(),
+      'pluginLanguageAuto' => $auto !== '' ? $languages[$auto] : $languages['en_US'],
+    ];
+  }
+
   /**
    * @return RscDtgs_Http_Response
    */
@@ -54,6 +72,15 @@ class SupsysticTables_Settings_Controller extends SupsysticTables_Core_BaseContr
         unset($settings['access_roles']);
       }
     }
+
+    // The plugin's language (app/I18n.php): only administrators change it, and only to a language the plugin has
+    $language = class_exists('SupsysticTablesI18n') ? SupsysticTablesI18n::clean($settings['plugin_language'] ?? '') : '';
+    if (!current_user_can('manage_options')) {
+      $language = isset($currentSettings['plugin_language']) ? (string) $currentSettings['plugin_language'] : '';
+    } elseif ($language !== '' && !isset(SupsysticTablesI18n::languages()[$language])) {
+      $language = '';
+    }
+    $settings['plugin_language'] = $language;
 
     // array_diff()/array_intersect() cast sub-array elements to string for
     // comparison, which triggers "Array to string conversion" (not silenced

@@ -224,7 +224,7 @@
                                 <tr><td>Email list</td><td>Ethan</td><td></td></tr>
                             </table>
                             <div class="stb-fd-cal">
-                                <strong>November 2026</strong>
+                                <strong>{{ environment.translate('November 2026') }}</strong>
                                 <div>
                                     {% for day in ['S', 'M', 'T', 'W', 'T', 'F', 'S'] %}<b>{{ day }}</b>{% endfor %}
                                     {% for date in 1..30 %}<span{% if date == 18 %} class="is-on"{% endif %}>{{ date }}</span>{% endfor %}

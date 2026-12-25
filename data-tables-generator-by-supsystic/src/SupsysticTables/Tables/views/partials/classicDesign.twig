@@ -13,11 +13,11 @@
         <div><h4>{{ environment.translate('Style palettes') }}</h4></div>
     </div>
     <p class="stb-design-intro">{{ environment.translate('One click for your table, filters and buttons. Every color stays editable.') }}</p>
-    <details class="stb-design-palette-list" open><summary>{{ environment.translate('Browse palettes') }} <small>{{ designFreeCount }} FREE · {{ designProCount }} PRO</small></summary>
+    <details class="stb-design-palette-list" open><summary>{{ environment.translate('Browse palettes') }} <small>{# translators: %1$s: number of free palettes, %2$s: number of PRO palettes #}{{ environment.translate('%1$s FREE · %2$s PRO')|format(designFreeCount, designProCount) }}</small></summary>
     <div class="stb-palette-tools" role="search" aria-label="{{ environment.translate('Palette library') }}">
         <div class="stb-palette-tiers" role="group" aria-label="{{ environment.translate('Palette availability') }}" hidden>
             <button type="button" data-palette-tier="all" aria-pressed="true">{{ environment.translate('All') }}</button>
-            <button type="button" data-palette-tier="free" aria-pressed="false">FREE</button>
+            <button type="button" data-palette-tier="free" aria-pressed="false">{{ environment.translate('FREE') }}</button>
             <button type="button" data-palette-tier="pro" aria-pressed="false">PRO</button>
         </div>
         <input type="search" id="stb-palette-search" placeholder="{{ environment.translate('Find a palette…') }}" aria-label="{{ environment.translate('Find a palette by name, collection, light or dark') }}" autocomplete="off" />
@@ -32,7 +32,7 @@
         {% for key, preset in designPresets %}
             <button type="button" class="stb-design-card{{ preset.pro and not environment.isPro ? ' stb-design-locked' : '' }}" data-locked="{{ preset.pro and not environment.isPro ? '1' : '0' }}" data-preset="{{ key }}" data-tier="{{ preset.pro ? 'pro' : 'free' }}" data-collection="{{ preset.collection }}" data-tone="{{ preset.tone }}" aria-pressed="false" title="{{ environment.translate(preset.description) }}{{ preset.pro and not environment.isPro ? ' · ' ~ environment.translate('Activate PRO to apply this palette') : '' }}" style="--card-head:{{ preset.styles.headerBackgroundColor }};--card-head-text:{{ preset.styles.headerFontColor }};--card-body:{{ preset.styles.cellBackgroundColor }};--card-text:{{ preset.styles.cellFontColor }};--card-stripe:{{ preset.values.stripeBg }};--card-accent:{{ preset.values.buttonBg }};--card-radius:{{ preset.values.radius }}px;--card-control-radius:{{ preset.values.controlRadius }}px;">
                 <span class="stb-design-mini" aria-hidden="true"><span class="stb-mini-tools"><i></i><b></b></span><span class="stb-mini-head"><i></i><i></i><i></i></span><span class="stb-mini-row"><i></i><i></i><i></i></span><span class="stb-mini-row"><i></i><i></i><i></i></span><span class="stb-mini-row"><i></i><i></i><i></i></span><span class="stb-mini-pages"><i></i><b></b><i></i></span></span>
-                <span class="stb-design-card-label">{{ environment.translate(preset.name) }}<small>{{ preset.pro ? 'PRO' : 'FREE' }}</small></span>
+                <span class="stb-design-card-label">{{ environment.translate(preset.name) }}<small>{{ preset.pro ? 'PRO' : environment.translate('FREE') }}</small></span>
                 <span class="stb-design-card-collection">{{ environment.translate(preset.collection) }}</span>
             </button>
         {% endfor %}

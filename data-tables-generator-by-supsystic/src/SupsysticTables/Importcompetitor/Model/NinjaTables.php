@@ -118,7 +118,6 @@ class SupsysticTables_Importcompetitor_Model_NinjaTables extends SupsysticTables
    */
   private function getUnsupportedReason($provider)
   {
-    $translate = [$this->environment, 'translate'];
     switch ($provider) {
       case 'default':
       case 'drag_and_drop':
@@ -126,17 +125,17 @@ class SupsysticTables_Importcompetitor_Model_NinjaTables extends SupsysticTables
       case 'google-csv':
         return '';
       case 'wp_woo':
-        return call_user_func($translate, 'Built from your WooCommerce products. Create a WooCommerce table in the wizard instead.');
+        return $this->environment->translate('Built from your WooCommerce products. Create a WooCommerce table in the wizard instead.');
       case 'wp-posts':
-        return call_user_func($translate, 'Built from your posts on the fly, so there are no rows to copy yet.');
+        return $this->environment->translate('Built from your posts on the fly, so there are no rows to copy yet.');
       case 'fluent-form':
-        return call_user_func($translate, 'Built from form entries on the fly, so there are no rows to copy yet.');
+        return $this->environment->translate('Built from form entries on the fly, so there are no rows to copy yet.');
       case 'wp_fct':
-        return call_user_func($translate, 'Built from your FluentCart products on the fly, so there are no rows to copy yet.');
+        return $this->environment->translate('Built from your FluentCart products on the fly, so there are no rows to copy yet.');
       case 'raw-sql':
-        return call_user_func($translate, 'Built from an SQL query on the fly. Create a Database table on the Source tab in PRO instead.');
+        return $this->environment->translate('Built from an SQL query on the fly. Create a Database table on the Source tab in PRO instead.');
       default:
-        return call_user_func($translate, 'This kind of table is not supported yet.');
+        return $this->environment->translate('This kind of table is not supported yet.');
     }
   }
 

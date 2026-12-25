@@ -1234,7 +1234,7 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
           ->addDependency('supsystic-tables-datatables-js')
           ->addDependency('supsystic-tables-datatables-responsive-js')
           ->addDependency('supsystic-tables-datetime-moment-js')
-          ->setVersion($version . '-ui-6'),
+          ->setVersion($version . '-ui-7'),
       );
       $ui->add(
         $ui
@@ -1248,8 +1248,8 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
       $ui->add($ui->createStyle($prefix . 'multiple-select.css')->setHookName($hookName)->setExternalSource($location . '/assets/css/multiple-select.css'));
     }
 
-    $ui->add($ui->createScript('tables.view.woo.js')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/js/tables.view.woo.pro.js')->addDependency('tables-core')->setVersion($version . '-ui-1'));
-    $ui->add($ui->createStyle($prefix . 'woocommerce.frontend.css')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/css/woocommerce.frontend.css'));
+    $ui->add($ui->createScript('tables.view.woo.js')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/js/tables.view.woo.pro.js')->addDependency('tables-core')->setVersion($version . '-ui-2'));
+    $ui->add($ui->createStyle($prefix . 'woocommerce.frontend.css')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/css/woocommerce.frontend.css')->setVersion($version . '-ui-2'));
   }
 
   public function getImageSizes()

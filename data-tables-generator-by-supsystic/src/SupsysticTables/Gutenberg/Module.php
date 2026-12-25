@@ -98,6 +98,13 @@ class SupsysticTables_Gutenberg_Module extends SupsysticTables_Core_BaseModule
       'editUrl' => admin_url('admin.php?page=' . $slug . '&module=tables&action=view&id='),
       'createUrl' => admin_url('admin.php?page=' . $slug),
     ]) . ';', 'before');
+    // The block's own texts (wp.i18n, domain data-tables-generator-by-supsystic) from the plugin's translations (app/JsL10n.php)
+    if (class_exists('SupsysticTablesJsL10n')) {
+      $localeData = SupsysticTablesJsL10n::localeData();
+      if ($localeData) {
+        wp_add_inline_script(self::SCRIPT_HANDLE, 'if(window.wp&&wp.i18n){wp.i18n.setLocaleData(' . wp_json_encode($localeData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ',"data-tables-generator-by-supsystic");}', 'before');
+      }
+    }
   }
 
   /**
@@ -148,7 +155,7 @@ class SupsysticTables_Gutenberg_Module extends SupsysticTables_Core_BaseModule
     $tables = $this->getEnvironment()->getModule('tables');
     $ui = $this->getEnvironment()->getModule('ui');
     if (!$tables || !$ui || !method_exists($tables, 'doShortcode') || !method_exists($tables, 'filterAssets')) {
-      return new WP_Error('supsystic_tables_preview', 'Data Tables is not ready.', ['status' => 500]);
+      return new WP_Error('supsystic_tables_preview', __('Data Tables is not ready.', 'data-tables-generator-by-supsystic'), ['status' => 500]);
     }
 
     $currentStyles = wp_styles();
@@ -195,7 +202,7 @@ class SupsysticTables_Gutenberg_Module extends SupsysticTables_Core_BaseModule
       }
       $wp_styles = $currentStyles;
       $wp_scripts = $currentScripts;
-      return new WP_Error('supsystic_tables_preview', 'The table could not be rendered.', ['status' => 500]);
+      return new WP_Error('supsystic_tables_preview', __('The table could not be rendered.', 'data-tables-generator-by-supsystic'), ['status' => 500]);
     }
 
     $wp_styles = $currentStyles;

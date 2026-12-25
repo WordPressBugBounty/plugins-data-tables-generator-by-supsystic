@@ -878,6 +878,16 @@ h3.nav-tab-wrapper {
 /* Right-to-Left Language Styles*/
 [dir='rtl'] .supsystic-plugin .supsystic-content .supsystic-container {
   margin-right: 75px;
+  margin-left: 0;
+}
+/* the side of the navigation keeps the wider padding, as on the left in left-to-right languages */
+[dir='rtl'] .supsystic-container {
+  padding: 10px 40px 10px 10px;
+}
+@media screen and (max-width: 810px) {
+  [dir='rtl'] .supsystic-plugin .supsystic-content .supsystic-container {
+    margin-right: 40px;
+  }
 }
 [dir='rtl'] .supsystic-plugin .supsystic-content .supsystic-navigation {
   margin-right: 0;

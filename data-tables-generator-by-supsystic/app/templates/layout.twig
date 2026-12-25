@@ -69,9 +69,9 @@
             </div>
             <!-- /.supsystic-container -->
             <div class="supsystic-footer-wrapper">
-              <div class="supsystic-footer-add-review">Add your <a target="_blank" href="https://wordpress.org/support/plugin/data-tables-generator-by-supsystic/reviews/#new-post">★★★★★</a> on wordpress.org</div>
+              <div class="supsystic-footer-add-review">{# translators: %s: the five stars link #}{{ translate('Add your %s on wordpress.org')|format('<a target="_blank" href="https://wordpress.org/support/plugin/data-tables-generator-by-supsystic/reviews/#new-post">★★★★★</a>')|raw }}</div>
               <a href="https://supsystic.com/" target="_blank"><img src="{{DTGS_PLUGIN_URL}}/src/SupsysticTables/Overview/assets/img/supsystic-logo-small.png"></a>
-              <div class="supsystic-footer-plugin-version">Data Tables by Supsystic Version: {{' '}} {{DTGS_PLUGIN_VERSION}}</div>
+              <div class="supsystic-footer-plugin-version">{# translators: %s: version number #}{{ translate('Data Tables by Supsystic Version: %s')|format(DTGS_PLUGIN_VERSION) }}</div>
             </div>
         </section>
         <!-- /.supsystic-content -->

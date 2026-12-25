@@ -95,6 +95,13 @@
   align-items: start;
   gap: 16px;
 }
+/* Plugin language: one full-width card above the others */
+.stb-gs-card-language {
+  grid-column: 1 / -1;
+}
+.stb-gs-card-language select {
+  max-width: 420px;
+}
 .stb-gs-card-editor {
   grid-row: span 2;
   align-self: stretch;
@@ -427,4 +434,9 @@
 [dir='rtl'] .stb-gs-row.stb-gs-sub {
   padding-right: 14px;
   padding-left: 0;
+}
+@media (max-width: 782px) {
+  [dir='rtl'] .stb-gs {
+    padding-left: 0;
+  }
 }

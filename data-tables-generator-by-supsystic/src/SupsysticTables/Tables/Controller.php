@@ -214,7 +214,7 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
         'rows' => $request->query->get('rows', 5),
         'new' => $request->query->get('new', 0),
       ],
-      'translations' => $languages->getTranslations(),
+      'translations' => $languages->getSelectableTranslations(),
       'settings' => $settings,
       'contact_form' => [
         'install_link' => admin_url('plugin-install.php?s=contact+form+by+supsystic&tab=search&type=term'),
@@ -398,7 +398,7 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
 
     try {
       if (!is_array($columns)) {
-        throw new InvalidArgumentException('Columns must be an array.');
+        throw new InvalidArgumentException($this->translate('Columns must be an array.'));
       }
       $tables->setColumns($id, $columns);
     } catch (Throwable $e) {
@@ -512,7 +512,7 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
     if (null === $rows || !is_array($rows)) {
       $message = $this->translate('Can\'t decode table rows from JSON.');
       if (function_exists('json_last_error')) {
-        $message .= 'Error: ' . json_last_error();
+        $message .= sprintf(/* translators: %d: JSON error code */ $this->translate('Error: %d'), json_last_error());
       }
       return $this->ajaxError($message);
     }
@@ -589,7 +589,7 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
       $message = $this->translate('Can\'t decode table rows from JSON.');
 
       if (function_exists('json_last_error')) {
-        $message .= 'Error: ' . json_last_error();
+        $message .= sprintf(/* translators: %d: JSON error code */ $this->translate('Error: %d'), json_last_error());
       }
 
       return $this->ajaxError($message);
@@ -714,7 +714,7 @@ class SupsysticTables_Tables_Controller extends SupsysticTables_Core_BaseControl
       $message = $this->translate('Can\'t decode table meta from JSON.');
 
       if (function_exists('json_last_error')) {
-        $message .= 'Error: ' . json_last_error();
+        $message .= sprintf(/* translators: %d: JSON error code */ $this->translate('Error: %d'), json_last_error());
       }
 
       return $this->ajaxError($message);

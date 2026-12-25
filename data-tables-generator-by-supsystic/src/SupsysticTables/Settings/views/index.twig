@@ -26,6 +26,34 @@
 			<div class="settings-list stb-gs-cards">
 				{% block beforeSettings %}{% endblock %}
 
+				{% if pluginLanguages is not empty %}
+				<section class="stb-gs-card stb-gs-card-language">
+					<div class="stb-gs-card-head">
+						<span class="stb-gs-card-icon"><i class="fa fa-language" aria-hidden="true"></i></span>
+						<div>
+							<h3>{{ environment.translate('Language') }}</h3>
+							<p>{{ environment.translate('The language of the plugin’s screens and of its texts on your site.') }}</p>
+						</div>
+					</div>
+					<div class="stb-gs-card-body">
+						<div class="stb-gs-row stb-gs-stacked table-plugin-language-option table-option">
+							<div class="setting-description">
+								<label for="stb-gs-plugin-language">{{ environment.translate('Plugin language') }}</label>
+								{{ tooltip.icon(environment.translate('Default: the plugin’s screens use each user’s WordPress language, and the tables on your site use the site language. Choose a language to use it everywhere in the plugin, also for your visitors. WordPress itself keeps its own language.'), 'top', true) }}
+							</div>
+							<div class="setting-control">
+								<select id="stb-gs-plugin-language" name="settings[plugin_language]">
+									<option value="" {% if pluginLanguage is empty %}selected{% endif %}>{# translators: %s: name of a language, e.g. Deutsch #}{{ environment.translate('Default — your WordPress language (%s)')|format(pluginLanguageAuto) }}</option>
+									{% for code, name in pluginLanguages %}
+										<option value="{{ code }}" lang="{{ code|replace({'_': '-'}) }}" {% if pluginLanguage == code %}selected{% endif %}>{{ name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+					</div>
+				</section>
+				{% endif %}
+
 				<section class="stb-gs-card stb-gs-card-editor">
 					<div class="stb-gs-card-head">
 						<span class="stb-gs-card-icon"><i class="fa fa-table" aria-hidden="true"></i></span>
@@ -38,7 +66,7 @@
 						<div class="stb-gs-row table-pagination-option table-option">
 							<div class="setting-description">
 								<label for="stb-gs-editor-pagination">{{ environment.translate('Pagination in Editor') }}</label>
-								{{ tooltip.icon('Add pages to your table in Editor', 'top', true) }}
+								{{ tooltip.icon(environment.translate('Add pages to your table in Editor'), 'top', true) }}
 							</div>
 							<div class="setting-control">
 								<input type="checkbox" id="stb-gs-editor-pagination" name="settings[editor_pagination]" {% if settings.editor_pagination == 'on' %} checked {% endif %}>
@@ -160,7 +188,7 @@
 							<div class="setting-control">
 								{% if environment.isPro() != false %}
 									<select multiple="multiple" name="settings[access_roles][]" class="chosen-select" data-placeholder="{{ environment.translate('Select avalilable roles to use tables')}}">
-										<option value="administrator" disabled selected>Administrator</option>
+										<option value="administrator" disabled selected>{{ environment.translate('Administrator') }}</option>
 										{% for role, title in wpRoles %}
 											{% if role != 'administrator' %}
 												<option value="{{ role }}" {% if role in settings.access_roles %} selected="selected" {% endif %}>{{ title }}</option>

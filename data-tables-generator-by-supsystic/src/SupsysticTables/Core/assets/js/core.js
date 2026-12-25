@@ -387,7 +387,7 @@ var g_stbServerSideProcessingIsActive = false;
             if (data._maxIter) {
               retryAjax(deferred, url, route, data, 1, data._maxIter);
             } else {
-              var message = typeof response.message !== 'undefined' ? response.message : 'There are errors during the request.';
+              var message = typeof response.message !== 'undefined' ? response.message : dtgsT('There are errors during the request.');
 
               deferred.reject(message, textStatus, jqXHR);
             }
@@ -417,7 +417,7 @@ var g_stbServerSideProcessingIsActive = false;
             if (response.success) {
               def.resolve(response, textStatus, jqXHR);
             } else {
-              var message = typeof response.message !== 'undefined' ? response.message : 'There are errors during the request.';
+              var message = typeof response.message !== 'undefined' ? response.message : dtgsT('There are errors during the request.');
 
               retryErrorHandler(def, url, route, data, curIter, maxIter, message, textStatus, jqXHR);
             }
@@ -658,11 +658,11 @@ var g_stbServerSideProcessingIsActive = false;
 
         if (icon) {
           icon.data('icon', icon.attr('class'));
-          icon.attr('class', 'fa fa-spinner fa-spin');
+          icon.attr('class', 'fa fa-spinner fa-spin dtgs-icon');
         }
       } else {
         return jQuery('<i/>', {
-          class: 'fa fa-spinner fa-spin',
+          class: 'fa fa-spinner fa-spin dtgs-icon',
         });
       }
     };
@@ -1733,7 +1733,11 @@ var g_stbServerSideProcessingIsActive = false;
 
         config.aLengthMenu = [];
         config.aLengthMenu.push(paginationLength.replace('All', -1).split(',').map(Number));
-        config.aLengthMenu.push(paginationLength.split(','));
+        config.aLengthMenu.push(
+          paginationLength.split(',').map(function (label) {
+            return $.trim(label) === 'All' ? dtgsT('All') : label;
+          })
+        );
       }
       if ($table.data('auto-index') && $table.data('auto-index') !== 'off') {
         $table.on('draw.dt', function () {
@@ -2197,26 +2201,26 @@ var g_stbServerSideProcessingIsActive = false;
             },
             items: {
               remove_row: {
-                name: 'Remove row',
+                name: dtgsT('Remove row'),
                 callback: function (itemKey, opt, e) {
                   contextMenuAction(this, 'remove_row');
                 },
               },
               add_row_before: {
-                name: 'Add row before',
+                name: dtgsT('Add row before'),
                 callback: function (itemKey, opt, e) {
                   contextMenuAction(this, 'add_row', 'before');
                 },
               },
               add_row_after: {
-                name: 'Add row after',
+                name: dtgsT('Add row after'),
                 callback: function (itemKey, opt, e) {
                   contextMenuAction(this, 'add_row', 'after');
                 },
               },
               sep1: '---------',
               quit: {
-                name: 'Quit',
+                name: dtgsT('Quit'),
               },
             },
           });

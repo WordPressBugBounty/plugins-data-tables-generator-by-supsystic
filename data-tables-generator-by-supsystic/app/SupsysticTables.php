@@ -27,22 +27,22 @@ class SupsysticTables
 
     $menuSlug = 'supsystic-tables';
     $pluginPath = dirname(dirname(__FILE__));
-    $environment = new RscDtgs_Environment('st', '1.18.2', $pluginPath);
+    $environment = new RscDtgs_Environment('st', '1.18.3', $pluginPath);
 
     /* Configure */
     $environment->configure([
       'optimizations' => 1,
       'environment' => $this->getPluginEnvironment(),
       'default_module' => $this->resolveDefaultModule(),
-      'lang_domain' => 'supsystic_tables',
+      'lang_domain' => 'data-tables-generator-by-supsystic',
       'lang_path' => plugin_basename(dirname(__FILE__)) . '/langs',
       'plugin_prefix' => 'SupsysticTables',
       'plugin_source' => $pluginPath . '/src',
       'plugin_title_name' => 'Data Tables',
       'plugin_menu' => [
-        'page_title' => __('Data Tables by Supsystic', $menuSlug),
+        'page_title' => 'Data Tables by Supsystic',
         // Sidebar label without "by Supsystic", right under Dashboard like CES (plugins/.claude/fix/shared/adminbar-new-items.md)
-        'menu_title' => __('Data Tables', $menuSlug),
+        'menu_title' => 'Data Tables',
         'capability' => 'manage_options',
         'menu_slug' => $menuSlug,
         // The Supsystic icon, the same as CES and the admin bar "+ New" items (sized by printMenuIconStyle())
@@ -632,7 +632,7 @@ class SupsysticTables
       $rows = $wpdb->get_results("SELECT id, title FROM {$wpdb->prefix}supsystic_tbl_tables ORDER BY id DESC", ARRAY_A);
       foreach ((array) $rows as $row) {
         $title = trim(wp_strip_all_tags(html_entity_decode((string) $row['title'], ENT_QUOTES, 'UTF-8')));
-        $items[] = ['id' => (int) $row['id'], 'title' => $title !== '' ? $title : sprintf(__('Table #%d', 'supsystic_tables'), (int) $row['id'])];
+        $items[] = ['id' => (int) $row['id'], 'title' => $title !== '' ? $title : sprintf(__('Table #%d', 'data-tables-generator-by-supsystic'), (int) $row['id'])];
       }
       $menu = $config->get('plugin_menu');
       $capability = is_array($menu) && !empty($menu['capability']) ? $menu['capability'] : 'manage_options';
@@ -641,14 +641,14 @@ class SupsysticTables
         'shortcode' => $config->get('shortcode_name'),
         'createUrl' => current_user_can($capability) ? admin_url('admin.php?page=supsystic-tables#add') : '',
         'i18n' => [
-          'title' => __('Insert a Data Table', 'supsystic_tables'),
-          'label' => __('Table', 'supsystic_tables'),
-          'search' => __('Search tables', 'supsystic_tables'),
-          'empty' => __('No tables yet.', 'supsystic_tables'),
-          'create' => __('Create a table in Data Tables', 'supsystic_tables'),
-          'insert' => __('Insert', 'supsystic_tables'),
-          'cancel' => __('Cancel', 'supsystic_tables'),
-          'close' => __('Close', 'supsystic_tables'),
+          'title' => __('Insert a Data Table', 'data-tables-generator-by-supsystic'),
+          'label' => __('Table', 'data-tables-generator-by-supsystic'),
+          'search' => __('Search tables', 'data-tables-generator-by-supsystic'),
+          'empty' => __('No tables yet.', 'data-tables-generator-by-supsystic'),
+          'create' => __('Create a table in Data Tables', 'data-tables-generator-by-supsystic'),
+          'insert' => __('Insert', 'data-tables-generator-by-supsystic'),
+          'cancel' => __('Cancel', 'data-tables-generator-by-supsystic'),
+          'close' => __('Close', 'data-tables-generator-by-supsystic'),
         ],
       ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     }
@@ -660,8 +660,64 @@ class SupsysticTables
   }
 }
 
-function dtgsUnoffProNotice($version) { echo '<div class="notice notice-error" id="tables-generator-pro-update" data-slug="tables-generator-pro" style="background:#ffdddb;"><p><b>&#128721; Supsystic Security Alert:</b> Data Tables Generator PRO by Supsystic has been automatically deactivated.</p><p>We detected that the installed copy of Data Tables Generator PRO by Supsystic (version ' . esc_html($version) . ') does not match any version Supsystic ever officially released. This file pattern is associated with a known supply-chain compromise containing a remote-access backdoor &mdash; not a bug in our software, but a maliciously modified file.</p><p>For your safety, we have deactivated this plugin automatically. Please complete the cleanup:</p><ol><li>Go to Plugins and click "Delete" on Data Tables Generator PRO by Supsystic &mdash; this removes the plugin folder completely.</li><li>Log in to your account and download the current official version: <a href="https://supsystic.com/login" target="_blank" rel="noopener">https://supsystic.com/login</a></li><li>Check Users &rarr; All Users for any account you don\'t recognize, especially usernames starting with "wp_" &mdash; delete it if you didn\'t create it.</li><li>Update WordPress to the latest version. If you\'re already on the latest version, use "Re-install Now" on the Updates screen to force-refresh all core files.</li><li>Run a malware scan &mdash; via your hosting provider\'s antivirus tool, or by installing the Wordfence plugin and running a scan.</li><li>Change your WordPress passwords for all admin and editor/moderator accounts.</li></ol><p>We\'ve also emailed this notice to the site administrator.</p><p>Questions? Contact our support: <a href="https://supsystic.com/contact-us" target="_blank" rel="noopener">https://supsystic.com/contact-us</a></p></div>'; }
-function dtgsSendUnoffProEmail($version) { if (get_option('dtgs_unoff_pro_notified_version', '') === $version) { return; } $siteUrl = site_url(); $subject = '[Supsystic Security Alert] Compromised Data Tables Generator PRO by Supsystic detected and deactivated on ' . $siteUrl; $body = "Hello,\n\nThis is an automated security alert from Data Tables Generator by Supsystic (free version), triggered on {$siteUrl}.\n\nWHAT HAPPENED\nWe detected that the PRO version of this plugin installed on your site (version {$version}) does not match any version we have officially released. Files matching this pattern have been found to contain a backdoor that allows unauthenticated remote code execution, creation of a hidden administrator account, and theft of site credentials. This is not an official Supsystic release -- it was distributed through a compromised or unofficial source.\n\nWHAT WE ALREADY DID\nWe automatically deactivated the plugin to stop it from running.\n\nWHAT YOU NEED TO DO NOW\n\n1. Delete the plugin.\n   Go to wp-admin -> Plugins and click \"Delete\" on Data Tables Generator PRO by Supsystic. This removes the entire plugin folder for you.\n\n2. Install the official version.\n   Log in to your account and download the current release: https://supsystic.com/login\n\n3. Check for unauthorized admin accounts.\n   wp-admin -> Users -> All Users -- look for any account you don't recognize, especially usernames starting with \"wp_\". Delete it if you didn't create it.\n\n4. Update WordPress core to the latest version.\n   If you're already on the latest version, use \"Re-install Now\" on the Updates screen -- this forces WordPress to overwrite all core files, clearing out any tampering even without a version change.\n\n5. Run a malware scan.\n   Use your hosting provider's built-in antivirus tool, or install the Wordfence plugin and run a scan for malicious files.\n\n6. Change your passwords.\n   Update the WordPress login passwords for all admin and editor/moderator accounts on this site.\n\nIf you have any additional questions, please contact our support: https://supsystic.com/contact-us\n\n-- Supsystic Security Team\n"; wp_mail(get_option('admin_email'), $subject, $body); update_option('dtgs_unoff_pro_notified_version', $version); }
+function dtgsUnoffProNotice($version)
+{
+  $link = static function ($url) {
+    return '<a href="' . $url . '" target="_blank" rel="noopener">' . $url . '</a>';
+  };
+  $html = '<div class="notice notice-error" id="tables-generator-pro-update" data-slug="tables-generator-pro" style="background:#ffdddb;">';
+  $html .= '<p><b>&#128721; ' . esc_html__('Supsystic Security Alert:', 'data-tables-generator-by-supsystic') . '</b> ' . esc_html__('Data Tables Generator PRO by Supsystic has been automatically deactivated.', 'data-tables-generator-by-supsystic') . '</p>';
+  /* translators: %s: version number of the plugin */
+  $html .= '<p>' . sprintf(esc_html__('We detected that the installed copy of Data Tables Generator PRO by Supsystic (version %s) does not match any version Supsystic ever officially released. This file pattern is associated with a known supply-chain compromise containing a remote-access backdoor — not a bug in our software, but a maliciously modified file.', 'data-tables-generator-by-supsystic'), esc_html($version)) . '</p>';
+  $html .= '<p>' . esc_html__('For your safety, we have deactivated this plugin automatically. Please complete the cleanup:', 'data-tables-generator-by-supsystic') . '</p><ol>';
+  $html .= '<li>' . esc_html__('Go to Plugins and click "Delete" on Data Tables Generator PRO by Supsystic — this removes the plugin folder completely.', 'data-tables-generator-by-supsystic') . '</li>';
+  /* translators: %s: link to the account login page */
+  $html .= '<li>' . sprintf(esc_html__('Log in to your account and download the current official version: %s', 'data-tables-generator-by-supsystic'), $link('https://supsystic.com/login')) . '</li>';
+  $html .= '<li>' . esc_html__('Check Users → All Users for any account you don\'t recognize, especially usernames starting with "wp_" — delete it if you didn\'t create it.', 'data-tables-generator-by-supsystic') . '</li>';
+  $html .= '<li>' . esc_html__('Update WordPress to the latest version. If you\'re already on the latest version, use "Re-install Now" on the Updates screen to force-refresh all core files.', 'data-tables-generator-by-supsystic') . '</li>';
+  $html .= '<li>' . esc_html__('Run a malware scan — via your hosting provider\'s antivirus tool, or by installing the Wordfence plugin and running a scan.', 'data-tables-generator-by-supsystic') . '</li>';
+  $html .= '<li>' . esc_html__('Change your WordPress passwords for all admin and editor/moderator accounts.', 'data-tables-generator-by-supsystic') . '</li></ol>';
+  $html .= '<p>' . esc_html__('We\'ve also emailed this notice to the site administrator.', 'data-tables-generator-by-supsystic') . '</p>';
+  /* translators: %s: link to the support page */
+  $html .= '<p>' . sprintf(esc_html__('Questions? Contact our support: %s', 'data-tables-generator-by-supsystic'), $link('https://supsystic.com/contact-us')) . '</p></div>';
+  echo $html;
+}
+function dtgsSendUnoffProEmail($version)
+{
+  if (get_option('dtgs_unoff_pro_notified_version', '') === $version) {
+    return;
+  }
+  $siteUrl = site_url();
+  /* translators: %s: site address */
+  $subject = sprintf(__('[Supsystic Security Alert] Compromised Data Tables Generator PRO by Supsystic detected and deactivated on %s', 'data-tables-generator-by-supsystic'), $siteUrl);
+  $body = __('Hello,', 'data-tables-generator-by-supsystic') . "\n\n"
+    /* translators: %s: site address */
+    . sprintf(__('This is an automated security alert from Data Tables Generator by Supsystic (free version), triggered on %s.', 'data-tables-generator-by-supsystic'), $siteUrl) . "\n\n"
+    . __('WHAT HAPPENED', 'data-tables-generator-by-supsystic') . "\n"
+    /* translators: %s: version number of the plugin */
+    . sprintf(__('We detected that the PRO version of this plugin installed on your site (version %s) does not match any version we have officially released. Files matching this pattern have been found to contain a backdoor that allows unauthenticated remote code execution, creation of a hidden administrator account, and theft of site credentials. This is not an official Supsystic release -- it was distributed through a compromised or unofficial source.', 'data-tables-generator-by-supsystic'), $version) . "\n\n"
+    . __('WHAT WE ALREADY DID', 'data-tables-generator-by-supsystic') . "\n"
+    . __('We automatically deactivated the plugin to stop it from running.', 'data-tables-generator-by-supsystic') . "\n\n"
+    . __('WHAT YOU NEED TO DO NOW', 'data-tables-generator-by-supsystic') . "\n\n"
+    . '1. ' . __('Delete the plugin.', 'data-tables-generator-by-supsystic') . "\n   "
+    . __('Go to wp-admin -> Plugins and click "Delete" on Data Tables Generator PRO by Supsystic. This removes the entire plugin folder for you.', 'data-tables-generator-by-supsystic') . "\n\n"
+    . '2. ' . __('Install the official version.', 'data-tables-generator-by-supsystic') . "\n   "
+    /* translators: %s: address of the account login page */
+    . sprintf(__('Log in to your account and download the current release: %s', 'data-tables-generator-by-supsystic'), 'https://supsystic.com/login') . "\n\n"
+    . '3. ' . __('Check for unauthorized admin accounts.', 'data-tables-generator-by-supsystic') . "\n   "
+    . __('wp-admin -> Users -> All Users -- look for any account you don\'t recognize, especially usernames starting with "wp_". Delete it if you didn\'t create it.', 'data-tables-generator-by-supsystic') . "\n\n"
+    . '4. ' . __('Update WordPress core to the latest version.', 'data-tables-generator-by-supsystic') . "\n   "
+    . __('If you\'re already on the latest version, use "Re-install Now" on the Updates screen -- this forces WordPress to overwrite all core files, clearing out any tampering even without a version change.', 'data-tables-generator-by-supsystic') . "\n\n"
+    . '5. ' . __('Run a malware scan.', 'data-tables-generator-by-supsystic') . "\n   "
+    . __('Use your hosting provider\'s built-in antivirus tool, or install the Wordfence plugin and run a scan for malicious files.', 'data-tables-generator-by-supsystic') . "\n\n"
+    . '6. ' . __('Change your passwords.', 'data-tables-generator-by-supsystic') . "\n   "
+    . __('Update the WordPress login passwords for all admin and editor/moderator accounts on this site.', 'data-tables-generator-by-supsystic') . "\n\n"
+    /* translators: %s: address of the support page */
+    . sprintf(__('If you have any additional questions, please contact our support: %s', 'data-tables-generator-by-supsystic'), 'https://supsystic.com/contact-us') . "\n\n"
+    . '-- ' . __('Supsystic Security Team', 'data-tables-generator-by-supsystic') . "\n";
+  wp_mail(get_option('admin_email'), $subject, $body);
+  update_option('dtgs_unoff_pro_notified_version', $version);
+}
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 add_action('plugins_loaded', function () {
   $proPluginPath = dirname(dirname(__FILE__));
@@ -677,9 +733,12 @@ add_action('plugins_loaded', function () {
     add_action('all_admin_notices', function () use ($pluginData) {
       dtgsUnoffProNotice($pluginData['Version']);
     });
-    add_action('after_plugin_row_tables-generator-pro/index.php', function () use ($pluginData) { echo '<tr class="plugin-update-tr active" id="tables-generator-pro-update" data-slug="tables-generator-pro" data-plugin="tables-generator-pro/index.php"><td colspan="5" class="plugin-update colspanchange" style="background:#ff9c95;"><div class="update-message notice inline notice-error notice-alt" style="background:#ff9c95;margin:0;"><p><strong>Supsystic Security Alert: Unofficial Version Detected</strong> &mdash; version ' . esc_html($pluginData['Version']) . ' does not match any release we ever officially published. We strongly recommend deleting this plugin immediately and reinstalling it from the official website: <a href="https://supsystic.com/" target="_blank" rel="noopener">https://supsystic.com/</a></p></div></td></tr>'; });
+    add_action('after_plugin_row_tables-generator-pro/index.php', function () use ($pluginData) { echo '<tr class="plugin-update-tr active" id="tables-generator-pro-update" data-slug="tables-generator-pro" data-plugin="tables-generator-pro/index.php"><td colspan="5" class="plugin-update colspanchange" style="background:#ff9c95;"><div class="update-message notice inline notice-error notice-alt" style="background:#ff9c95;margin:0;"><p><strong>' . esc_html__('Supsystic Security Alert: Unofficial Version Detected', 'data-tables-generator-by-supsystic') . '</strong> &mdash; ' . sprintf(/* translators: 1: version number, 2: link to the website */ esc_html__('version %1$s does not match any release we ever officially published. We strongly recommend deleting this plugin immediately and reinstalling it from the official website: %2$s', 'data-tables-generator-by-supsystic'), esc_html($pluginData['Version']), '<a href="https://supsystic.com/" target="_blank" rel="noopener">https://supsystic.com/</a>') . '</p></div></td></tr>'; });
     if (is_admin()) {
-      dtgsSendUnoffProEmail($pluginData['Version']);
+      // at init: the translations are loaded then
+      add_action('init', function () use ($pluginData) {
+        dtgsSendUnoffProEmail($pluginData['Version']);
+      }, 20);
     }
     add_filter('site_transient_update_plugins', function ($transient) {
       if (is_object($transient) && isset($transient->response['tables-generator-pro/index.php'])) {

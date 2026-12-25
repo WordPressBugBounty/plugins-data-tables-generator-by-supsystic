@@ -9,6 +9,8 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
   protected $isSingleCell = [];
   protected $isTablePart = [];
   const MAX_PART_COLUMNS = 1024;
+  // Version of the files in Tables/assets/css/loaders/ (made from loaders.css by _work/fix/data-tables/perf/split-loaders.py)
+  const LOADERS_VERSION = '1.1.0-split-1';
   /**
    * Stands for the bracket of a shortcode shown as text until the table is printed
    */
@@ -72,6 +74,8 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
 
     $dispatcher = $this->getEnvironment()->getDispatcher();
     $dispatcher->on('before_table_render', [$this, 'loadLanguageData']);
+    $dispatcher->on('before_table_render', [$this, 'loadLoaderStyle']);
+    $dispatcher->on('before_table_render', [$this, 'loadFrontendNonce']);
 
     $this->registerShortcodes();
     $this->registerTwigTableRender();
@@ -929,7 +933,7 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
     $config = $environment->getConfig();
 
     if (!array_key_exists('id', $attributes)) {
-      return sprintf($environment->translate('Mandatory attribute "id" is not specified. ' . 'Shortcode usage example: [%s id="{table_id}"]'), $config->get('shortcode_name'));
+      return sprintf($environment->translate('Mandatory attribute "id" is not specified. Shortcode usage example: [%s id="{table_id}"]'), $config->get('shortcode_name'));
     }
     $tableId = (int) $attributes['id'];
     if ($tableId < 1) {
@@ -1180,10 +1184,18 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
     $isWooProductTableView = $this->isWooProductTableView();
 
     // Styles
-    $ui->add($ui->createStyle('supsystic-tables-tables-loaders-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/loaders.css')->setVersion('1.1.0')->setCachingAllowed($cachingAllowed));
+    // The editor's animation picker shows all the loading animations: loaders.css (240 KB). Until 1.18.2 every page with a
+    // table loaded it too. The site gets the default spinner here and the one animation of each table from loadLoaderStyle().
+    // With Settings › "Load tables by AJAX" a table can come after the page: such sites keep all of them.
+    $commonSettings = get_option('supsystic_tbl_settings');
+    if (is_admin() || (is_array($commonSettings) && !empty($commonSettings['load_by_ajax_enabled']))) {
+      $ui->add($ui->createStyle('supsystic-tables-tables-loaders-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/loaders.css')->setVersion('1.1.0')->setCachingAllowed($cachingAllowed));
+    } else {
+      $ui->add($ui->createStyle('supsystic-tables-tables-loaders-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/loaders/base.css')->setVersion(self::LOADERS_VERSION)->setCachingAllowed($cachingAllowed));
+    }
 
-    $ui->add($ui->createStyle('supsystic-tables-shortcode-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.shortcode.css')->setVersion($version)->setCachingAllowed($cachingAllowed));
-    $ui->add($ui->createStyle('supsystic-tables-classic-design-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.classic-design.css')->setVersion($version . '-classic-4')->setCachingAllowed($cachingAllowed));
+    $ui->add($ui->createStyle('supsystic-tables-shortcode-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.shortcode.css')->setVersion($version . '-icons-1')->setCachingAllowed($cachingAllowed));
+    $ui->add($ui->createStyle('supsystic-tables-classic-design-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.classic-design.css')->setVersion($version . '-classic-5')->setCachingAllowed($cachingAllowed));
     $ui->add($ui->createScript('supsystic-tables-classic-design-frontend')->setHookName($dynamicHookName)->setModuleSource($this, 'js/tables.classic-design.frontend.js')->addDependency('jquery')->setVersion($version . '-classic-4')->setCachingAllowed($cachingAllowed));
 
     // Scripts
@@ -1266,8 +1278,8 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
       if ($environment->isAction('view')) {
         $ui->add($ui->createStyle('supsystic-tables-tables-view')->setHookName($hookName)->setModuleSource($this, 'css/tables.view.css')->setCachingAllowed($cachingAllowed)->setVersion($version));
         $ui->add($ui->createStyle('supsystic-tables-modals-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.modals-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-modals-9'));
-        $ui->add($ui->createStyle('supsystic-tables-header-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.header-ui.css')->addDependency('supsystic-tables-tables-view')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-6'));
-        $ui->add($ui->createScript('supsystic-tables-header-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.header-ui.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-6'));
+        $ui->add($ui->createStyle('supsystic-tables-header-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.header-ui.css')->addDependency('supsystic-tables-tables-view')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-8'));
+        $ui->add($ui->createScript('supsystic-tables-header-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.header-ui.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-7'));
 
         $ui->add($ui->createScript('supsystic-tables-tables-model')->setHookName($hookName)->setModuleSource($this, 'js/tables.model.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-rows-1'));
 
@@ -1282,8 +1294,8 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
               ->setVersion($version . '-woo-ui-3'),
           );
           $ui->add($ui->createStyle('supsystic-tables-classic-design-admin-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.classic-design.admin.css')->setVersion($version)->setCachingAllowed($cachingAllowed));
-          $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->addDependency('supsystic-tables-header-ui-css')->setVersion($version . '-settings-ui-11')->setCachingAllowed($cachingAllowed));
-          $ui->add($ui->createScript('supsystic-tables-settings-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.settings-ui.js')->addDependency('jquery')->setVersion($version . '-settings-ui-11')->setCachingAllowed($cachingAllowed));
+          $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->addDependency('supsystic-tables-header-ui-css')->setVersion($version . '-settings-ui-13')->setCachingAllowed($cachingAllowed));
+          $ui->add($ui->createScript('supsystic-tables-settings-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.settings-ui.js')->addDependency('jquery')->setVersion($version . '-settings-ui-12')->setCachingAllowed($cachingAllowed));
           return;
         }
 
@@ -1307,8 +1319,8 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
         $ui->add($ui->createStyle('supsystic-tables-classic-design-admin-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.classic-design.admin.css')->setVersion($version . '-classic-4')->setCachingAllowed($cachingAllowed));
         $ui->add($ui->createScript('supsystic-tables-classic-design-admin-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.classic-design.js')->addDependency('supsystic-tables-tables-view')->setVersion($version . '-classic-5')->setCachingAllowed($cachingAllowed));
         // Table settings layout: section tabs, cards, search, PRO tab (free)
-        $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->setDependencies(['supsystic-tables-header-ui-css', 'supsystic-tables-classic-design-admin-css'])->setVersion($version . '-settings-ui-11')->setCachingAllowed($cachingAllowed));
-        $ui->add($ui->createScript('supsystic-tables-settings-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.settings-ui.js')->addDependency('supsystic-tables-classic-design-admin-js')->setVersion($version . '-settings-ui-11')->setCachingAllowed($cachingAllowed));
+        $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->setDependencies(['supsystic-tables-header-ui-css', 'supsystic-tables-classic-design-admin-css'])->setVersion($version . '-settings-ui-13')->setCachingAllowed($cachingAllowed));
+        $ui->add($ui->createScript('supsystic-tables-settings-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.settings-ui.js')->addDependency('supsystic-tables-classic-design-admin-js')->setVersion($version . '-settings-ui-12')->setCachingAllowed($cachingAllowed));
         if (!$environment->isPro()) {
           // PRO showcase on the Diagrams and Table History tabs of the free version
           $ui->add($ui->createStyle('supsystic-tables-pro-showcase-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.pro-showcase.css')->setVersion($version . '-showcase-11')->setCachingAllowed($cachingAllowed));
@@ -1595,13 +1607,53 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
     $ui->add($ui->createScript('supsystic-tables-ace-editor-theme-js')->setHookName($hookName)->setModuleSource($this, 'js/ace/theme-monokai.js')->addDependency('supsystic-tables-ace-editor-js'));
   }
 
+  /**
+   * The token of the table requests on the site (export, editable fields, server-side rows): with the table, see
+   * SupsysticTables_Core_Module::loadDataTablesNonces(). A listener of the "before_table_render" filter: returns the table.
+   * @param object $table
+   * @return object
+   */
+  public function loadFrontendNonce($table)
+  {
+    if (!is_admin()) {
+      wp_enqueue_script('dtgs_nonce_frontend');
+    }
+    return $table;
+  }
+
+  /**
+   * The loading animation a table shows on the site: the file of that animation only (1-7 KB, Tables/assets/css/loaders/),
+   * loaded with the table. The default spinner is in loaders/base.css, which comes with the other display assets.
+   * A listener of the "before_table_render" filter (also called by PRO's charts): returns the table.
+   * @param object $table
+   * @return object
+   */
+  public function loadLoaderStyle($table)
+  {
+    if (is_admin() || !is_object($table) || empty($table->settings['tableLoader']['iconName'])) {
+      return $table;
+    }
+    $name = (string) $table->settings['tableLoader']['iconName'];
+    if ($name === 'default' || !preg_match('/^[a-z0-9-]{1,60}$/', $name) || !is_file(__DIR__ . '/assets/css/loaders/' . $name . '.css')) {
+      return $table;
+    }
+    wp_enqueue_style('supsystic-tables-loader-' . $name, plugin_dir_url(__FILE__) . 'assets/css/loaders/' . $name . '.css', ['supsystic-tables-tables-loaders-css'], self::LOADERS_VERSION);
+    return $table;
+  }
+
   public function loadLanguageData($table)
   {
-    if (isset($table->settings['language']['file'])) {
+    // Table Language (texts of the controls: search, pagination, info): a language, the visitor's browser, English, or
+    // Default = the plugin's language (Settings › Plugin language: the site's language on the site, the user's in the
+    // admin). A table saved without the option is Default too.
+    {
       $tableLang = !empty($table->settings['language']['file']) ? $table->settings['language']['file'] : 'default';
       $langModel = $this->getModule('tables')->getController()->getModel('languages', 'tables');
       $langList = $langModel->getDefaultLanguages();
       $langData = $langModel->getLanguagesData();
+      if ($tableLang == 'default' && class_exists('SupsysticTablesI18n')) {
+        $tableLang = $langModel->getLanguageForLocale(SupsysticTablesI18n::locale());
+      }
 
       if ($tableLang == 'browser') {
         $browserLangs = explode(',', sanitize_text_field($_SERVER['HTTP_ACCEPT_LANGUAGE']));

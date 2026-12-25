@@ -1,7 +1,7 @@
 <div class="supRow row-tab" id="row-tab-ai">
     {% block content %}
         {% set url = build_pro_url({ 'utm_medium': 'table_ai' }) %}
-        {% set assistants = ['ChatGPT', 'Claude', 'Gemini', 'Copilot', 'Cursor'] %}
+        {% set assistants = ['ChatGPT', 'Claude', 'Gemini', 'Copilot'] %}
         {% set freeItems = [
             environment.translate('List your tables and read their data'),
             environment.translate('Ask questions about the numbers'),

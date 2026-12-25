@@ -61,7 +61,7 @@
             var message = res.message,
               errors = res.errors;
             $.sNotify({
-              icon: errors ? false : 'fa fa-check',
+              icon: errors ? false : 'fa fa-check dtgs-icon',
               content: '<span>' + message + '</span>',
               delay: errors ? 5000 : 1500,
             });
@@ -118,7 +118,7 @@
             var message = res.message,
               errors = res.errors;
             $.sNotify({
-              icon: errors ? false : 'fa fa-check',
+              icon: errors ? false : 'fa fa-check dtgs-icon',
               content: '<span>' + message + '</span>',
               delay: errors ? 5000 : 1500,
             });
@@ -906,8 +906,8 @@
       addon = getWooAddon(tableWrapper),
       priceColumnIndex = -1,
       priceColumnConfig = null,
-      fromPlaceholder = addon.attr('data-price-from-placeholder') || 'From',
-      toPlaceholder = addon.attr('data-price-to-placeholder') || 'To';
+      fromPlaceholder = addon.attr('data-price-from-placeholder') || dtgsT('From'),
+      toPlaceholder = addon.attr('data-price-to-placeholder') || dtgsT('To');
 
     if (storedFilterFn) {
       var existingIndex = $.inArray(storedFilterFn, extSearch);
@@ -1346,7 +1346,7 @@
           return $.trim($(this).text());
         }).get().join(', ');
       } else if (field.is(':checkbox')) {
-        replacement = field.is(':checked') ? 'Yes' : '';
+        replacement = field.is(':checked') ? dtgsT('Yes') : '';
       } else {
         replacement = field.val();
       }

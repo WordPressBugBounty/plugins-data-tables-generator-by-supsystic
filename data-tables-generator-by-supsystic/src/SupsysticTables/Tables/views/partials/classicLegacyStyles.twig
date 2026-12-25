@@ -1,29 +1,29 @@
 {% set legacyGroups = {
-    'Header': {
-        'headerBackgroundColor': ['Header background', 'color'], 'headerFontColor': ['Header text color', 'color'], 'headerFontFamily': ['Header font family', 'font'], 'headerFontSize': ['Header font size', 'number']
+    (environment.translate('Header')): {
+        'headerBackgroundColor': [environment.translate('Header background'), 'color'], 'headerFontColor': [environment.translate('Header text color'), 'color'], 'headerFontFamily': [environment.translate('Header font family'), 'font'], 'headerFontSize': [environment.translate('Header font size'), 'number']
     },
-    'Cells': {
-        'cellBackgroundColor': ['Cell background', 'color'], 'cellFontColor': ['Cell text color', 'color'], 'cellFontFamily': ['Cell font family', 'font'], 'cellFontSize': ['Cell font size', 'number']
+    (environment.translate('Cells')): {
+        'cellBackgroundColor': [environment.translate('Cell background'), 'color'], 'cellFontColor': [environment.translate('Cell text color'), 'color'], 'cellFontFamily': [environment.translate('Cell font family'), 'font'], 'cellFontSize': [environment.translate('Cell font size'), 'number']
     },
-    'Borders and layout': {
-        'externalBorderColor': ['Outer border color', 'color'], 'externalBorderWidth': ['Outer border width', 'number'],
-        'headerBorderColor': ['Header border color', 'color'], 'headerBorderWidth': ['Header border width', 'number'],
-        'rowBorderColor': ['Row border color', 'color'], 'rowBorderWidth': ['Row border width', 'number'],
-        'columnBorderColor': ['Column border color', 'color'], 'columnBorderWidth': ['Column border width', 'number'],
-        'fixedLayout': ['Fixed table layout', 'checkbox'], 'verticalAlignment': ['Vertical alignment', 'vertical'], 'horizontalAlignment': ['Horizontal alignment', 'horizontal'], 'paginationPosition': ['Pagination alignment', 'horizontal'], 'showSortHover': ['Sorting arrows on hover', 'checkbox']
+    (environment.translate('Borders and layout')): {
+        'externalBorderColor': [environment.translate('Outer border color'), 'color'], 'externalBorderWidth': [environment.translate('Outer border width'), 'number'],
+        'headerBorderColor': [environment.translate('Header border color'), 'color'], 'headerBorderWidth': [environment.translate('Header border width'), 'number'],
+        'rowBorderColor': [environment.translate('Row border color'), 'color'], 'rowBorderWidth': [environment.translate('Row border width'), 'number'],
+        'columnBorderColor': [environment.translate('Column border color'), 'color'], 'columnBorderWidth': [environment.translate('Column border width'), 'number'],
+        'fixedLayout': [environment.translate('Fixed table layout'), 'checkbox'], 'verticalAlignment': [environment.translate('Vertical alignment'), 'vertical'], 'horizontalAlignment': [environment.translate('Horizontal alignment'), 'horizontal'], 'paginationPosition': [environment.translate('Pagination alignment'), 'horizontal'], 'showSortHover': [environment.translate('Sorting arrows on hover'), 'checkbox']
     },
-    'Basic search colors': {
-        'searchBackgroundColor': ['Search background', 'color'], 'searchFontColor': ['Search text color', 'color'], 'searchBorderColor': ['Search border color', 'color']
+    (environment.translate('Basic search colors')): {
+        'searchBackgroundColor': [environment.translate('Search background'), 'color'], 'searchFontColor': [environment.translate('Search text color'), 'color'], 'searchBorderColor': [environment.translate('Search border color'), 'color']
     }
 } %}
 <label class="stb-design-enable" for="use-custom-styles"><input type="checkbox" data-preview-not-redraw="1" name="styles[useCustomStyles]" id="use-custom-styles" {% if table.settings.styles.useCustomStyles|default('') == 'on' %}checked{% endif %} />{{ environment.translate('Use custom styles') }}</label>
 <input type="hidden" name="styles[customCss]" value="{{ table.settings.styles.customCss|default('') }}" />
 <div class="table-styles-options stb-design-legacy" {% if table.settings.styles.useCustomStyles|default('') != 'on' %}style="display:none"{% endif %}>
     {% for group, fields in legacyGroups %}
-        <details class="stb-design-group"><summary>{{ environment.translate(group) }}</summary><div class="stb-design-field-grid">
+        <details class="stb-design-group"><summary>{{ group }}</summary><div class="stb-design-field-grid">
             {% for key, spec in fields %}
                 {% set value = attribute(table.settings.styles, key)|default('') %}
-                <div class="stb-design-field"><label for="stb-legacy-{{ key }}">{{ environment.translate(spec[0]) }}</label>
+                <div class="stb-design-field"><label for="stb-legacy-{{ key }}">{{ spec[0] }}</label>
                     {% if spec[1] == 'color' %}
                         <div class="color-settings-wrapper"><div class="color-picker-wrapper"><div class="color-picker-preview" style="background-color:{{ value }}"></div></div><input id="stb-legacy-{{ key }}" type="text" class="color-input" name="styles[{{ key }}]" value="{{ value }}" data-preview-not-redraw="1" /></div>
                     {% elseif spec[1] == 'font' %}
@@ -33,8 +33,8 @@
                     {% elseif spec[1] == 'checkbox' %}
                         <input id="stb-legacy-{{ key }}" type="checkbox" name="styles[{{ key }}]" data-preview-not-redraw="1" {% if value == 'on' %}checked{% endif %} />
                     {% else %}
-                        {% set choices = spec[1] == 'vertical' ? {'': 'Default', 'top': 'Top', 'middle': 'Middle', 'bottom': 'Bottom'} : {'': 'Default', 'left': 'Left', 'center': 'Center', 'right': 'Right'} %}
-                        <select id="stb-legacy-{{ key }}" name="styles[{{ key }}]" data-preview-not-redraw="1">{% for option, label in choices %}<option value="{{ option }}" {% if value == option %}selected{% endif %}>{{ environment.translate(label) }}</option>{% endfor %}</select>
+                        {% set choices = spec[1] == 'vertical' ? {'': environment.translate('Default'), 'top': environment.translate('Top'), 'middle': environment.translate('Middle'), 'bottom': environment.translate('Bottom')} : {'': environment.translate('Default'), 'left': environment.translate('Left'), 'center': environment.translate('Center'), 'right': environment.translate('Right')} %}
+                        <select id="stb-legacy-{{ key }}" name="styles[{{ key }}]" data-preview-not-redraw="1">{% for option, label in choices %}<option value="{{ option }}" {% if value == option %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
                     {% endif %}
                 </div>
             {% endfor %}

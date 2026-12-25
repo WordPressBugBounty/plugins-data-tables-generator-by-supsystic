@@ -90,7 +90,7 @@ class SupsysticTables_Tables_Model_History extends SupsysticTables_Core_BaseMode
         $needCreate = date_format($period, $format) == date_format($today, $format);
       }
       if (!$include && !$needCreate) {
-        throw new RuntimeException(sprintf('The table with ID %d not exists for %s period.', $tableId, $periodFormat));
+        throw new RuntimeException(sprintf(/* translators: 1: table id, 2: period */ __('The table with ID %d not exists for %s period.', 'data-tables-generator-by-supsystic'), $tableId, $periodFormat));
       }
     } else {
       $count = count($history);
@@ -134,7 +134,7 @@ class SupsysticTables_Tables_Model_History extends SupsysticTables_Core_BaseMode
       throw new RuntimeException($this->db->last_error);
     }
     if (!$rows) {
-      throw new RuntimeException(sprintf('The table with ID %d not exists.', $tableId));
+      throw new RuntimeException(sprintf(/* translators: %d: table id */ __('The table with ID %d not exists.', 'data-tables-generator-by-supsystic'), $tableId));
     }
 
     $history = [
@@ -201,7 +201,7 @@ class SupsysticTables_Tables_Model_History extends SupsysticTables_Core_BaseMode
       throw new RuntimeException($this->db->last_error);
     }
     if (!$settings) {
-      throw new RuntimeException(sprintf('The table with ID %d not exists.', $id));
+      throw new RuntimeException(sprintf(/* translators: %d: table id */ __('The table with ID %d not exists.', 'data-tables-generator-by-supsystic'), $id));
     }
     $settings->history_settings = unserialize($settings->history_settings, ['allowed_classes' => false]);
 

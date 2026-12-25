@@ -577,11 +577,11 @@ var g_stbIsDataEdited = { settings: false, source: false, history: false, woocom
             if (countResponse[0].countRows == rowsResponse[0].rows.length) {
               tablesModel.setTableData(metaResponse, rowsResponse);
             } else {
-              alert('Failed to load table data!');
+              alert(dtgsT('Failed to load table data!'));
             }
           })
           .fail(function (error) {
-            alert('Failed to load table data: ' + error);
+            alert(dtgsTf('Failed to load table data: %s', error));
           })
           .always(function (response) {
             $('#loadingProgress').remove();
@@ -610,7 +610,7 @@ var g_stbIsDataEdited = { settings: false, source: false, history: false, woocom
           });
       })
       .fail(function (error) {
-        alert('Failed to load table data: ' + error);
+        alert(dtgsTf('Failed to load table data: %s', error));
       });
 
     // Select all table cells by click on the top left corner of table editor
@@ -933,7 +933,7 @@ var g_stbIsDataEdited = { settings: false, source: false, history: false, woocom
     // Calls back with 'save', 'discard', or 'cancel' - closing the dialog any
     // other way (Esc, the X button) is treated as 'cancel' for safety.
     function showSaveConfirmDialog(callback) {
-      var $dialog = $('<div/>').text('You have unsaved changes on this page. Save them before switching to another page?'),
+      var $dialog = $('<div/>').text(dtgsT('You have unsaved changes on this page. Save them before switching to another page?')),
         resolved = false;
 
       function resolve(action) {
@@ -943,7 +943,7 @@ var g_stbIsDataEdited = { settings: false, source: false, history: false, woocom
       }
 
       $dialog.dialog({
-        title: 'Unsaved changes',
+        title: dtgsT('Unsaved changes'),
         autoOpen: true,
         modal: true,
         width: 420,
@@ -953,20 +953,25 @@ var g_stbIsDataEdited = { settings: false, source: false, history: false, woocom
           resolve('cancel');
           $dialog.dialog('destroy').remove();
         },
-        buttons: {
-          Save: function () {
+        buttons: [{
+          text: dtgsT('Save'),
+          click: function () {
             resolve('save');
             $(this).dialog('close');
           },
-          "Don't Save": function () {
+        }, {
+          text: dtgsT("Don't Save"),
+          click: function () {
             resolve('discard');
             $(this).dialog('close');
           },
-          Cancel: function () {
+        }, {
+          text: dtgsT('Cancel'),
+          click: function () {
             resolve('cancel');
             $(this).dialog('close');
           },
-        },
+        }],
       });
     }
 

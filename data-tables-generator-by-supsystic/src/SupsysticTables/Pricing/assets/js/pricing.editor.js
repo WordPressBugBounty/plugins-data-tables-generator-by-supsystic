@@ -73,6 +73,10 @@
       return normalizePricingCss(editor.getCss({ avoidProtected: true }));
     }
     function pricingEditorComponents(editorInstance) {
+      editorInstance.I18n.addMessages({ en: { styleManager: { sectors: {
+        general: dtgsT('General'), dimension: dtgsT('Dimension'), typography: dtgsT('Typography'),
+        decorations: dtgsT('Decorations'), flex: dtgsT('Flex')
+      } } } });
       editorInstance.DomComponents.addType('pricing-woo-button', {
         isComponent: function (element) {
           return element && element.tagName === 'BUTTON' && element.classList.contains('st-pricing-woo-cart-button') ? { type: 'pricing-woo-button' } : false;
@@ -143,11 +147,11 @@
           stPricingTraits: true,
           attributes: { class: 'st-pricing-video', loading: 'lazy', allowfullscreen: true, title: 'Embedded video' },
           traits: [
-            { type: 'text', name: 'src', label: 'Embed URL', placeholder: 'https://…' },
-            { type: 'text', name: 'title', label: 'Accessible title' },
-            { type: 'select', name: 'loading', label: 'Loading', options: [{ id: 'lazy', name: 'Lazy' }, { id: 'eager', name: 'Eager' }] },
-            { type: 'checkbox', name: 'allowfullscreen', label: 'Allow fullscreen' },
-            { type: 'checkbox', name: 'data-pause-out-of-view', label: 'Pause outside viewport' }
+            { type: 'text', name: 'src', label: dtgsT('Embed URL'), placeholder: 'https://…' },
+            { type: 'text', name: 'title', label: dtgsT('Accessible title') },
+            { type: 'select', name: 'loading', label: dtgsT('Loading'), options: [{ id: 'lazy', name: dtgsT('Lazy') }, { id: 'eager', name: dtgsT('Eager') }] },
+            { type: 'checkbox', name: 'allowfullscreen', label: dtgsT('Allow fullscreen') },
+            { type: 'checkbox', name: 'data-pause-out-of-view', label: dtgsT('Pause outside viewport') }
           ]
         }
       }
@@ -158,16 +162,16 @@
       return String(html || '').replace(/^<([a-z][a-z0-9-]*)(?=[\s>])/i, '<$1 data-horizontal-align="center" data-vertical-align="middle"');
     }
     var blocks = [
-      ['heading', 'Heading', '<h3>Plan name</h3>'],
-      ['description', 'Description', '<p>Describe this plan</p>'],
-      ['price', 'Price', '<div class="st-pricing-price"><strong>$29</strong><small>/ month</small></div>'],
-      ['cross-price', 'Cross price', '<div class="st-pricing-cross-price"><span class="st-pricing-cross-currency">$</span><del class="st-pricing-cross-value">59</del></div>'],
-      ['feature', 'Feature', '<li class="st-pricing-feature"><span class="st-pricing-feature-content"><span class="st-pricing-icon fa fa-check" data-icon-scale="1" aria-hidden="true"></span><span class="st-pricing-feature-text">New feature</span></span></li>'],
-      ['button', 'Button', '<a class="st-pricing-button" href="#">Choose plan</a>'],
-      ['badge', 'Badge', '<span class="st-pricing-badge">Popular</span>'],
-      ['icon', 'Icon', '<span class="st-pricing-icon fa fa-check" data-icon-scale="1" aria-hidden="true"></span>'],
-      ['image', 'Image', '<img src="" alt="Plan illustration">'],
-      ['countdown', 'Countdown', '<div class="st-pricing-countdown" data-st-countdown-mode="duration" data-st-countdown-duration="600" data-st-countdown-target="" data-st-countdown-label="Offer ends in" data-st-countdown-expired="Offer ended"><span class="st-pricing-countdown-label">Offer ends in</span><div class="st-pricing-countdown-parts"><span><strong data-st-countdown-unit="days">00</strong><small>Days</small></span><span><strong data-st-countdown-unit="hours">00</strong><small>Hours</small></span><span><strong data-st-countdown-unit="minutes">10</strong><small>Minutes</small></span><span><strong data-st-countdown-unit="seconds">00</strong><small>Seconds</small></span></div></div>']
+      ['heading', dtgsT('Heading'), '<h3>Plan name</h3>'],
+      ['description', dtgsT('Description'), '<p>Describe this plan</p>'],
+      ['price', dtgsT('Price'), '<div class="st-pricing-price"><strong>$29</strong><small>/ month</small></div>'],
+      ['cross-price', dtgsT('Cross price'), '<div class="st-pricing-cross-price"><span class="st-pricing-cross-currency">$</span><del class="st-pricing-cross-value">59</del></div>'],
+      ['feature', dtgsT('Feature'), '<li class="st-pricing-feature"><span class="st-pricing-feature-content"><span class="st-pricing-icon fa fa-check" data-icon-scale="1" aria-hidden="true"></span><span class="st-pricing-feature-text">New feature</span></span></li>'],
+      ['button', dtgsT('Button'), '<a class="st-pricing-button" href="#">Choose plan</a>'],
+      ['badge', dtgsT('Badge'), '<span class="st-pricing-badge">Popular</span>'],
+      ['icon', dtgsT('Icon'), '<span class="st-pricing-icon fa fa-check" data-icon-scale="1" aria-hidden="true"></span>'],
+      ['image', dtgsT('Image'), '<img src="" alt="Plan illustration">'],
+      ['countdown', dtgsT('Countdown'), '<div class="st-pricing-countdown" data-st-countdown-mode="duration" data-st-countdown-duration="600" data-st-countdown-target="" data-st-countdown-label="Offer ends in" data-st-countdown-expired="Offer ended"><span class="st-pricing-countdown-label">Offer ends in</span><div class="st-pricing-countdown-parts"><span><strong data-st-countdown-unit="days">00</strong><small>Days</small></span><span><strong data-st-countdown-unit="hours">00</strong><small>Hours</small></span><span><strong data-st-countdown-unit="minutes">10</strong><small>Minutes</small></span><span><strong data-st-countdown-unit="seconds">00</strong><small>Seconds</small></span></div></div>']
     ];
     var blockIcons = {
       heading: 'fa-header', description: 'fa-align-left',
@@ -177,20 +181,20 @@
     blocks.forEach(function (block) {
       editor.BlockManager.add('pricing-' + block[0], {
         label: block[1],
-        category: 'Pricing',
+        category: { id: 'Pricing', label: dtgsT('Pricing') },
         media: '<i class="fa ' + blockIcons[block[0]] + '" aria-hidden="true"></i>',
         content: withDefaultAlignment(block[2])
       });
     });
     editor.BlockManager.add('pricing-video', {
-      label: 'Video', category: 'Pricing', media: '<i class="fa fa-play-circle" aria-hidden="true"></i>',
+      label: dtgsT('Video'), category: { id: 'Pricing', label: dtgsT('Pricing') }, media: '<i class="fa fa-play-circle" aria-hidden="true"></i>',
       content: { type: 'video', provider: 'yt', videoId: 'jNQXAC9IVRw', style: { display: 'inline-block', width: '100%', height: 'auto', 'min-height': '0', 'aspect-ratio': '16 / 9', 'object-fit': 'contain' }, attributes: { class: 'st-pricing-video', loading: 'lazy', controls: true, playsinline: true, 'data-horizontal-align': 'center', 'data-vertical-align': 'middle' } }
     });
     editor.BlockManager.add('pricing-woo-cart', {
-      label: wooCommerceActive ? 'Woo cart' : 'Woo cart (inactive)', category: 'Pricing',
+      label: wooCommerceActive ? dtgsT('Woo cart') : dtgsT('Woo cart (inactive)'), category: { id: 'Pricing', label: dtgsT('Pricing') },
       media: '<i class="fa fa-shopping-cart" aria-hidden="true"></i>',
       content: wooCommerceActive ? '<button type="button" class="st-pricing-button st-pricing-woo-cart st-pricing-woo-cart-button" data-horizontal-align="center" data-vertical-align="middle" data-st-products="" data-st-coupon="" data-st-button-text="Add package to cart" data-st-redirect-url="" data-st-redirect-target="_self" aria-label="Add package to cart"></button>' : '',
-      attributes: wooCommerceActive ? {} : { title: 'Activate WooCommerce to insert this block', class: 'st-pricing-block-disabled', 'aria-disabled': 'true' }
+      attributes: wooCommerceActive ? {} : { title: dtgsT('Activate WooCommerce to insert this block'), class: 'st-pricing-block-disabled', 'aria-disabled': 'true' }
     });
     fontNames.forEach(function (font) { $('#st-pricing-font-list').append($('<option>').attr('value', font)); });
     if (!editor.StyleManager.getSectors().length) {
@@ -209,19 +213,19 @@
       if (component.get('stPricingTraits')) { return; }
       component.set('stPricingTraits', true, { silent: true });
       var extraTraits = isEmbed ? [
-        { type: 'text', name: 'src', label: 'Embed URL', placeholder: 'https://…' },
-        { type: 'text', name: 'title', label: 'Accessible title' },
-        { type: 'select', name: 'loading', label: 'Loading', options: [{ id: 'lazy', name: 'Lazy' }, { id: 'eager', name: 'Eager' }] },
-        { type: 'checkbox', name: 'allowfullscreen', label: 'Allow fullscreen' },
-        { type: 'checkbox', name: 'data-pause-out-of-view', label: 'Pause outside viewport' }
+        { type: 'text', name: 'src', label: dtgsT('Embed URL'), placeholder: 'https://…' },
+        { type: 'text', name: 'title', label: dtgsT('Accessible title') },
+        { type: 'select', name: 'loading', label: dtgsT('Loading'), options: [{ id: 'lazy', name: dtgsT('Lazy') }, { id: 'eager', name: dtgsT('Eager') }] },
+        { type: 'checkbox', name: 'allowfullscreen', label: dtgsT('Allow fullscreen') },
+        { type: 'checkbox', name: 'data-pause-out-of-view', label: dtgsT('Pause outside viewport') }
       ] : [
-        { type: 'checkbox', name: 'muted', label: 'Muted' },
-        { type: 'checkbox', name: 'playsinline', label: 'Play inline' },
-        { type: 'select', name: 'preload', label: 'Preload', options: [
-          { id: 'metadata', name: 'Metadata' }, { id: 'none', name: 'None' }, { id: 'auto', name: 'Auto' }
+        { type: 'checkbox', name: 'muted', label: dtgsT('Muted') },
+        { type: 'checkbox', name: 'playsinline', label: dtgsT('Play inline') },
+        { type: 'select', name: 'preload', label: dtgsT('Preload'), options: [
+          { id: 'metadata', name: dtgsT('Metadata') }, { id: 'none', name: dtgsT('None') }, { id: 'auto', name: dtgsT('Auto') }
         ] },
-        { type: 'select', name: 'loading', label: 'Loading', options: [{ id: 'lazy', name: 'Lazy' }, { id: 'eager', name: 'Eager' }] },
-        { type: 'checkbox', name: 'data-pause-out-of-view', label: 'Pause outside viewport' }
+        { type: 'select', name: 'loading', label: dtgsT('Loading'), options: [{ id: 'lazy', name: dtgsT('Lazy') }, { id: 'eager', name: dtgsT('Eager') }] },
+        { type: 'checkbox', name: 'data-pause-out-of-view', label: dtgsT('Pause outside viewport') }
       ];
       component.addTrait(extraTraits);
     }
@@ -236,38 +240,38 @@
       var element = component.getEl ? component.getEl() : null;
       var tagName = String(component.get('tagName') || (element && element.tagName) || '').toLowerCase();
       var text = element && element.textContent ? element.textContent.replace(/\s+/g, ' ').trim() : '';
-      if (component.get('type') === 'wrapper') { return 'Pricing table'; }
-      if (tagName === 'body') { return 'Canvas'; }
-      if (componentHasClass(component, 'st-pricing-grid')) { return 'Pricing table'; }
-      if (componentHasClass(component, 'st-pricing-description-card')) { return 'Description column'; }
+      if (component.get('type') === 'wrapper') { return dtgsT('Pricing table'); }
+      if (tagName === 'body') { return dtgsT('Canvas'); }
+      if (componentHasClass(component, 'st-pricing-grid')) { return dtgsT('Pricing table'); }
+      if (componentHasClass(component, 'st-pricing-description-card')) { return dtgsT('Description column'); }
       if (componentHasClass(component, 'st-pricing-card')) {
         var heading = element && element.querySelector ? element.querySelector('h3') : null;
-        return 'Plan: ' + ((heading && heading.textContent.trim()) || 'New plan');
+        return dtgsTf('Plan: %s', (heading && heading.textContent.trim()) || dtgsT('New plan'));
       }
-      if (componentHasClass(component, 'st-pricing-header')) { return 'Header'; }
-      if (componentHasClass(component, 'st-pricing-price')) { return 'Price'; }
-      if (componentHasClass(component, 'st-pricing-cross-price')) { return 'Cross price'; }
-      if (componentHasClass(component, 'st-pricing-cross-currency')) { return 'Cross price currency'; }
-      if (componentHasClass(component, 'st-pricing-cross-value')) { return 'Cross price value'; }
-      if (componentHasClass(component, 'st-pricing-countdown')) { return 'Countdown timer'; }
-      if (componentHasClass(component, 'st-pricing-woo-cart')) { return 'WooCommerce cart button'; }
-      if (componentHasClass(component, 'st-pricing-features')) { return 'Features'; }
-      if (componentHasClass(component, 'st-pricing-feature-value')) { return 'Feature check'; }
-      if (componentHasClass(component, 'st-pricing-feature')) { return 'Feature'; }
-      if (componentHasClass(component, 'st-pricing-feature-content')) { return 'Feature content'; }
-      if (componentHasClass(component, 'st-pricing-feature-text')) { return 'Feature text'; }
-      if (componentHasClass(component, 'st-pricing-footer')) { return 'Footer'; }
-      if (componentHasClass(component, 'st-pricing-button')) { return 'Button: ' + (text || 'Choose plan'); }
-      if (componentHasClass(component, 'st-pricing-badge')) { return 'Badge: ' + (text || 'Badge'); }
-      if (componentHasClass(component, 'st-pricing-icon') || componentHasClass(component, 'fa')) { return 'Icon'; }
-      if (componentHasClass(component, 'st-pricing-video') || tagName === 'video' || tagName === 'iframe') { return 'Video'; }
-      if (tagName === 'img') { return 'Image'; }
-      if (tagName === 'li') { return 'Feature: ' + (text || 'item'); }
-      if (tagName === 'h3') { return 'Plan title'; }
-      if (tagName === 'p') { return 'Description'; }
-      if (tagName === 'strong') { return 'Price value'; }
-      if (tagName === 'small') { return 'Billing period'; }
-      if (tagName === 'a') { return 'Link: ' + (text || 'link'); }
+      if (componentHasClass(component, 'st-pricing-header')) { return dtgsT('Header'); }
+      if (componentHasClass(component, 'st-pricing-price')) { return dtgsT('Price'); }
+      if (componentHasClass(component, 'st-pricing-cross-price')) { return dtgsT('Cross price'); }
+      if (componentHasClass(component, 'st-pricing-cross-currency')) { return dtgsT('Cross price currency'); }
+      if (componentHasClass(component, 'st-pricing-cross-value')) { return dtgsT('Cross price value'); }
+      if (componentHasClass(component, 'st-pricing-countdown')) { return dtgsT('Countdown timer'); }
+      if (componentHasClass(component, 'st-pricing-woo-cart')) { return dtgsT('WooCommerce cart button'); }
+      if (componentHasClass(component, 'st-pricing-features')) { return dtgsT('Features'); }
+      if (componentHasClass(component, 'st-pricing-feature-value')) { return dtgsT('Feature check'); }
+      if (componentHasClass(component, 'st-pricing-feature')) { return dtgsT('Feature'); }
+      if (componentHasClass(component, 'st-pricing-feature-content')) { return dtgsT('Feature content'); }
+      if (componentHasClass(component, 'st-pricing-feature-text')) { return dtgsT('Feature text'); }
+      if (componentHasClass(component, 'st-pricing-footer')) { return dtgsT('Footer'); }
+      if (componentHasClass(component, 'st-pricing-button')) { return dtgsTf('Button: %s', text || dtgsT('Choose plan')); }
+      if (componentHasClass(component, 'st-pricing-badge')) { return dtgsTf('Badge: %s', text || dtgsT('Badge')); }
+      if (componentHasClass(component, 'st-pricing-icon') || componentHasClass(component, 'fa')) { return dtgsT('Icon'); }
+      if (componentHasClass(component, 'st-pricing-video') || tagName === 'video' || tagName === 'iframe') { return dtgsT('Video'); }
+      if (tagName === 'img') { return dtgsT('Image'); }
+      if (tagName === 'li') { return dtgsTf('Feature: %s', text || dtgsT('item')); }
+      if (tagName === 'h3') { return dtgsT('Plan title'); }
+      if (tagName === 'p') { return dtgsT('Description'); }
+      if (tagName === 'strong') { return dtgsT('Price value'); }
+      if (tagName === 'small') { return dtgsT('Billing period'); }
+      if (tagName === 'a') { return dtgsTf('Link: %s', text || dtgsT('link')); }
       return '';
     }
     function assignLayerName(component) {
@@ -350,36 +354,36 @@
       if (grid && grid.removeStyle) { grid.removeStyle('font-family'); }
       $('#st-pricing-table-font').val('');
       syncFontClearButton('#st-pricing-table-font', '#st-pricing-clear-table-font');
-      if (announce) { status.text('Table font reset to default'); }
+      if (announce) { status.text(dtgsT('Table font reset to default')); }
     }
     function applyTableFont(font, announce) {
       if (!font) { resetTableFont(announce); return; }
-      if (!isKnownFont(font)) { status.text('Choose a font from the library.'); return; }
+      if (!isKnownFont(font)) { status.text(dtgsT('Choose a font from the library.')); return; }
       rememberFont(font);
       var grid = editor.getWrapper().find('.st-pricing-grid')[0];
       if (grid) { grid.addStyle({ 'font-family': "'" + font + "', sans-serif" }); }
       $('#st-pricing-table-font').val(font);
       syncFontClearButton('#st-pricing-table-font', '#st-pricing-clear-table-font');
-      if (announce) { status.text('Table font applied'); }
+      if (announce) { status.text(dtgsT('Table font applied')); }
     }
     function resetElementFont(announce) {
       var selected = editor.getSelected();
-      if (!selected) { status.text('Select an element first.'); return; }
+      if (!selected) { status.text(dtgsT('Select an element first.')); return; }
       if (selected.removeStyle) { selected.removeStyle('font-family'); }
       $('#st-pricing-element-font-input').val('');
       syncFontClearButton('#st-pricing-element-font-input', '#st-pricing-clear-element-font');
-      if (announce) { status.text('Element font reset to inherited'); }
+      if (announce) { status.text(dtgsT('Element font reset to inherited')); }
     }
     function applyElementFont() {
       var font = $('#st-pricing-element-font-input').val().trim();
       var selected = editor.getSelected();
-      if (!selected) { status.text('Select an element first.'); return; }
+      if (!selected) { status.text(dtgsT('Select an element first.')); return; }
       if (!font) { resetElementFont(true); return; }
-      if (!isKnownFont(font)) { status.text('Choose a font from the library.'); return; }
+      if (!isKnownFont(font)) { status.text(dtgsT('Choose a font from the library.')); return; }
       rememberFont(font);
       selected.addStyle({ 'font-family': "'" + font + "', sans-serif" });
       syncFontClearButton('#st-pricing-element-font-input', '#st-pricing-clear-element-font');
-      status.text('Element font applied');
+      status.text(dtgsT('Element font applied'));
     }
     $('#st-pricing-apply-table-font').on('click', function () { applyTableFont($('#st-pricing-table-font').val().trim(), true); });
     $('#st-pricing-table-font').on('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); applyTableFont(this.value.trim(), true); } });
@@ -414,7 +418,7 @@
       $('#st-pricing-max-width-unit').val(unit);
       $('#st-pricing-max-width').val(value);
       syncMaxWidthInput();
-      if (announce) { status.text('Maximum table width applied'); }
+      if (announce) { status.text(dtgsT('Maximum table width applied')); }
     }
     $('#st-pricing-max-width-unit').on('change', syncMaxWidthInput);
     $('#st-pricing-apply-max-width').on('click', function () {
@@ -428,12 +432,12 @@
     });
     $('#st-pricing-add-column').on('click', function () {
       var grid = getGrid();
-      if (!grid) { status.text('Pricing table canvas is not available.'); return; }
+      if (!grid) { status.text(dtgsT('Pricing table canvas is not available.')); return; }
       var column = grid.components().add(planCardHtml);
       assignLayerName(column);
       editor.select(column);
       window.requestAnimationFrame(alignEditorFeatureRows);
-      status.text('Column added to the end of the table');
+      status.text(dtgsT('Column added to the end of the table'));
     });
     function toggleGridClass(grid, className, enabled) { if (!grid) { return; } enabled ? grid.addClass(className) : grid.removeClass(className); }
     function applySectionSettings() {
@@ -827,7 +831,7 @@
       enhanceImage(component);
       assignLayerName(component);
       setContextToolbar(component);
-      var name = component && component.getName ? component.getName() : (component && component.get('tagName')) || 'Element';
+      var name = component && component.getName ? component.getName() : (component && component.get('tagName')) || dtgsT('Element');
       $('#st-pricing-selected-name').text('— ' + name);
       $('#st-pricing-settings-hint').prop('hidden', true);
       $('#st-pricing-style-hint').prop('hidden', true);
@@ -902,7 +906,7 @@
       if (!card) { return; }
       if (this.checked) { card.addClass('st-pricing-featured'); }
       else { card.removeClass('st-pricing-featured'); }
-      status.text(this.checked ? 'Column highlighted' : 'Column highlight removed');
+      status.text(this.checked ? dtgsT('Column highlighted') : dtgsT('Column highlight removed'));
     });
     function parseWooLines(value) {
       var lines = {};
@@ -916,7 +920,7 @@
     function renderWooQuantities(lines) {
       $('#st-pricing-woo-quantities').html(($('#st-pricing-woo-products').val() || []).map(function (id) {
         var product = wooProducts.filter(function (item) { return String(item.id) === String(id); })[0];
-        return '<label data-product-id="' + id + '"><span>' + $('<div>').text(product ? product.name : ('Product #' + id)).html() + '</span><input type="number" min="1" max="100" value="' + (lines[id] || 1) + '" aria-label="Quantity"></label>';
+        return '<label data-product-id="' + id + '"><span>' + $('<div>').text(product ? product.name : dtgsTf('Product #%s', id)).html() + '</span><input type="number" min="1" max="100" value="' + (lines[id] || 1) + '" aria-label="' + dtgsT('Quantity') + '"></label>';
       }).join(''));
     }
     function selectedWooComponent() { return componentAncestor(editor.getSelected(), 'st-pricing-woo-cart'); }
@@ -1050,7 +1054,7 @@
     if ($.fn.chosen && $('#st-pricing-woo-products').length) {
       $('#st-pricing-woo-products').chosen({
         width: '100%', search_contains: true, display_selected_options: false,
-        placeholder_text_multiple: 'Search and select products', no_results_text: 'No products found'
+        placeholder_text_multiple: dtgsT('Search and select products'), no_results_text: dtgsT('No products found')
       });
     }
     editor.on('component:selected', function (component) {
@@ -1191,7 +1195,7 @@
       var element = selected && selected.getEl ? selected.getEl() : null;
       if (!selected || !element || element.tagName !== 'IMG' || !window.wp || !wp.media || imageMediaOpening) { return; }
       imageMediaOpening = true;
-      var media = wp.media({ title: 'Choose plan image', button: { text: 'Use image' }, library: { type: 'image' }, multiple: false });
+      var media = wp.media({ title: dtgsT('Choose plan image'), button: { text: dtgsT('Use image') }, library: { type: 'image' }, multiple: false });
       media.on('select', function () {
         var image = media.state().get('selection').first().toJSON();
         populateImageSizes(image, 'full');
@@ -1301,7 +1305,7 @@
         selected.setAttributes($.extend({}, selected.getAttributes(), { src: source, loading: 'lazy', allowfullscreen: 'allowfullscreen' }));
       }
       selected.addStyle({ display: 'inline-block', width: '100%', height: 'auto', 'min-height': '0', 'aspect-ratio': '16 / 9', 'object-fit': 'contain' });
-      status.text('Video source applied');
+      status.text(dtgsT('Video source applied'));
     }
     $('#st-pricing-video-cancel').on('click', closeVideoDialog);
     $('#st-pricing-video-dialog').on('click', function (event) { if (event.target === this) { closeVideoDialog(); } });
@@ -1314,7 +1318,7 @@
     });
     $('#st-pricing-video-media').on('click', function () {
       if (!window.wp || !wp.media || !isVideoComponent(editor.getSelected())) { return; }
-      var media = wp.media({ title: 'Choose pricing video', button: { text: 'Use video' }, library: { type: 'video' }, multiple: false });
+      var media = wp.media({ title: dtgsT('Choose pricing video'), button: { text: dtgsT('Use video') }, library: { type: 'video' }, multiple: false });
       media.on('select', function () {
         var video = media.state().get('selection').first().toJSON();
         $('#st-pricing-video-url').val(video.url || '');
@@ -1484,7 +1488,7 @@
         var pickerElement = this;
         var $picker = $(pickerElement);
         var property = $picker.attr('data-color-property');
-        var title = property === 'background-color' ? 'Background' : 'Text color';
+        var title = property === 'background-color' ? dtgsT('Background') : dtgsT('Text color');
         var applyColor = function (color) {
           var selected = editor.getSelected();
           if (!selected) { return; }
@@ -1503,7 +1507,7 @@
           showInput: true,
           showPalette: true,
           preferredFormat: 'rgb',
-          chooseText: 'Apply',
+          chooseText: dtgsT('Apply'),
           cancelText: '×',
           maxSelectionSize: 8,
           palette: [
@@ -1538,22 +1542,22 @@
     }
     function alignSelectedHorizontal() {
       var selected = editor.getSelected();
-      if (selected) { selected.addStyle({ display: 'block', 'margin-left': 'auto', 'margin-right': 'auto' }); status.text('Centered horizontally'); }
+      if (selected) { selected.addStyle({ display: 'block', 'margin-left': 'auto', 'margin-right': 'auto' }); status.text(dtgsT('Centered horizontally')); }
     }
     function alignSelectedVertical() {
       var selected = editor.getSelected();
-      if (selected) { selected.addStyle({ display: 'inline-block', 'vertical-align': 'middle' }); status.text('Aligned vertically'); }
+      if (selected) { selected.addStyle({ display: 'inline-block', 'vertical-align': 'middle' }); status.text(dtgsT('Aligned vertically')); }
     }
     function centerSelectedText() {
       var selected = editor.getSelected();
-      if (selected) { selected.addStyle({ 'text-align': 'center' }); status.text('Text centered'); }
+      if (selected) { selected.addStyle({ 'text-align': 'center' }); status.text(dtgsT('Text centered')); }
     }
     function centerSelectedTextVertically() {
       var selected = editor.getSelected();
       if (!selected) { return; }
       var tagName = String(selected.get('tagName') || '').toLowerCase();
       selected.addStyle({ display: ['span', 'strong', 'small', 'a'].indexOf(tagName) !== -1 ? 'inline-flex' : 'flex', 'align-items': 'center' });
-      status.text('Text centered vertically');
+      status.text(dtgsT('Text centered vertically'));
     }
     function bindQuickToolbarControls(component) {
       if (editor.getSelected() !== component) { return; }
@@ -1614,8 +1618,12 @@
       selected.setAttributes(attrs);
       selected.addStyle({ 'font-size': scale + 'em' });
       $root.find('.st-pricing-quick-icon-size-option').removeClass('is-active').attr('aria-pressed', 'false').filter('[data-icon-scale="' + scale + '"]').addClass('is-active').attr('aria-pressed', 'true');
-      status.text('Icon size: ×' + scale);
+      status.text(dtgsTf('Icon size: ×%s', scale));
     }
+    var alignmentNames = {
+      left: dtgsT('left'), center: dtgsT('center'), right: dtgsT('right'), justify: dtgsT('justify'),
+      top: dtgsT('top'), middle: dtgsT('middle'), bottom: dtgsT('bottom'), baseline: dtgsT('baseline'), stretch: dtgsT('stretch')
+    };
     function applyMediaHorizontalAlignment(alignment) {
       var selected = editor.getSelected();
       if (!selected) { return; }
@@ -1631,7 +1639,7 @@
         });
         selected.setAttributes($.extend({}, selected.getAttributes(), { 'data-horizontal-align': alignment }));
         selected.addStyle({ position: 'absolute', 'text-align': 'center' });
-        status.text('Badge horizontal position: ' + alignment);
+        status.text(dtgsTf('Badge horizontal position: %s', alignmentNames[alignment] || alignment));
         return;
       }
       var styles;
@@ -1654,7 +1662,7 @@
       }
       selected.setAttributes($.extend({}, selected.getAttributes(), { 'data-horizontal-align': alignment }));
       selected.addStyle(styles);
-      status.text('Horizontal position: ' + alignment);
+      status.text(dtgsTf('Horizontal position: %s', alignmentNames[alignment] || alignment));
     }
     function applyMediaVerticalAlignment(alignment) {
       var selected = editor.getSelected();
@@ -1671,7 +1679,7 @@
         });
         selected.setAttributes($.extend({}, selected.getAttributes(), { 'data-vertical-align': alignment }));
         selected.addStyle({ position: 'absolute', 'text-align': 'center' });
-        status.text('Badge vertical position: ' + alignment);
+        status.text(dtgsTf('Badge vertical position: %s', alignmentNames[alignment] || alignment));
         return;
       }
       var verticalAlign = { top: 'top', middle: 'middle', bottom: 'bottom', baseline: 'baseline', stretch: 'middle' };
@@ -1690,7 +1698,7 @@
       } else {
         selected.addStyle({ 'vertical-align': verticalAlign[alignment] || 'middle', 'align-self': alignmentValue[alignment] || 'center' });
       }
-      status.text('Vertical position: ' + alignment);
+      status.text(dtgsTf('Vertical position: %s', alignmentNames[alignment] || alignment));
     }
     function mediaAlignmentToolbar(component) {
       var alignment = componentAlignmentValues(component);
@@ -1698,30 +1706,30 @@
       var vertical = alignment.vertical;
       var badge = isBadgeComponent(component);
       var horizontalOptions = badge ? [
-        ['left', 'fa-align-left', 'Left'], ['center', 'fa-align-center', 'Center'], ['right', 'fa-align-right', 'Right']
+        ['left', 'fa-align-left', dtgsT('Left')], ['center', 'fa-align-center', dtgsT('Center')], ['right', 'fa-align-right', dtgsT('Right')]
       ] : [
-        ['left', 'fa-align-left', 'Left'], ['center', 'fa-align-center', 'Center'],
-        ['right', 'fa-align-right', 'Right'], ['justify', 'fa-align-justify', 'Justify']
+        ['left', 'fa-align-left', dtgsT('Left')], ['center', 'fa-align-center', dtgsT('Center')],
+        ['right', 'fa-align-right', dtgsT('Right')], ['justify', 'fa-align-justify', dtgsT('Justify')]
       ];
       var verticalOptions = badge ? [
-        ['top', 'fa-long-arrow-up', 'Top'], ['middle', 'fa-arrows-v', 'Middle'], ['bottom', 'fa-long-arrow-down', 'Bottom']
+        ['top', 'fa-long-arrow-up', dtgsT('Top')], ['middle', 'fa-arrows-v', dtgsT('Middle')], ['bottom', 'fa-long-arrow-down', dtgsT('Bottom')]
       ] : [
-        ['top', 'fa-long-arrow-up', 'Top'], ['middle', 'fa-arrows-v', 'Middle'],
-        ['bottom', 'fa-long-arrow-down', 'Bottom'], ['baseline', 'fa-font', 'Baseline'],
-        ['stretch', 'fa-expand', 'Stretch']
+        ['top', 'fa-long-arrow-up', dtgsT('Top')], ['middle', 'fa-arrows-v', dtgsT('Middle')],
+        ['bottom', 'fa-long-arrow-down', dtgsT('Bottom')], ['baseline', 'fa-font', dtgsT('Baseline')],
+        ['stretch', 'fa-expand', dtgsT('Stretch')]
       ];
       function alignmentOptions(options, current, axis) {
         return options.map(function (option) {
           return '<button type="button" class="st-pricing-quick-align-option' + (option[0] === current ? ' is-active' : '') + '" data-align-axis="' + axis + '" data-align-value="' + option[0] + '" aria-pressed="' + (option[0] === current ? 'true' : 'false') + '"><i class="fa ' + option[1] + '" aria-hidden="true"></i><span>' + option[2] + '</span></button>';
         }).join('');
       }
-      var horizontalToolbar = '<button type="button" class="st-pricing-quick-align-trigger st-pricing-quick-horizontal-align" aria-label="Horizontal position" aria-haspopup="true" aria-expanded="false"><i class="fa fa-align-center" aria-hidden="true"></i></button>' +
-        '<div class="st-pricing-quick-align-popover st-pricing-horizontal-align-popover" role="dialog" aria-label="Horizontal position" hidden><span>Horizontal position</span><div>' + alignmentOptions(horizontalOptions, horizontal, 'horizontal') + '</div></div>';
-      var verticalToolbar = '<button type="button" class="st-pricing-quick-align-trigger st-pricing-quick-vertical-align" aria-label="Vertical position" aria-haspopup="true" aria-expanded="false"><i class="fa fa-arrows-v" aria-hidden="true"></i></button>' +
-        '<div class="st-pricing-quick-align-popover st-pricing-vertical-align-popover" role="dialog" aria-label="Vertical position" hidden><span>Vertical position</span><div>' + alignmentOptions(verticalOptions, vertical, 'vertical') + '</div></div>';
+      var horizontalToolbar = '<button type="button" class="st-pricing-quick-align-trigger st-pricing-quick-horizontal-align" aria-label="' + dtgsT('Horizontal position') + '" aria-haspopup="true" aria-expanded="false"><i class="fa fa-align-center" aria-hidden="true"></i></button>' +
+        '<div class="st-pricing-quick-align-popover st-pricing-horizontal-align-popover" role="dialog" aria-label="' + dtgsT('Horizontal position') + '" hidden><span>' + dtgsT('Horizontal position') + '</span><div>' + alignmentOptions(horizontalOptions, horizontal, 'horizontal') + '</div></div>';
+      var verticalToolbar = '<button type="button" class="st-pricing-quick-align-trigger st-pricing-quick-vertical-align" aria-label="' + dtgsT('Vertical position') + '" aria-haspopup="true" aria-expanded="false"><i class="fa fa-arrows-v" aria-hidden="true"></i></button>' +
+        '<div class="st-pricing-quick-align-popover st-pricing-vertical-align-popover" role="dialog" aria-label="' + dtgsT('Vertical position') + '" hidden><span>' + dtgsT('Vertical position') + '</span><div>' + alignmentOptions(verticalOptions, vertical, 'vertical') + '</div></div>';
       return [
-        toolbarItem('media-horizontal', '', 'Horizontal position', null, horizontalToolbar),
-        toolbarItem('media-vertical', '', 'Vertical position', null, verticalToolbar)
+        toolbarItem('media-horizontal', '', dtgsT('Horizontal position'), null, horizontalToolbar),
+        toolbarItem('media-vertical', '', dtgsT('Vertical position'), null, verticalToolbar)
       ];
     }
     function applyQuickFontSize(value, unit) {
@@ -1730,7 +1738,7 @@
       value = Math.max(.1, Math.min(1000, parseFloat(value) || 16));
       value = Math.round(value * 1000) / 1000;
       selected.addStyle({ 'font-size': value + unit });
-      status.text('Text size: ' + value + unit);
+      status.text(dtgsTf('Text size: %s', value + unit));
     }
     $root.on('click', '#st-pricing-grapes .st-pricing-quick-size', function (event) {
       event.preventDefault();
@@ -1829,38 +1837,38 @@
         component.addStyle({ display: 'inline-flex', 'align-items': 'center', 'justify-content': 'center', 'line-height': '1', 'text-align': 'center' });
         var iconScale = iconScaleValue(component);
         var iconSizeOptions = [1, 2, 3, 4, 5].map(function (scale) { return '<button type="button" class="st-pricing-quick-icon-size-option' + (scale === iconScale ? ' is-active' : '') + '" data-icon-scale="' + scale + '" aria-pressed="' + (scale === iconScale ? 'true' : 'false') + '">×' + scale + '</button>'; }).join('');
-        var iconSizeToolbar = '<button type="button" class="st-pricing-quick-icon-size" aria-label="Icon size" aria-haspopup="true" aria-expanded="false"><i class="fa fa-text-height" aria-hidden="true"></i></button>' +
-          '<div class="st-pricing-quick-icon-size-popover" role="dialog" aria-label="Icon size" hidden><span>Icon size</span><div>' + iconSizeOptions + '</div></div>';
-        custom.push(toolbarItem('icon', 'fa-smile-o', 'Choose icon', openIconLibrary));
-        custom.push(toolbarItem('icon-size', '', 'Icon size', null, iconSizeToolbar));
-        custom.push(quickColorToolbar('icon-color', 'color', componentColorValue(component, 'color', '#ffffff'), 'Icon color'));
-        custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), 'Background'));
+        var iconSizeToolbar = '<button type="button" class="st-pricing-quick-icon-size" aria-label="' + dtgsT('Icon size') + '" aria-haspopup="true" aria-expanded="false"><i class="fa fa-text-height" aria-hidden="true"></i></button>' +
+          '<div class="st-pricing-quick-icon-size-popover" role="dialog" aria-label="' + dtgsT('Icon size') + '" hidden><span>' + dtgsT('Icon size') + '</span><div>' + iconSizeOptions + '</div></div>';
+        custom.push(toolbarItem('icon', 'fa-smile-o', dtgsT('Choose icon'), openIconLibrary));
+        custom.push(toolbarItem('icon-size', '', dtgsT('Icon size'), null, iconSizeToolbar));
+        custom.push(quickColorToolbar('icon-color', 'color', componentColorValue(component, 'color', '#ffffff'), dtgsT('Icon color')));
+        custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), dtgsT('Background')));
         custom = custom.concat(mediaAlignmentToolbar(component));
       } else if (isTextComponent(component)) {
         var textValues = toolbarTextValues(component);
         var sizeUnits = ['px', 'em', 'rem', '%', 'vw', 'vh', 'vmin', 'vmax', 'pt'];
         var sizeOptions = sizeUnits.map(function (unit) { return '<option value="' + unit + '"' + (unit === textValues.unit ? ' selected' : '') + '>' + unit + '</option>'; }).join('');
-        var sizeToolbar = '<button type="button" class="st-pricing-quick-size" aria-label="Font size" aria-haspopup="true" aria-expanded="false"><span class="st-pricing-font-size-icon" aria-hidden="true">A</span></button>' +
-          '<div class="st-pricing-quick-size-popover" role="dialog" aria-label="Text size" hidden><label><span>Size</span><input class="st-pricing-quick-size-input" type="number" min="0.1" max="1000" step="0.1" value="' + textValues.size + '" aria-label="Text size value"></label><label><span>Unit</span><select class="st-pricing-quick-size-unit" aria-label="Text size unit">' + sizeOptions + '</select></label></div>';
-        custom.push(toolbarItem('font-size', '', 'Font size', null, sizeToolbar));
-        custom.push(quickColorToolbar('font-color', 'color', textValues.color, 'Text color'));
+        var sizeToolbar = '<button type="button" class="st-pricing-quick-size" aria-label="' + dtgsT('Font size') + '" aria-haspopup="true" aria-expanded="false"><span class="st-pricing-font-size-icon" aria-hidden="true">A</span></button>' +
+          '<div class="st-pricing-quick-size-popover" role="dialog" aria-label="' + dtgsT('Text size') + '" hidden><label><span>' + dtgsT('Size') + '</span><input class="st-pricing-quick-size-input" type="number" min="0.1" max="1000" step="0.1" value="' + textValues.size + '" aria-label="' + dtgsT('Text size value') + '"></label><label><span>' + dtgsT('Unit') + '</span><select class="st-pricing-quick-size-unit" aria-label="' + dtgsT('Text size unit') + '">' + sizeOptions + '</select></label></div>';
+        custom.push(toolbarItem('font-size', '', dtgsT('Font size'), null, sizeToolbar));
+        custom.push(quickColorToolbar('font-color', 'color', textValues.color, dtgsT('Text color')));
         if (supportsQuickBackground(component)) {
-          custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), 'Background'));
+          custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), dtgsT('Background')));
         }
         custom = custom.concat(mediaAlignmentToolbar(component));
       } else if (isImageComponent(component)) {
         component.addStyle({ display: 'inline-block' });
-        custom.push(toolbarItem('image', 'fa-image', 'Choose image from WordPress Media Library', openMediaLibrary));
+        custom.push(toolbarItem('image', 'fa-image', dtgsT('Choose image from WordPress Media Library'), openMediaLibrary));
         custom = custom.concat(mediaAlignmentToolbar(component));
       } else if (isVideoComponent(component)) {
         component.addStyle({ display: 'inline-block' });
-        custom.push(toolbarItem('video', 'fa-film', 'Choose video source', openVideoDialog));
+        custom.push(toolbarItem('video', 'fa-film', dtgsT('Choose video source'), openVideoDialog));
         custom = custom.concat(mediaAlignmentToolbar(component));
       } else if (isContentContainer(component)) {
-        custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), 'Background'));
+        custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), dtgsT('Background')));
         custom = custom.concat(mediaAlignmentToolbar(component));
       } else if (supportsQuickBackground(component)) {
-        custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), 'Background'));
+        custom.push(quickColorToolbar('background-color', 'background-color', componentColorValue(component, 'background-color', 'transparent'), dtgsT('Background')));
       }
       component.set('toolbar', toolbar.concat(custom));
       window.setTimeout(function () { bindQuickToolbarControls(component); }, 80);
@@ -1885,7 +1893,7 @@
       if (!$('#st-pricing-toggle-options').length) { return; }
       var defaultKey = builder.toggleDefault || toggleOptions[0].key;
       $('#st-pricing-toggle-options').html(toggleOptions.map(function (option) {
-        return '<div class="st-pricing-toggle-option' + (option.key === activeToggleKey ? ' is-editing' : '') + '" data-key="' + option.key + '"><input type="radio" name="st-pricing-toggle-default" value="' + option.key + '"' + (option.key === defaultKey ? ' checked' : '') + ' title="Default option"><input type="text" value="' + $('<div>').text(option.label).html() + '" aria-label="Option name"><button type="button" class="st-pricing-edit-toggle" title="Edit this version"><i class="fa fa-pencil"></i></button><button type="button" class="st-pricing-remove-toggle" title="Remove option"><i class="fa fa-times"></i></button></div>';
+        return '<div class="st-pricing-toggle-option' + (option.key === activeToggleKey ? ' is-editing' : '') + '" data-key="' + option.key + '"><input type="radio" name="st-pricing-toggle-default" value="' + option.key + '"' + (option.key === defaultKey ? ' checked' : '') + ' title="' + dtgsT('Default option') + '"><input type="text" value="' + $('<div>').text(option.label).html() + '" aria-label="' + dtgsT('Option name') + '"><button type="button" class="st-pricing-edit-toggle" title="' + dtgsT('Edit this version') + '"><i class="fa fa-pencil"></i></button><button type="button" class="st-pricing-remove-toggle" title="' + dtgsT('Remove option') + '"><i class="fa fa-times"></i></button></div>';
       }).join(''));
     }
     if (!toggleVariants[activeToggleKey]) { toggleVariants[activeToggleKey] = builder.html; }
@@ -1909,10 +1917,10 @@
       setTemplate(currentTemplate);
       applySectionSettings();
       renderToggleOptions();
-      status.text('Editing pricing option: ' + key);
+      status.text(dtgsTf('Editing pricing option: %s', key));
     });
     $('#st-pricing-toggle-options').on('click', '.st-pricing-remove-toggle', function () {
-      if (toggleOptions.length <= 2) { status.text('Keep at least two pricing options.'); return; }
+      if (toggleOptions.length <= 2) { status.text(dtgsT('Keep at least two pricing options.')); return; }
       var key = $(this).closest('.st-pricing-toggle-option').data('key');
       toggleOptions = toggleOptions.filter(function (item) { return item.key !== key; });
       delete toggleVariants[key];
@@ -1939,19 +1947,19 @@
       setTemplate(currentTemplate);
       sourceDirty.html = false;
       setSourceValue('html', formatSource('html', editor.getHtml()));
-      status.text('HTML applied');
+      status.text(dtgsT('HTML applied'));
     });
     $('#st-pricing-apply-css').on('click', function () {
       editor.setStyle(normalizePricingCss(sourceValue('css')));
       sourceDirty.css = false;
       setSourceValue('css', formatSource('css', getPricingCss()));
-      status.text('CSS applied');
+      status.text(dtgsT('CSS applied'));
     });
     function ensureSourceApplied() {
       if (!sourceDirty.html && !sourceDirty.css) { return true; }
       var pending = sourceDirty.html ? 'html' : 'css';
       setSourceMode(pending);
-      status.text('Apply ' + pending.toUpperCase() + ' before continuing.');
+      status.text(dtgsTf('Apply %s before continuing.', pending.toUpperCase()));
       return false;
     }
     $('#st-pricing-preview').on('click', function () {
@@ -1960,11 +1968,11 @@
       } else {
         editor.runCommand('preview');
       }
-      $(this).text(editor.Commands.isActive('preview') ? 'Close preview' : 'Preview');
+      $(this).text(editor.Commands.isActive('preview') ? dtgsT('Close preview') : dtgsT('Preview'));
     });
     $('#st-pricing-clone').on('click', function () {
       if (!ensureSourceApplied()) { return; }
-      $('#st-pricing-clone-title-input').val($root.find('.st-pricing-toolbar h2').text().trim() + ' copy');
+      $('#st-pricing-clone-title-input').val(dtgsTf('%s copy', $root.find('.st-pricing-toolbar h2').text().trim()));
       $('#st-pricing-clone-error').text('');
       $('#st-pricing-clone-dialog').prop('hidden', false);
       $('#st-pricing-clone-title-input').trigger('focus').trigger('select');
@@ -1984,9 +1992,9 @@
     $('#st-pricing-clone-form').on('submit', function (event) {
       event.preventDefault();
       var title = $('#st-pricing-clone-title-input').val().trim();
-      if (!title) { $('#st-pricing-clone-error').text('Enter a table name.'); return; }
+      if (!title) { $('#st-pricing-clone-error').text(dtgsT('Enter a table name.')); return; }
       var $submit = $('#st-pricing-clone-submit').prop('disabled', true);
-      $('#st-pricing-clone-error').text('Creating copy…');
+      $('#st-pricing-clone-error').text(dtgsT('Creating copy…'));
       window.supsystic.Tables.request(
         { module: 'tables', action: 'cloneTable', nonce: nonce },
         { id: tableId, title: title }
@@ -1995,7 +2003,7 @@
         url.searchParams.set('id', response.id);
         window.location.href = url.toString();
       }).fail(function (message) {
-        $('#st-pricing-clone-error').text(message || 'Could not clone the pricing table');
+        $('#st-pricing-clone-error').text(message || dtgsT('Could not clone the pricing table'));
       }).always(function () {
         $submit.prop('disabled', false);
       });
@@ -2042,13 +2050,13 @@
     });
     $('#st-pricing-import-file').on('change', function () {
       var file = this.files && this.files[0];
-      if (!file || file.size > 1200000) { status.text('Choose a pricing JSON file under 1.2 MB'); return; }
+      if (!file || file.size > 1200000) { status.text(dtgsT('Choose a pricing JSON file under 1.2 MB')); return; }
       var reader = new FileReader();
       reader.onload = function () {
         try {
           var incoming = JSON.parse(reader.result);
           var html = incoming.html || incoming.html_frontend;
-          if (typeof html !== 'string' || typeof incoming.css !== 'string') { throw new Error('Invalid pricing file'); }
+          if (typeof html !== 'string' || typeof incoming.css !== 'string') { throw new Error(dtgsT('Invalid pricing file')); }
           loadPricingComponents(html);
           incoming.css = normalizePricingCss(incoming.css);
           editor.setStyle(incoming.css);
@@ -2085,9 +2093,9 @@
           applyTableFont(incoming.fontFamily || '', false);
           applyTableMaxWidth(incoming.maxWidth || 100, incoming.maxWidthUnit || '%', false);
           applySectionSettings();
-          status.text('Imported. Save to publish changes.');
+          status.text(dtgsT('Imported. Save to publish changes.'));
         } catch (error) {
-          status.text(error.message || 'Could not import pricing file');
+          status.text(error.message || dtgsT('Could not import pricing file'));
         }
       };
       reader.readAsText(file);
@@ -2098,19 +2106,19 @@
       var $button = $(this);
       function save() {
         $button.prop('disabled', true);
-        status.removeClass('is-error').removeAttr('title').text('Saving…');
+        status.removeClass('is-error').removeAttr('title').text(dtgsT('Saving…'));
         var data = collectBuilder();
         window.supsystic.Tables.request(
           { module: 'pricing', action: 'save', nonce: nonce },
           { id: tableId, builder: data }
         ).done(function (response) {
           var failed = response && response.success === false;
-          var text = failed ? 'Not saved: ' + (response.message || 'unknown error') : 'Saved';
+          var text = failed ? dtgsTf('Not saved: %s', response.message || dtgsT('unknown error')) : dtgsT('Saved');
           status.toggleClass('is-error', !!failed).attr('title', text).text(text);
         }).fail(function (error) {
           // The changes stay in the editor: the user can fix the cause and save again
           var message = typeof error === 'string' && error ? error : (error && (error.message || error.error)) || '',
-            text = 'Not saved' + (message ? ': ' + message : '. Please try again.');
+            text = message ? dtgsTf('Not saved: %s', message) : dtgsT('Not saved. Please try again.');
           status.addClass('is-error').attr('title', text).text(text);
         }).always(function () {
           $button.prop('disabled', false);

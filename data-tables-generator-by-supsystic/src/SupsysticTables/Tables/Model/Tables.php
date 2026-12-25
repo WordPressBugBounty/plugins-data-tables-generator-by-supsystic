@@ -172,7 +172,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
         continue;
       }
 
-      $title = !empty($table->title) ? wp_strip_all_tags($table->title) : sprintf('Table #%d', $table->id);
+      $title = !empty($table->title) ? wp_strip_all_tags($table->title) : sprintf(/* translators: %d: table id */ __('Table #%d', 'data-tables-generator-by-supsystic'), $table->id);
       $options[(int) $table->id] = sprintf('%s (ID: %d)', $title, (int) $table->id);
     }
 
@@ -335,7 +335,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
   public function setColumns($id, array $columns)
   {
     if (count($columns) === 0) {
-      throw new InvalidArgumentException('Too few columns.');
+      throw new InvalidArgumentException(__('Too few columns.', 'data-tables-generator-by-supsystic'));
     }
 
     try {
@@ -355,7 +355,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
         $this->addColumn($id, (array) $column);
       }
     } catch (Throwable $e) {
-      throw new RuntimeException(sprintf('Failed to set columns: %s', $e->getMessage()));
+      throw new RuntimeException(sprintf(/* translators: %s: error message */ __('Failed to set columns: %s', 'data-tables-generator-by-supsystic'), $e->getMessage()));
     }
   }
 
@@ -1750,7 +1750,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
   public function setRowsByPart($id, array $rows, $step, $last)
   {
     if (count($rows) === 0) {
-      throw new InvalidArgumentException('Too few rows.');
+      throw new InvalidArgumentException(__('Too few rows.', 'data-tables-generator-by-supsystic'));
     }
     $option_name = $this->environment->getConfig()->get('db_prefix') . 'last_row_id_' . $id;
 
@@ -1777,7 +1777,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
         delete_option($option_name);
       }
     } catch (Throwable $e) {
-      throw new RuntimeException(sprintf('Failed to set rows: %s', $e->getMessage()));
+      throw new RuntimeException(sprintf(/* translators: %s: error message */ __('Failed to set rows: %s', 'data-tables-generator-by-supsystic'), $e->getMessage()));
     }
   }
 
@@ -1862,7 +1862,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
   public function setRows($id, array $rows, $remove = true)
   {
     if (count($rows) === 0) {
-      throw new InvalidArgumentException('Too few rows.');
+      throw new InvalidArgumentException(__('Too few rows.', 'data-tables-generator-by-supsystic'));
     }
     if (!$remove) {
       $this->addRows($id, $rows);
@@ -1905,7 +1905,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
       } catch (Throwable $ignored) {
         // Nothing more can be done here; the first error is the one to report
       }
-      throw new RuntimeException(sprintf('Failed to set rows: %s', $e->getMessage()));
+      throw new RuntimeException(sprintf(/* translators: %s: error message */ __('Failed to set rows: %s', 'data-tables-generator-by-supsystic'), $e->getMessage()));
     }
 
     return $newIds;
@@ -2151,7 +2151,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
   public function setRowsImport($id, array $rows)
   {
     if (count($rows) === 0) {
-      throw new InvalidArgumentException('Too few rows.');
+      throw new InvalidArgumentException(__('Too few rows.', 'data-tables-generator-by-supsystic'));
     }
 
     try {
@@ -2163,7 +2163,7 @@ class SupsysticTables_Tables_Model_Tables extends SupsysticTables_Core_BaseModel
         $this->addRow($id, $row);
       }
     } catch (Throwable $e) {
-      throw new RuntimeException(sprintf('Failed to set rows: %s', $e->getMessage()));
+      throw new RuntimeException(sprintf(/* translators: %s: error message */ __('Failed to set rows: %s', 'data-tables-generator-by-supsystic'), $e->getMessage()));
     }
   }
 

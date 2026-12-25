@@ -5,6 +5,13 @@
  */
 class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
 {
+  /**
+   * Themes of the pricing tables enqueueFrontendAssets() is called for (template keys), null = not known. Set only for that
+   * call: PRO loads the style files of these themes (getFrontendStyleHandles()), all of them when the list is null.
+   * @var string[]|null
+   */
+  protected $frontendTemplates = null;
+
   public function onInit()
   {
     parent::onInit();
@@ -42,13 +49,82 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
     wp_register_style('supsystic-pricing-fonts', $url . 'css/pricing.fonts.css', [], '1.0.0');
     wp_register_style('supsystic-pricing-icons', $url . 'css/font-awesome.min.css', [], '4.7.0');
     wp_register_style('supsystic-pricing', $url . 'css/pricing.frontend.css', ['supsystic-pricing-fonts', 'supsystic-pricing-icons'], '1.6.7');
-    wp_register_script('supsystic-pricing-base', $url . 'js/pricing.frontend.js', [], '1.2.6', true);
+    wp_register_script('supsystic-pricing-base', $url . 'js/pricing.frontend.js', [], '1.2.7', true);
     // Since 1.15.0 every page of the site loaded these styles (with FontAwesome 4 and the builder's @font-face rules),
     // also pages without a pricing table. Now the head gets them only when the page shows one; a table the scan
     // below cannot see (widget, theme template) prints them right before itself in render().
-    if ($this->pageHasPricingTable()) {
-      $this->enqueueFrontendAssets();
+    $ids = $this->getPagePricingTableIds();
+    if ($ids) {
+      $this->enqueueFor($this->getTemplatesOfTables($ids));
     }
+  }
+
+  /**
+   * enqueueFrontendAssets() for the pricing tables that use these themes.
+   * @param string[]|null $templates null = not known: the styles of all themes
+   * @return string[] The style handles they need
+   */
+  private function enqueueFor($templates)
+  {
+    $this->frontendTemplates = $templates;
+    try {
+      $this->enqueueFrontendAssets();
+      $handles = $this->getFrontendStyleHandles();
+    } finally {
+      $this->frontendTemplates = null;
+    }
+    return $handles;
+  }
+
+  /**
+   * Themes of these pricing tables, see getUsedTemplates().
+   * @param int[] $ids
+   * @return string[]|null null = not known (many tables, an error): the styles of all themes, as before 1.18.3
+   */
+  private function getTemplatesOfTables(array $ids)
+  {
+    if (count($ids) > 20) {
+      return null;
+    }
+    $templates = [];
+    try {
+      $factory = $this->getEnvironment()->getModule('core')->getModelsFactory();
+      $tables = $factory->get('tables');
+      $builder = $factory->get('builder', 'pricing');
+      foreach ($ids as $id) {
+        $table = $tables->getById((int) $id);
+        if ($table && isset($table->table_type) && $table->table_type === 'pricing_table') {
+          $templates = array_merge($templates, $this->getUsedTemplates($builder->getBuilder($table)));
+        }
+      }
+    } catch (\Throwable $e) {
+      return null;
+    }
+    return array_values(array_unique($templates));
+  }
+
+  /**
+   * Themes a pricing table uses: its template and every theme class in its markup (the billing variants are saved
+   * markup too, from the time they were made).
+   * @param array $data getBuilder()
+   * @return string[]
+   */
+  private function getUsedTemplates(array $data)
+  {
+    $known = $this->getTemplates();
+    $used = [isset($data['template']) && is_string($data['template']) ? $data['template'] : 'classic'];
+    $html = isset($data['html']) && is_string($data['html']) ? $data['html'] : '';
+    foreach ((array) ($data['toggleVariants'] ?? []) as $variant) {
+      $html .= is_string($variant) ? $variant : (string) wp_json_encode($variant);
+    }
+    if (preg_match_all('/\bst-pricing-([a-z0-9-]+)/', $html, $m)) {
+      foreach (array_unique($m[1]) as $name) {
+        if (isset($known[$name])) {
+          $used[] = $name;
+        }
+      }
+    }
+    return array_values(array_unique($used));
   }
 
   /**
@@ -70,21 +146,21 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
   }
 
   /**
-   * Whether the posts of this request show a pricing table: the [supsystic-tables] shortcode, the block or the
-   * Elementor widget in their content. Checked once per request.
+   * The pricing tables the posts of this request show: the [supsystic-tables] shortcode, the block or the Elementor
+   * widget in their content. Checked once per request.
    *
-   * @return bool
+   * @return int[]
    */
-  private function pageHasPricingTable()
+  private function getPagePricingTableIds()
   {
-    static $has = null;
-    if ($has !== null) {
-      return $has;
+    static $found = null;
+    if ($found !== null) {
+      return $found;
     }
-    $has = false;
+    $found = [];
     global $wp_query, $wpdb;
     if (is_admin() || !$wp_query || empty($wp_query->posts) || !is_array($wp_query->posts)) {
-      return $has;
+      return $found;
     }
     $shortcode = preg_quote((string) $this->getConfig()->get('shortcode_name'), '/');
     $ids = [];
@@ -115,9 +191,9 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
     $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $ids)))), 0, 100);
     if ($ids) {
       $table = $wpdb->prefix . $this->getConfig()->get('db_prefix') . 'tables';
-      $has = (bool) $wpdb->get_var("SELECT id FROM {$table} WHERE table_type = 'pricing_table' AND id IN (" . implode(',', $ids) . ') LIMIT 1');
+      $found = array_map('intval', (array) $wpdb->get_col("SELECT id FROM {$table} WHERE table_type = 'pricing_table' AND id IN (" . implode(',', $ids) . ')'));
     }
-    return $has;
+    return $found;
   }
 
   public function getCanvasStyles()
@@ -280,23 +356,90 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
     ];
   }
 
+  /**
+   * The plugin's stock English texts kept in a pricing table (the Woo cart button, the countdown, the price switch
+   * options) are shown in the table's language; anything the owner wrote stays exactly as written. Only what is
+   * printed changes: the saved table never does. English: as saved.
+   * @param array $data getBuilder() data
+   * @return array
+   */
+  public function localizeStockTexts(array $data)
+  {
+    $locale = class_exists('SupsysticTablesI18n') ? SupsysticTablesI18n::locale() : (string) determine_locale();
+    if (strtolower((string) strtok($locale, '_')) === 'en') {
+      return $data;
+    }
+    $button = __('Add package to cart', 'data-tables-generator-by-supsystic');
+    $endsIn = __('Offer ends in', 'data-tables-generator-by-supsystic');
+    $ended = __('Offer ended', 'data-tables-generator-by-supsystic');
+    $units = [
+      'Days' => _x('Days', 'countdown unit', 'data-tables-generator-by-supsystic'),
+      'Hours' => _x('Hours', 'countdown unit', 'data-tables-generator-by-supsystic'),
+      'Minutes' => _x('Minutes', 'countdown unit', 'data-tables-generator-by-supsystic'),
+      'Seconds' => _x('Seconds', 'countdown unit', 'data-tables-generator-by-supsystic'),
+    ];
+    $localize = static function ($html) use ($button, $endsIn, $ended, $units) {
+      if (!is_string($html) || $html === '') {
+        return $html;
+      }
+      if (strpos($html, 'Add package to cart') !== false) {
+        $html = preg_replace_callback('/<button\b[^>]*\bst-pricing-woo-cart-button\b[^>]*>/i', static function ($m) use ($button) {
+          return preg_replace_callback('/\s(data-st-button-text|aria-label)=(["\'])Add package to cart\2/', static function ($a) use ($button) {
+            return ' ' . $a[1] . '=' . $a[2] . esc_attr($button) . $a[2];
+          }, $m[0]);
+        }, $html);
+      }
+      if (strpos($html, 'st-pricing-countdown') !== false) {
+        $html = preg_replace_callback('/\sdata-st-countdown-(label|expired)=(["\'])(Offer ends in|Offer ended)\2/', static function ($a) use ($endsIn, $ended) {
+          return ' data-st-countdown-' . $a[1] . '=' . $a[2] . esc_attr($a[3] === 'Offer ended' ? $ended : $endsIn) . $a[2];
+        }, $html);
+        $html = preg_replace_callback('/(<span class="st-pricing-countdown-label">)\s*Offer ends in\s*(<\/span>)/', static function ($a) use ($endsIn) {
+          return $a[1] . esc_html($endsIn) . $a[2];
+        }, $html);
+        $html = preg_replace_callback('/(<strong data-st-countdown-unit="[a-z]+">[^<]*<\/strong><small>)(Days|Hours|Minutes|Seconds)(<\/small>)/', static function ($m) use ($units) {
+          return $m[1] . esc_html($units[$m[2]]) . $m[3];
+        }, $html);
+      }
+      return $html;
+    };
+    $data['html'] = $localize($data['html'] ?? '');
+    if (!empty($data['toggleVariants']) && is_array($data['toggleVariants'])) {
+      foreach ($data['toggleVariants'] as $key => $variant) {
+        $data['toggleVariants'][$key] = $localize($variant);
+      }
+    }
+    if (isset($data['ajaxToggleText']) && is_string($data['ajaxToggleText']) && trim($data['ajaxToggleText']) === 'Show pricing table') {
+      $data['ajaxToggleText'] = __('Show pricing table', 'data-tables-generator-by-supsystic');
+    }
+    if (!empty($data['toggleOptions']) && is_array($data['toggleOptions'])) {
+      $labels = ['Monthly' => __('Monthly', 'data-tables-generator-by-supsystic'), 'Yearly' => __('Yearly', 'data-tables-generator-by-supsystic'), 'New option' => __('New option', 'data-tables-generator-by-supsystic')];
+      foreach ($data['toggleOptions'] as $i => $option) {
+        if (is_array($option) && isset($option['label']) && is_string($option['label']) && isset($labels[trim($option['label'])])) {
+          $data['toggleOptions'][$i]['label'] = $labels[trim($option['label'])];
+        }
+      }
+    }
+    return $data;
+  }
+
   public function render($table)
   {
     $builder = $this->getEnvironment()->getModule('core')->getModelsFactory()->get('builder', 'pricing');
     $data = $builder->getBuilder($table);
+    $data = $this->localizeStockTexts($data);
     if (!isset($this->getTemplates()[$data['template']])) {
       $data['html'] = str_replace('st-pricing-' . $data['template'], 'st-pricing-classic', $data['html']);
       $data['template'] = 'classic';
     }
     $this->registerFrontendAssets();
-    $this->enqueueFrontendAssets();
+    $styleHandles = $this->enqueueFor($this->getUsedTemplates($data));
     wp_enqueue_script('supsystic-pricing-base');
     // The head is already out and did not have the styles (a table the page scan did not find): print them here,
     // before the table, so it is never shown unstyled. They are then marked done and not printed again.
     $styleLinks = '';
     if (did_action('wp_head') && !doing_action('wp_head') && !is_admin() && !wp_doing_ajax() && !(defined('REST_REQUEST') && REST_REQUEST)) {
       ob_start();
-      wp_print_styles($this->getFrontendStyleHandles());
+      wp_print_styles($styleHandles);
       $styleLinks = (string) ob_get_clean();
     }
     foreach ((array) ($data['fonts'] ?? []) as $font) {
@@ -327,16 +470,17 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
     $id = isset($_POST['id']) ? absint($_POST['id']) : 0;
     // The nonce is bound to the table, so only a table rendered on the page with server-side loading can be loaded
     if (!$this->getCapabilities()['ajaxToggle'] || !check_ajax_referer('supsystic_pricing_ajax_' . $id, 'nonce', false)) {
-      wp_send_json_error(['message' => 'Invalid request.'], 403);
+      wp_send_json_error(['message' => __('Invalid request.', 'data-tables-generator-by-supsystic')], 403);
     }
     $table = $this->getEnvironment()->getModule('core')->getModelsFactory()->get('tables')->getById($id);
     if (!$table || $table->table_type !== 'pricing_table') {
-      wp_send_json_error(['message' => 'Pricing table not found.'], 404);
+      wp_send_json_error(['message' => __('Pricing table not found.', 'data-tables-generator-by-supsystic')], 404);
     }
     $builder = $this->getEnvironment()->getModule('core')->getModelsFactory()->get('builder', 'pricing');
     $data = $builder->getBuilder($table);
+    $data = $this->localizeStockTexts($data);
     if (empty($data['ajaxToggle'])) {
-      wp_send_json_error(['message' => 'Invalid request.'], 403);
+      wp_send_json_error(['message' => __('Invalid request.', 'data-tables-generator-by-supsystic')], 403);
     }
     $html = $this->getEnvironment()->getTwig()->render('@pricing/content.twig', [
       'table' => $table,
@@ -397,14 +541,14 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
   public function ajaxWooCart()
   {
     if (!check_ajax_referer('supsystic_pricing_woo_cart', 'nonce', false)) {
-      wp_send_json_error(['message' => 'Invalid request.'], 403);
+      wp_send_json_error(['message' => __('Invalid request.', 'data-tables-generator-by-supsystic')], 403);
     }
     if (!$this->isWooCommerceAvailable()) {
-      wp_send_json_error(['message' => 'WooCommerce is not available.'], 503);
+      wp_send_json_error(['message' => __('WooCommerce is not available.', 'data-tables-generator-by-supsystic')], 503);
     }
     if (function_exists('wc_load_cart') && (!function_exists('WC') || !WC()->cart)) { wc_load_cart(); }
     if (!function_exists('WC') || !WC()->cart) {
-      wp_send_json_error(['message' => 'The cart is unavailable.'], 503);
+      wp_send_json_error(['message' => __('The cart is unavailable.', 'data-tables-generator-by-supsystic')], 503);
     }
     $raw = isset($_POST['products']) ? wp_unslash($_POST['products']) : '';
     $lines = array_slice(array_filter(explode(',', (string) $raw)), 0, 20);
@@ -419,13 +563,13 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
       $parentId = $variationId ? $product->get_parent_id() : $productId;
       if (WC()->cart->add_to_cart($parentId, $quantity, $variationId)) { $added += $quantity; }
     }
-    if (!$added) { wp_send_json_error(['message' => 'Choose an available product.'], 400); }
+    if (!$added) { wp_send_json_error(['message' => __('Choose an available product.', 'data-tables-generator-by-supsystic')], 400); }
     $coupon = sanitize_text_field(isset($_POST['coupon']) ? wp_unslash($_POST['coupon']) : '');
     $couponApplied = true;
     if ($coupon && !WC()->cart->has_discount($coupon)) { $couponApplied = (bool) WC()->cart->apply_coupon($coupon); }
     WC()->cart->calculate_totals();
-    $message = sprintf(_n('%d item added to cart.', '%d items added to cart.', $added), $added);
-    if ($coupon && !$couponApplied) { $message .= ' ' . __('The coupon could not be applied.', 'supsystic_tables'); }
+    $message = sprintf(/* translators: %d: number of items */ _n('%d item added to cart.', '%d items added to cart.', $added, 'data-tables-generator-by-supsystic'), $added);
+    if ($coupon && !$couponApplied) { $message .= ' ' . __('The coupon could not be applied.', 'data-tables-generator-by-supsystic'); }
     wp_send_json_success([
       'message' => $message,
       'count' => WC()->cart->get_cart_contents_count(),

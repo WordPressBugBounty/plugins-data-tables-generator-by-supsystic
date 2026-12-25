@@ -69,7 +69,7 @@
     if (remaining > 0) { return true; }
     timer.classList.add('is-expired');
     var label = timer.querySelector('.st-pricing-countdown-label');
-    if (label) { label.textContent = timer.getAttribute('data-st-countdown-expired') || 'Offer ended'; }
+    if (label) { label.textContent = timer.getAttribute('data-st-countdown-expired') || dtgsT('Offer ended'); }
     return false;
   }
 
@@ -151,7 +151,7 @@
       }
     }
     if (!table || table.getAttribute('data-woo-active') !== '1' || !wooAddress(table)) {
-      if (status) { status.textContent = 'WooCommerce is unavailable.'; status.classList.add('is-error'); }
+      if (status) { status.textContent = dtgsT('WooCommerce is unavailable.'); status.classList.add('is-error'); }
       return;
     }
     var redirectUrl = pageAddress(block.getAttribute('data-st-redirect-url') || '');
@@ -162,7 +162,7 @@
       if (redirectWindow) { redirectWindow.opener = null; }
     }
     button.disabled = true;
-    if (status) { status.textContent = 'Adding to cart…'; status.classList.remove('is-error', 'is-success'); }
+    if (status) { status.textContent = dtgsT('Adding to cart…'); status.classList.remove('is-error', 'is-success'); }
     var body = new URLSearchParams({
       action: 'supsystic_pricing_woo_cart', nonce: table.getAttribute('data-woo-nonce') || '',
       products: block.getAttribute('data-st-products') || '', coupon: block.getAttribute('data-st-coupon') || ''
@@ -170,7 +170,7 @@
     fetch(wooAddress(table), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body.toString() })
       .then(function (response) { return response.json(); })
       .then(function (response) {
-        if (!response.success) { throw new Error(response.data && response.data.message || 'Could not add products'); }
+        if (!response.success) { throw new Error(response.data && response.data.message || dtgsT('Could not add products')); }
         if (status) { status.textContent = response.data.message; status.classList.add('is-success'); }
         document.dispatchEvent(new CustomEvent('st-pricing-cart-updated', { detail: response.data }));
         if (window.jQuery) { window.jQuery(document.body).trigger('wc_fragment_refresh'); }
@@ -249,7 +249,7 @@
         }
         row.setAttribute('data-st-feature-label', label);
         if (!row.hasAttribute('aria-label')) {
-          row.setAttribute('aria-label', label + ': ' + (row.textContent.trim() || 'Not included'));
+          row.setAttribute('aria-label', label + ': ' + (row.textContent.trim() || dtgsT('Not included')));
           row.setAttribute('data-st-pricing-generated-aria', '1');
         }
       });

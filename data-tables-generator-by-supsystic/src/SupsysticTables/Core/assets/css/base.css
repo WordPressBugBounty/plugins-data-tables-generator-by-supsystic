@@ -297,3 +297,16 @@
   padding: 0 10px 15px 10px !important;
   font-weight: normal !important;
 }
+
+/* Right to left (fa, ar, he): the navigation is on the right, so the header bar and the footer leave room there */
+[dir='rtl'] .supsystic-breadcrumbs,
+[dir='rtl'] .supsystic-footer-wrapper {
+  margin-left: 0;
+  margin-right: 75px;
+}
+@media screen and (max-width: 810px) {
+  [dir='rtl'] .supsystic-breadcrumbs,
+  [dir='rtl'] .supsystic-footer-wrapper {
+    margin-right: 40px;
+  }
+}

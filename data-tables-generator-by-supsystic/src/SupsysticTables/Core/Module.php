@@ -113,8 +113,14 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     if (!is_admin()) {
       $nonce = wp_create_nonce('dtgs_nonce_frontend');
       wp_register_script('dtgs_nonce_frontend', $path, [], '0.01', true);
-      wp_enqueue_script('dtgs_nonce_frontend');
       wp_add_inline_script('dtgs_nonce_frontend', 'var DTGS_NONCE_FRONTEND = "' . $nonce . '"');
+      // Up to 1.18.2 every page of the site loaded it. It is for the tables, so it comes with them (see
+      // SupsysticTables_Tables_Module::loadFrontendNonce()); on every page only with "Load tables by AJAX", where a
+      // table can come after the page.
+      $settings = get_option('supsystic_tbl_settings');
+      if (is_array($settings) && !empty($settings['load_by_ajax_enabled'])) {
+        wp_enqueue_script('dtgs_nonce_frontend');
+      }
     }
   }
 
@@ -141,7 +147,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     $ui->add($ui->createStyle('jquery-contextmenu')->setHookName($dynamicHookName)->setModuleSource($this, 'css/lib/jquery.contextMenu.min.css')->setVersion('2.6.4'));
 
     /* Core script with common functions in supsystic.Tables namespace */
-    $ui->add($ui->createScript('tables-core')->setHookName($dynamicHookName)->setModuleSource($this, 'js/core.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-layout-3-cf6'));
+    $ui->add($ui->createScript('tables-core')->setHookName($dynamicHookName)->setModuleSource($this, 'js/core.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-layout-3-cf6-i18n'));
 
     add_action('wp_enqueue_scripts', [$this, 'enquieAjaxUrl'], 999);
     add_action($dynamicHookName, [$this, 'addCommonPluginData'], 999);
@@ -149,7 +155,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     add_action($dynamicHookName, [$this, 'loadDataTablesNonces'], 1);
 
 
-    $ui->add($ui->createStyle('supsystic-tables-base')->setHookName($hookName)->setModuleSource($this, 'css/base.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-shared-shell-6'));
+    $ui->add($ui->createStyle('supsystic-tables-base')->setHookName($hookName)->setModuleSource($this, 'css/base.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-shared-shell-7'));
 
     /* Tooltipster */
     $ui->add($ui->createStyle('tables-tooltipster')->setHookName($hookName)->setModuleSource($this, 'css/tooltipster.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion));
@@ -157,7 +163,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     $ui->add($ui->createScript('tables-tooltipster')->setHookName($hookName)->setModuleSource($this, 'js/jquery.tooltipster.min.js')->addDependency('jquery')->setCachingAllowed(true)->setVersion($pluginVersion));
 
     /* Chosen */
-    $ui->add($ui->createStyle('tables-chosen')->setHookName($hookName)->setLocalSource('css/chosen.min.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion));
+    $ui->add($ui->createStyle('tables-chosen')->setHookName($hookName)->setLocalSource('css/chosen.min.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-rtl-1'));
 
     $ui->add($ui->createScript('tables-chosen')->setHookName($hookName)->setLocalSource('js/plugins/chosen.jquery.min.js')->addDependency('jquery')->setCachingAllowed(true)->setVersion('1.4.2'));
 
@@ -175,7 +181,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
 
     $ui->add($ui->createStyle('supsystic-font-awesome')->setHookName($hookName)->setLocalSource('css/libraries/fontawesome/font-awesome.min.css')->setCachingAllowed($cachingAllowed)->setVersion('4.7.0'));
 
-    $ui->add($ui->createStyle('tables-ui-styles')->setHookName($hookName)->setLocalSource('css/supsystic-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion));
+    $ui->add($ui->createStyle('tables-ui-styles')->setHookName($hookName)->setLocalSource('css/supsystic-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-rtl-1'));
 
     $ui->add($ui->createScript('tables-ui')->setHookName($hookName)->setLocalSource('js/supsystic.ui.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-toggles-1'));
 
@@ -402,7 +408,8 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
   public function noticeMagicQuotes()
   {
     $message = sprintf(
-      $this->getEnvironment()->translate('Your PHP configuration has enabled "%s" directive. ' . 'This is deprecated directive and we are can not guarantee ' . 'that the plugin will work properly. To turn off this directive check the %s tutorial %s.'),
+      /* translators: 1: directive name, 2: opening link tag, 3: closing link tag */
+      $this->getEnvironment()->translate('Your PHP configuration has enabled "%s" directive. This is deprecated directive and we are can not guarantee that the plugin will work properly. To turn off this directive check the %s tutorial %s.'),
       '<strong>magic_quotes_gpc</strong>',
       '<a href="http://php.net/manual/en/security.magicquotes.disabling.php" target="_blank">',
       '<sup><i class="fa fa-fw fa-external-link"></i></sup></a>',
@@ -690,6 +697,12 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('plugin_directory_url', [$this, 'getPluginDirectoryUrl']));
     $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('build_pro_url', [$this, 'buildProUrl']));
     $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('translate', [$this, 'translate']));
+    // The texts a site owner may write in the table settings (Woo labels, the texts of the table controls): their own
+    // text as it is; empty or our stock English default = '' (the template then shows our translation)
+    $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('user_text', [$this, 'userText']));
+    $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('language_override', [$this, 'languageOverride']));
+    $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('woo_column_name', [$this, 'wooColumnName']));
+    $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('woo_columns_config', [$this, 'wooColumnsConfig']));
     if (function_exists('dump') && $this->getEnvironment()->isDev()) {
       $twig->addFunction(new Twig_SupTwgDtgs_SimpleFunction('dump', 'dump'));
     }
@@ -707,6 +720,116 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     endif;
     $twig->addGlobal('DTGS_WEBSITE', get_bloginfo('url'));
     $twig->addGlobal('_wpnonce', wp_create_nonce('supsystic-tables'));
+  }
+
+  /**
+   * A text the site owner may write in the settings: '' when it is empty or one of our stock English defaults (a table
+   * saved with the default kept), else the owner's own text exactly as written.
+   * @param mixed $value
+   * @param string ...$stock
+   * @return string
+   */
+  public function userText($value, ...$stock)
+  {
+    $text = is_scalar($value) ? trim((string) $value) : '';
+    if ($text === '') {
+      return '';
+    }
+    foreach ($stock as $default) {
+      if ($text === trim((string) $default)) {
+        return '';
+      }
+    }
+    return (string) $value;
+  }
+
+  /**
+   * The texts of a table's controls the owner wrote (Settings › Language and the Woo labels): a stock English default
+   * kept there counts as not written, so the table shows the texts of its language instead. English: as they are.
+   * @param mixed $override key => text (emptyTable, info, lengthMenu, search…)
+   * @return array
+   */
+  public function languageOverride($override)
+  {
+    $override = is_array($override) ? $override : [];
+    $locale = class_exists('SupsysticTablesI18n') ? SupsysticTablesI18n::locale() : (string) determine_locale();
+    if (strtolower((string) strtok($locale, '_')) === 'en') {
+      return $override;
+    }
+    $stock = [
+      'emptyTable' => ['No data available in table'],
+      'info' => ['Showing _START_ to _END_ of _TOTAL_ entries'],
+      'infoEmpty' => ['Showing 0 to 0 of 0 entries'],
+      'infoFiltered' => ['(filtered from _MAX_ total entries)'],
+      'lengthMenu' => ['Show _MENU_ entries'],
+      'search' => ['Search:', 'Search'],
+      'previous' => ['Previous'],
+      'next' => ['Next'],
+      'zeroRecords' => ['No matching records are found', 'No matching records found'],
+      'exportLabel' => ['Save as'],
+    ];
+    foreach ($stock as $key => $defaults) {
+      if (isset($override[$key]) && is_scalar($override[$key]) && $this->userText($override[$key], ...$defaults) === '') {
+        $override[$key] = '';
+      }
+    }
+    return $override;
+  }
+
+  /**
+   * A WooCommerce column name: one of the stock names the plugin ships (Name, Price, Buy…) in the plugin's language,
+   * anything else (a name the owner wrote) as it is
+   * @param mixed $name
+   * @return string
+   */
+  public function wooColumnName($name)
+  {
+    $name = is_scalar($name) ? (string) $name : '';
+    $stock = [
+      'ID' => __('ID', 'data-tables-generator-by-supsystic'),
+      'Name' => __('Name', 'data-tables-generator-by-supsystic'),
+      'SKU' => __('SKU', 'data-tables-generator-by-supsystic'),
+      'Thumbnail' => __('Thumbnail', 'data-tables-generator-by-supsystic'),
+      'Categories' => __('Categories', 'data-tables-generator-by-supsystic'),
+      'Price' => __('Price', 'data-tables-generator-by-supsystic'),
+      'Attribute' => __('Attribute', 'data-tables-generator-by-supsystic'),
+      'Summary' => _x('Summary', 'WooCommerce column: the short description of a product', 'data-tables-generator-by-supsystic'),
+      'Buy' => __('Buy', 'data-tables-generator-by-supsystic'),
+      'Reviews' => __('Reviews', 'data-tables-generator-by-supsystic'),
+      'Date' => __('Date', 'data-tables-generator-by-supsystic'),
+    ];
+    return isset($stock[trim($name)]) ? $stock[trim($name)] : $name;
+  }
+
+  /**
+   * The columns of a WooCommerce product table (the saved JSON) for the site: a stock column name with no display
+   * name of the owner's is shown in the plugin's language. Only what is printed changes.
+   * @param mixed $order JSON string or array
+   * @return string JSON
+   */
+  public function wooColumnsConfig($order)
+  {
+    $columns = is_array($order) ? $order : json_decode((string) $order, true);
+    if (!is_array($columns)) {
+      return is_string($order) ? $order : '';
+    }
+    foreach ($columns as $i => $column) {
+      if (!is_array($column)) {
+        continue;
+      }
+      // the label the site shows (tables.view.woo.pro.js getWooConfiguredColumnLabel): the shown display name, else
+      // original_name, else the display name, else the header. Only the stock names are translated.
+      $ownName = !empty($column['show_display_name']) && isset($column['display_name']) && trim((string) $column['display_name']) !== '';
+      if ($ownName) {
+        continue;
+      }
+      foreach (['original_name', 'name'] as $key) {
+        if (isset($column[$key]) && is_scalar($column[$key])) {
+          $columns[$i][$key] = $this->wooColumnName($column[$key]);
+        }
+      }
+    }
+    return (string) wp_json_encode($columns);
   }
 
   private function cleanTablesCache()

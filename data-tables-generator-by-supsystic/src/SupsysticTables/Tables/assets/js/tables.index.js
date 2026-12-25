@@ -7,7 +7,10 @@
         pagingType: 'full_numbers',
         language: {
           search: '',
-          searchPlaceholder: 'Search',
+          searchPlaceholder: dtgsT('Search'),
+          info: dtgsT('View _START_ - _END_ of _TOTAL_ '),
+          infoEmpty: dtgsT('View 0 - 0 of 0 '),
+          infoFiltered: dtgsT('(filtered from _MAX_ total entries)'),
           lengthMenu: '<select>' + '<option value="10">10</option>' + '<option value="50">50</option>' + '<option value="200">200</option>' + '<option value="1000">1000</option>' + '</select>',
         },
         dom: '<"top"f><"clear"><"dt_rigth"il><"dt_left"p>rt',
@@ -34,9 +37,6 @@
     });
 
     function setCustomStyle() {
-      var info = $('.dataTables_info');
-
-      info.text(info.text().replace('Showing', 'View').replace('to', '-').replace(' entries', ' '));
       $('.paginate_button').removeClass('paginate_button').addClass('paginate_links');
       $('#tables_first').empty().append($('<i>').addClass('fa fa-angle-double-left'));
       $('#tables_last').empty().append($('<i>').addClass('fa fa-angle-double-right'));
@@ -82,7 +82,7 @@
     $(document).on('click', '.delete-table', function (e) {
       e.preventDefault();
 
-      if (!confirm('Are you sure?')) {
+      if (!confirm(dtgsT('Are you sure?'))) {
         return;
       }
       var $btn = $(this);
@@ -115,7 +115,7 @@
     });
 
     $('#delete-group').on('click', function () {
-      if (!confirm('Are you sure?')) {
+      if (!confirm(dtgsT('Are you sure?'))) {
         return;
       }
       var checks = $('.icheckbox_minimal:not(:has(#check_all))').filter('.checked'),
@@ -168,11 +168,12 @@
         title: $this.data('dtitle'),
         width: $this.data('dwidth'),
         modal: true,
-        buttons: {
-          Close: function () {
+        buttons: [{
+          text: dtgsT('Close'),
+          click: function () {
             $(this).dialog('close');
           },
-        },
+        }],
       });
     });
     $proNotify.on('click', function (e) {

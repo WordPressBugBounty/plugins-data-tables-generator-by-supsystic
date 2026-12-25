@@ -7,7 +7,7 @@
   "category": "supsystic",
   "icon": "editor-table",
   "keywords": ["table", "data table", "pricing table", "supsystic"],
-  "textdomain": "supsystic_tables",
+  "textdomain": "data-tables-generator-by-supsystic",
   "attributes": {
     "tableId": {
       "type": "string",

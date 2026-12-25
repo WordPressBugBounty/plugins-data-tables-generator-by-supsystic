@@ -4,7 +4,7 @@ Tags: table, datatable, table builder, spreadsheet, product table
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.2
+Stable tag: 1.18.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,7 +110,7 @@ A separate table type for plans and packages, built on a drag-and-drop canvas in
 
 = Ask AI about your tables =
 
-Data Tables Generator includes its own MCP server. Connect ChatGPT, Claude, Gemini, Copilot, Cursor or any assistant that supports MCP and ask about your tables in plain language: "What is the average in column B?", "Which rows are below 10?", "Summarise this table." Reading and analysing tables with AI is free.
+Data Tables Generator includes its own MCP server. Connect ChatGPT, Claude, Gemini, Copilot or any assistant that supports MCP and ask about your tables in plain language: "What is the average in column B?", "Which rows are below 10?", "Summarise this table." Reading and analysing tables with AI is free.
 
 = Use your tables anywhere =
 
@@ -127,6 +127,12 @@ Data Tables Generator includes its own MCP server. Connect ChatGPT, Claude, Gemi
 * **Classic WordPress widget "Data Tables by Supsystic"** for themes and sites that use classic widgets.
 * **Elementor widget "Data Tables"**: live preview right in Elementor, with the table picker and Edit / Create links in the panel.
 * **Classic editor**: the "Insert a Data Table" toolbar button adds the shortcode for you, or paste `[supsystic-tables id=1]` anywhere.
+
+= Multilingual =
+
+The whole admin and the texts the plugin shows on your site (search, pagination, filters, buttons, messages) are translated into English, French, German, Spanish, Portuguese, Italian, Dutch, Polish, Japanese, Russian, Bulgarian, Catalan, Greek, Persian, Finnish, Hungarian, Latvian, Turkish and Vietnamese.
+
+Each admin user sees the plugin in their own WordPress language and visitors see your site language, or you pick one language in Settings › Plugin language.
 
 = Data Tables Generator Pro =
 
@@ -208,7 +214,7 @@ Yes. Choose Pricing Table in the table wizard to open the drag-and-drop pricing 
 
 = Which AI assistants does it work with? =
 
-Any assistant that supports the Model Context Protocol (MCP), including ChatGPT, Claude, Gemini, Microsoft Copilot and Cursor. Reading and analysing tables is free; creating and editing tables with AI comes with Pro.
+Any assistant that supports the Model Context Protocol (MCP), including ChatGPT, Claude, Gemini and Microsoft Copilot. Reading and analysing tables is free; creating and editing tables with AI comes with Pro.
 
 = Can visitors edit or export a table? =
 
@@ -246,12 +252,28 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 12. The visual pricing table builder with drag-and-drop blocks.
 13. The Source tab keeps a table in sync with Google Sheets, a database or an FTP file.
 14. Table History: every signed-in user gets a personal copy of the table.
-15. The AI tab connects ChatGPT, Claude, Gemini, Copilot or Cursor to your tables.
+15. The AI tab connects ChatGPT, Claude, Gemini, Copilot and other assistants to your tables.
 16. Settings with clear tabs, quick search and a live preview.
 
 == Changelog ==
 
 = 2026 =
+
+= 1.18.3 — December 25, 2026 =
+
+* New: the plugin is translated into French, German, Spanish, Portuguese (Brazil), Italian, Dutch, Polish, Japanese and Russian: the whole admin and the texts tables show on your site.
+* New: complete translations into Bulgarian, Catalan, Greek, Persian, Finnish, Hungarian, Latvian, Turkish and Vietnamese replace the older partial ones.
+* New: Settings › Language › Plugin language. By default each user sees the plugin in their WordPress language and visitors in the site language; or pick one language for the whole plugin.
+* Improved: the texts of a table's controls (search, pagination, "Showing 1 to 10 of 50 entries") follow the plugin's language by default. Pick English or another language in the table's settings to keep a fixed one.
+* Fixed: the icons of the WooCommerce product table buttons (columns, categories, filters, export, reset), the loaders and the added-to-cart notice show on the site again, with no effect on the icons of your theme.
+* Fixed: "View cart" in a product table appears only after a product is added.
+* Improved: on phones the tabs of the table editor and of its settings wrap onto the next line instead of being cut off.
+* Fixed: in right-to-left languages (Persian and others) the plugin's admin pages mirror correctly: no horizontal scrollbar, the header bar and content sit next to the menu, and the table editor grid stays whole.
+* Fixed: in right-to-left languages the arrow of the rows-per-page list no longer covers the number on your site.
+* Improved: long button labels of the design panel wrap on phones instead of running off the panel.
+* Improved: the plugin now uses the standard WordPress.org translation name (data-tables-generator-by-supsystic), so translations from translate.wordpress.org can reach it. Existing translations, including your own, keep working.
+* Improved: pages with a table load less: a table brings only the loading animation it uses (1–7 KB) instead of the styles of all 50+ animations (240 KB).
+* Improved: pages without a table load no Data Tables files.
 
 = 1.18.2 — December 9, 2026 =
 

@@ -1,4 +1,4 @@
 <div class="wrap">
-	<h1>The page you requested is not found</h1>
-	<div>Method <strong>{{ action }}</strong> does not exists in controller <strong>{{ controller }}</strong></div>
+	<h1>{{ translate('The page you requested is not found') }}</h1>
+	<div>{# translators: %1$s: method name, %2$s: controller name #}{{ translate('Method %1$s does not exists in controller %2$s')|format('<strong>' ~ action|e ~ '</strong>', '<strong>' ~ controller|e ~ '</strong>')|raw }}</div>
 </div>

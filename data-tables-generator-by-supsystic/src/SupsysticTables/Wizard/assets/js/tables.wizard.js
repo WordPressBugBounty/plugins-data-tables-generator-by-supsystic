@@ -272,7 +272,7 @@
       chartTo = 0;
 
     for (var i = 0; i < width; i++) {
-      var title = state.pasted.hasHeader ? rows[0][i] || '' : t('Column') + ' ' + (i + 1),
+      var title = state.pasted.hasHeader ? rows[0][i] || '' : dtgsTf('Column %s', i + 1),
         numeric = body.length > 0;
       body.forEach(function (row) {
         if ((row[i] || '') !== '' && !isNumeric(row[i])) {
@@ -303,7 +303,7 @@
       rowCount = Math.max(1, Math.min(8, parseInt(state.blankRows, 10) || 1)),
       i;
     for (i = 1; i <= columnCount; i++) {
-      columns.push({ title: t('Column') + ' ' + i, format: '', align: 'left' });
+      columns.push({ title: dtgsTf('Column %s', i), format: '', align: 'left' });
     }
     for (i = 0; i < rowCount; i++) {
       rows.push(columns.map(function () {
@@ -424,7 +424,7 @@
     html += '</tbody></table></div>';
     if (tools.paging || tools.info) {
       html += '<div class="stbw-demo-bottom">';
-      html += tools.info ? '<span>' + esc(t('Showing 1 to')) + ' ' + rows.length + ' ' + esc(t('of')) + ' ' + content.rows.length + '</span>' : '<span></span>';
+      html += tools.info ? '<span>' + esc(dtgsTf('Showing 1 to %1$s of %2$s', rows.length, content.rows.length)) + '</span>' : '<span></span>';
       html += tools.paging ? '<span class="stbw-demo-pages"><b>1</b><i>2</i><i>3</i></span>' : '';
       html += '</div>';
     }
@@ -664,7 +664,7 @@
     });
     html += '</tbody></table></div>';
     if (show('paging') || show('info')) {
-      html += '<div class="stbw-demo-bottom">' + (show('info') ? '<span>' + esc(t('Showing 1 to')) + ' 4 ' + esc(t('of')) + ' ' + Math.max(cfg.woo.count, 4) + '</span>' : '<span></span>') + (show('paging') ? '<span class="stbw-demo-pages"><b>1</b><i>2</i><i>3</i></span>' : '') + '</div>';
+      html += '<div class="stbw-demo-bottom">' + (show('info') ? '<span>' + esc(dtgsTf('Showing 1 to %1$s of %2$s', 4, Math.max(cfg.woo.count, 4))) + '</span>' : '<span></span>') + (show('paging') ? '<span class="stbw-demo-pages"><b>1</b><i>2</i><i>3</i></span>' : '') + '</div>';
     }
     return html + '</div>';
   }
@@ -862,7 +862,7 @@
         count = rows ? rows.length - (state.pasted.hasHeader ? 1 : 0) : 0;
       html += '<div class="stbw-paste"><label for="stbw-paste-area">' + esc(t('Paste your cells here')) + '</label>' +
         '<textarea id="stbw-paste-area" rows="6" spellcheck="false" placeholder="' + esc(t('Copy cells in Excel or Google Sheets and paste them here. CSV text works too.')) + '">' + esc(state.pasted.text) + '</textarea>' +
-        '<div class="stbw-paste-row"><label class="stbw-check"><input type="checkbox" id="stbw-paste-header"' + (state.pasted.hasHeader ? ' checked' : '') + ' /> ' + esc(t('The first row holds the column names')) + '</label><span class="stbw-paste-count" role="status">' + (rows ? esc(count + ' ' + t('rows found')) : '') + '</span></div></div>';
+        '<div class="stbw-paste-row"><label class="stbw-check"><input type="checkbox" id="stbw-paste-header"' + (state.pasted.hasHeader ? ' checked' : '') + ' /> ' + esc(t('The first row holds the column names')) + '</label><span class="stbw-paste-count" role="status">' + (rows ? esc(dtgsTn('%d row found', '%d rows found', count)) : '') + '</span></div></div>';
     }
     if (state.source === 'blank') {
       html += '<div class="stbw-size-fields"><label>' + esc(t('Columns')) + '<input type="number" min="1" max="40" id="stbw-blank-cols" value="' + esc(state.blankCols) + '" /></label><label>' + esc(t('Rows')) + '<input type="number" min="1" max="2000" id="stbw-blank-rows" value="' + esc(state.blankRows) + '" /></label></div>';
@@ -933,7 +933,7 @@
     });
     html += '</select>';
     if (!cfg.isPro) {
-      html += '<span class="stbw-count">' + esc(free + ' ' + t('free') + ' + ' + (total - free) + ' PRO') + '</span>';
+      html += '<span class="stbw-count">' + esc(dtgsTf('%1$s free + %2$s PRO', free, total - free)) + '</span>';
     }
     html += '</div><div class="stbw-gallery">';
     filtered.forEach(function (key) {
@@ -960,7 +960,7 @@
 
   function stepProducts() {
     var woo = state.woo,
-      html = heading(t('Which products go into the table?'), cfg.woo.count ? cfg.woo.count + ' ' + t('products found in your store.') : t('Your store has no published products yet. You can add them later.'));
+      html = heading(t('Which products go into the table?'), cfg.woo.count ? dtgsTn('%d product found in your store.', '%d products found in your store.', cfg.woo.count) : t('Your store has no published products yet. You can add them later.'));
 
     html += '<div class="stbw-grid stbw-two">';
     keys(cfg.woo.sources).forEach(function (key) {
@@ -1038,7 +1038,7 @@
       }
     });
     if (!cfg.isPro) {
-      html += '<div class="stbw-filters"><span class="stbw-count">' + esc(free + ' ' + t('free') + ' + ' + (total - free) + ' PRO') + '</span></div>';
+      html += '<div class="stbw-filters"><span class="stbw-count">' + esc(dtgsTf('%1$s free + %2$s PRO', free, total - free)) + '</span></div>';
     }
     html += '<div class="stbw-gallery is-themes">';
     keys(cfg.pricing.templates).forEach(function (key) {
@@ -1110,7 +1110,7 @@
     html += '<div class="stbw-field"><label for="stbw-title">' + esc(t('Table name')) + '</label><input type="text" id="stbw-title" maxlength="255" value="' + esc(state.title) + '" /></div>';
     html += '<ul class="stbw-summary">';
     summaryItems().forEach(function (item) {
-      html += '<li><span>' + esc(item.label) + '</span><strong>' + esc(item.value) + '</strong><button type="button" data-act="goto" data-key="' + esc(item.step) + '" aria-label="' + esc(t('Change') + ': ' + item.label) + '"><i class="fa fa-pencil" aria-hidden="true"></i></button></li>';
+      html += '<li><span>' + esc(item.label) + '</span><strong>' + esc(item.value) + '</strong><button type="button" data-act="goto" data-key="' + esc(item.step) + '" aria-label="' + esc(dtgsTf('Change: %s', item.label)) + '"><i class="fa fa-pencil" aria-hidden="true"></i></button></li>';
     });
     html += '</ul>';
     var tried = triedList();
@@ -1277,7 +1277,7 @@
       '<div class="stbw-success-codes"><label for="stbw-code">' + esc(t('Put it on any page with this shortcode')) + '</label><div class="stbw-code"><input type="text" id="stbw-code" readonly value="' + esc(table.shortcode) + '" /><button type="button" data-act="copy" data-key="stbw-code"><i class="fa fa-clone" aria-hidden="true"></i><span>' + esc(t('Copy')) + '</span></button></div>' + chartLine + '</div>' +
       '<div class="stbw-success-actions"><a class="stbw-btn stbw-btn-create" href="' + esc(table.editUrl) + '"><span>' + esc(t('Open the editor')) + '</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a><button type="button" class="stbw-btn stbw-btn-ghost" data-act="draft"><i class="fa fa-file-text-o" aria-hidden="true"></i><span>' + esc(t('See it on a new draft page')) + '</span></button><button type="button" class="stbw-btn stbw-btn-ghost" data-act="another"><i class="fa fa-plus" aria-hidden="true"></i><span>' + esc(t('Create another')) + '</span></button></div>' +
       (state.draftMessage ? '<p class="stbw-draft-note" role="status">' + state.draftMessage + '</p>' : '') +
-      (!cfg.isPro ? '<a class="stbw-success-pro" href="' + esc(cfg.proUrl) + '" target="_blank" rel="noopener"><span class="stbw-pro">PRO</span><span>' + esc(tried.length ? t('Bring back what you tried:') + ' ' + tried.slice(0, 2).join(', ') : t('Add charts, exports and 100+ designs to this table')) + '</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>' : '') +
+      (!cfg.isPro ? '<a class="stbw-success-pro" href="' + esc(cfg.proUrl) + '" target="_blank" rel="noopener"><span class="stbw-pro">PRO</span><span>' + esc(tried.length ? dtgsTf('Bring back what you tried: %s', tried.slice(0, 2).join(', ')) : t('Add charts, exports and 100+ designs to this table')) + '</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>' : '') +
       '</div>';
   }
 
@@ -1572,7 +1572,7 @@
     source: function (key) {
       var source = cfg.sources[key];
       state.source = key;
-      state.notice = isLocked(source) ? source.name + ' ' + t('is part of PRO') : '';
+      state.notice = isLocked(source) ? dtgsTf('%s is part of PRO', source.name) : '';
       render();
       if (key === 'paste') {
         $('#stbw-paste-area').trigger('focus');
@@ -1580,7 +1580,7 @@
     },
     interaction: function (key) {
       applyInteraction(key);
-      state.notice = isLocked(cfg.interactions[key]) ? cfg.interactions[key].name + ' ' + t('is part of PRO') : '';
+      state.notice = isLocked(cfg.interactions[key]) ? dtgsTf('%s is part of PRO', cfg.interactions[key].name) : '';
       render();
     },
     tool: function (key) {
@@ -1590,7 +1590,7 @@
       state.notice = '';
       if (isLocked(tool)) {
         if (state.tools[key]) {
-          state.notice = tool.name + ' ' + t('is part of PRO');
+          state.notice = dtgsTf('%s is part of PRO', tool.name);
           state.tried['tool-' + key] = tool.name;
         } else {
           delete state.tried['tool-' + key];
@@ -1617,8 +1617,8 @@
         locked = isLocked(palette) || (goalKind() === 'woo' && !cfg.isPro);
       if (locked) {
         state.tryPalette = key;
-        state.notice = palette.name + ' ' + t('is part of PRO');
-        state.tried.palette = palette.name + ' ' + t('design');
+        state.notice = dtgsTf('%s is part of PRO', palette.name);
+        state.tried.palette = dtgsTf('%s design', palette.name);
       } else {
         state.palette = key;
         state.tryPalette = null;
@@ -1629,8 +1629,8 @@
     chart: function (key) {
       state.chart = key;
       if (!cfg.isPro) {
-        state.notice = cfg.charts[key].name + ' ' + t('chart is part of PRO');
-        state.tried.chart = cfg.charts[key].name + ' ' + t('chart');
+        state.notice = dtgsTf('%s chart is part of PRO', cfg.charts[key].name);
+        state.tried.chart = dtgsTf('%s chart', cfg.charts[key].name);
       }
       render();
     },
@@ -1643,7 +1643,7 @@
       var source = cfg.woo.sources[key];
       state.notice = '';
       if (isLocked(source)) {
-        state.notice = source.name + ' ' + t('is part of PRO');
+        state.notice = dtgsTf('%s is part of PRO', source.name);
         state.tried['woo-' + key] = source.name;
         render();
         return;
@@ -1672,7 +1672,7 @@
       state.notice = '';
       if (isLocked(tool)) {
         if (state.woo.tools[key]) {
-          state.notice = tool.name + ' ' + t('is part of PRO');
+          state.notice = dtgsTf('%s is part of PRO', tool.name);
           state.tried['woo-tool-' + key] = tool.name;
         } else {
           delete state.tried['woo-tool-' + key];
@@ -1695,7 +1695,7 @@
       state.notice = '';
       if (isLocked(extra)) {
         if (state.pricing.extras[key]) {
-          state.notice = extra.name + ' ' + t('is part of PRO');
+          state.notice = dtgsTf('%s is part of PRO', extra.name);
           state.tried['extra-' + key] = extra.name;
         } else {
           delete state.tried['extra-' + key];
@@ -1707,8 +1707,8 @@
       var template = cfg.pricing.templates[key];
       if (isLocked(template)) {
         state.pricing.tryTemplate = key;
-        state.notice = template.name + ' ' + t('is part of PRO');
-        state.tried.template = template.name + ' ' + t('theme');
+        state.notice = dtgsTf('%s is part of PRO', template.name);
+        state.tried.template = dtgsTf('%s theme', template.name);
       } else {
         state.pricing.template = key;
         state.pricing.tryTemplate = null;
@@ -1774,7 +1774,7 @@
           state.pasted.rows = parsePasted(this.value);
           var rows = state.pasted.rows,
             count = rows ? rows.length - (state.pasted.hasHeader ? 1 : 0) : 0;
-          $root.find('.stbw-paste-count').text(rows ? count + ' ' + t('rows found') : '');
+          $root.find('.stbw-paste-count').text(rows ? dtgsTn('%d row found', '%d rows found', count) : '');
           $root.find('.stbw-foot').html(renderFooter());
           renderStage();
           $root.find('.stbw-rail-body').html(renderRail());
@@ -1940,7 +1940,7 @@
       })
       .fail(function (message) {
         $('html').removeClass('stbw-lock-page');
-        window.alert(message || 'The wizard could not be opened. Please reload the page.');
+        window.alert(message || dtgsT('The wizard could not be opened. Please reload the page.'));
       })
       .always(function () {
         loading = false;

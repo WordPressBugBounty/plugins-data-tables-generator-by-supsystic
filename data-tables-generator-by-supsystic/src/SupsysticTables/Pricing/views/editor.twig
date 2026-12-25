@@ -6,7 +6,7 @@
     <div class="st-pricing-toolbar-title">
       <span class="st-pricing-eyebrow">{{ environment.translate('Pricing Tables') }}</span>
       <h2>{{ table.title }}</h2>
-      <input class="st-pricing-shortcode" value="{{ shortcode }}" readonly aria-label="Shortcode" />
+      <input class="st-pricing-shortcode" value="{{ shortcode }}" readonly aria-label="{{ environment.translate('Shortcode') }}" />
     </div>
     <div class="st-pricing-actions">
       <button type="button" class="button button-primary" id="st-pricing-save">{{ environment.translate('Save') }}</button>
@@ -60,9 +60,9 @@
           <label>{{ environment.translate('Heading') }}<input type="text" id="st-pricing-toggle-text" value="{{ builder.toggleText }}" /></label>
           <label>{{ environment.translate('Type') }}
             <select id="st-pricing-toggle-style">
-              <option value="rounded"{% if builder.toggleStyle == 'rounded' %} selected{% endif %}>Rounded</option>
-              <option value="checkbox"{% if builder.toggleStyle == 'checkbox' %} selected{% endif %}>Checkbox</option>
-              <option value="select"{% if builder.toggleStyle == 'select' %} selected{% endif %}>Select</option>
+              <option value="rounded"{% if builder.toggleStyle == 'rounded' %} selected{% endif %}>{{ environment.translate('Rounded') }}</option>
+              <option value="checkbox"{% if builder.toggleStyle == 'checkbox' %} selected{% endif %}>{{ environment.translate('Checkbox') }}</option>
+              <option value="select"{% if builder.toggleStyle == 'select' %} selected{% endif %}>{{ environment.translate('Select') }}</option>
             </select>
           </label>
           <div id="st-pricing-toggle-options"></div>
@@ -87,7 +87,7 @@
         <div class="st-pricing-font-control">
           <label for="st-pricing-table-font">{{ environment.translate('Table font') }}</label>
           <div class="st-pricing-font-input-wrap">
-            <input type="text" id="st-pricing-table-font" list="st-pricing-font-list" autocomplete="off" value="{{ builder.fontFamily }}" placeholder="Search 700+ fonts" />
+            <input type="text" id="st-pricing-table-font" list="st-pricing-font-list" autocomplete="off" value="{{ builder.fontFamily }}" placeholder="{{ environment.translate('Search 700+ fonts') }}" />
             <button type="button" class="st-pricing-font-clear" id="st-pricing-clear-table-font" aria-label="{{ environment.translate('Reset table font') }}" title="{{ environment.translate('Reset table font') }}"{% if not builder.fontFamily %} hidden{% endif %}><i class="fa fa-times" aria-hidden="true"></i></button>
           </div>
           <button type="button" class="button" id="st-pricing-apply-table-font">{{ environment.translate('Apply font') }}</button>
@@ -104,7 +104,7 @@
         <button type="button" class="button st-pricing-add-column" id="st-pricing-add-column"><i class="fa fa-plus" aria-hidden="true"></i> {{ environment.translate('Add column') }}</button>
       </section>
       <section class="st-pricing-global-group st-pricing-themes-group">
-        <h3>{{ environment.translate('Themes') }} <span class="st-pricing-theme-count">3 FREE + {{ premiumTemplates|length }} PRO</span></h3>
+        <h3>{{ environment.translate('Themes') }} <span class="st-pricing-theme-count">{# translators: %1$d: number of free themes, %2$d: number of PRO themes #}{{ environment.translate('%1$d FREE + %2$d PRO')|format(3, premiumTemplates|length) }}</span></h3>
         <div class="st-pricing-template-list">
           {% for key, template in templates %}
           <button type="button" class="button st-pricing-template{% if key == builder.template %} is-active{% endif %}" data-template="{{ key }}" style="--st-theme-accent:{{ template.accent }};--st-theme-surface:{{ template.surface }}"><span class="st-pricing-theme-name">{{ template.label }}</span>{% if template.premium and not capabilities.premiumTemplates %}<span class="st-pricing-pro-badge">PRO</span>{% endif %}</button>
@@ -132,10 +132,10 @@
       <div class="st-pricing-canvas-view">
       <div class="st-pricing-stage-bar">
         <span class="st-pricing-stage-label">{{ environment.translate('Canvas') }}</span>
-        <div class="st-pricing-devices" aria-label="Preview size">
-          <button type="button" data-device="Desktop" class="is-active">Desktop</button>
-          <button type="button" data-device="Tablet">Tablet</button>
-          <button type="button" data-device="Mobile">Mobile</button>
+        <div class="st-pricing-devices" aria-label="{{ environment.translate('Preview size') }}">
+          <button type="button" data-device="Desktop" class="is-active">{{ environment.translate('Desktop') }}</button>
+          <button type="button" data-device="Tablet">{{ environment.translate('Tablet') }}</button>
+          <button type="button" data-device="Mobile">{{ environment.translate('Mobile') }}</button>
         </div>
         <div class="st-pricing-stage-actions">
           <span id="st-pricing-status" role="status" aria-live="polite"></span>
@@ -149,17 +149,17 @@
       {% if capabilities.source %}
       <section class="st-pricing-source-workspace" data-source-pane="html" hidden>
         <header><div><span class="st-pricing-eyebrow">{{ environment.translate('Source editor') }}</span><h3>HTML</h3></div><div><button type="button" class="button st-pricing-close-source">{{ environment.translate('Back to canvas') }}</button><button type="button" class="button button-primary" id="st-pricing-apply-html">{{ environment.translate('Apply HTML') }}</button></div></header>
-        <textarea id="st-pricing-html-source" spellcheck="false" aria-label="HTML source"></textarea>
+        <textarea id="st-pricing-html-source" spellcheck="false" aria-label="{{ environment.translate('HTML source') }}"></textarea>
       </section>
       <section class="st-pricing-source-workspace" data-source-pane="css" hidden>
         <header><div><span class="st-pricing-eyebrow">{{ environment.translate('Source editor') }}</span><h3>CSS</h3></div><div><button type="button" class="button st-pricing-close-source">{{ environment.translate('Back to canvas') }}</button><button type="button" class="button button-primary" id="st-pricing-apply-css">{{ environment.translate('Apply CSS') }}</button></div></header>
-        <textarea id="st-pricing-css-source" spellcheck="false" aria-label="CSS source"></textarea>
+        <textarea id="st-pricing-css-source" spellcheck="false" aria-label="{{ environment.translate('CSS source') }}"></textarea>
       </section>
       {% endif %}
     </main>
 
     <div class="st-pricing-right-rail">
-      <aside class="st-pricing-inspector" aria-label="Pricing table editor">
+      <aside class="st-pricing-inspector" aria-label="{{ environment.translate('Pricing table editor') }}">
         <section class="st-pricing-panel st-pricing-settings-panel">
           <div class="st-pricing-panel-heading"><span><i class="fa fa-cog" aria-hidden="true"></i> {{ environment.translate('Settings') }}</span></div>
           <p class="description" id="st-pricing-settings-hint">{{ environment.translate('Select an element to edit its links, image, price or schedule.') }}</p>
@@ -181,8 +181,8 @@
           </div>
           <div class="st-pricing-subsection" id="st-pricing-countdown-settings" hidden>
             <h3><i class="fa fa-clock-o" aria-hidden="true"></i> {{ environment.translate('Countdown timer') }}</h3>
-            <label>{{ environment.translate('Start mode') }}<select id="st-pricing-countdown-mode"><option value="duration">When visible</option><option value="date">Fixed date</option></select></label>
-            <div id="st-pricing-countdown-duration-fields"><label>{{ environment.translate('Duration') }}<span class="st-pricing-setting-row"><input type="number" id="st-pricing-countdown-duration" min="1" value="10" /><select id="st-pricing-countdown-duration-unit"><option value="1">seconds</option><option value="60">minutes</option><option value="3600">hours</option><option value="86400">days</option></select></span></label></div>
+            <label>{{ environment.translate('Start mode') }}<select id="st-pricing-countdown-mode"><option value="duration">{{ environment.translate('When visible') }}</option><option value="date">{{ environment.translate('Fixed date') }}</option></select></label>
+            <div id="st-pricing-countdown-duration-fields"><label>{{ environment.translate('Duration') }}<span class="st-pricing-setting-row"><input type="number" id="st-pricing-countdown-duration" min="1" value="10" /><select id="st-pricing-countdown-duration-unit"><option value="1">{{ environment.translate('seconds') }}</option><option value="60">{{ environment.translate('minutes') }}</option><option value="3600">{{ environment.translate('hours') }}</option><option value="86400">{{ environment.translate('days') }}</option></select></span></label></div>
             <label id="st-pricing-countdown-target-wrap" hidden>{{ environment.translate('End date and time') }} <small>H:i:s d.m.Y</small><input type="datetime-local" id="st-pricing-countdown-target" step="1" /></label>
             <label>{{ environment.translate('Label') }}<input type="text" id="st-pricing-countdown-label" value="Offer ends in" /></label>
             <label>{{ environment.translate('Expired text') }}<input type="text" id="st-pricing-countdown-expired" value="Offer ended" /></label>
@@ -213,7 +213,7 @@
           <div class="st-pricing-font-control" id="st-pricing-element-font" hidden>
             <label for="st-pricing-element-font-input">{{ environment.translate('Element font') }}</label>
             <div class="st-pricing-font-input-wrap">
-              <input type="text" id="st-pricing-element-font-input" list="st-pricing-font-list" autocomplete="off" placeholder="Search 700+ fonts" />
+              <input type="text" id="st-pricing-element-font-input" list="st-pricing-font-list" autocomplete="off" placeholder="{{ environment.translate('Search 700+ fonts') }}" />
               <button type="button" class="st-pricing-font-clear" id="st-pricing-clear-element-font" aria-label="{{ environment.translate('Reset element font') }}" title="{{ environment.translate('Reset element font') }}" hidden><i class="fa fa-times" aria-hidden="true"></i></button>
             </div>
             <button type="button" class="button" id="st-pricing-apply-element-font">{{ environment.translate('Apply font') }}</button>
@@ -251,7 +251,7 @@
   <div class="st-pricing-dialog" id="st-pricing-icon-dialog" role="dialog" aria-modal="true" aria-labelledby="st-pricing-icon-title" hidden>
     <div class="st-pricing-dialog-card st-pricing-icon-card">
       <h3 id="st-pricing-icon-title">{{ environment.translate('Choose icon') }}</h3>
-      <input type="search" id="st-pricing-icon-search" placeholder="Search icons" autocomplete="off" />
+      <input type="search" id="st-pricing-icon-search" placeholder="{{ environment.translate('Search icons') }}" autocomplete="off" />
       <div id="st-pricing-icon-grid"></div>
       <div class="st-pricing-dialog-actions"><button type="button" class="button" id="st-pricing-icon-cancel">{{ environment.translate('Cancel') }}</button></div>
     </div>

@@ -234,7 +234,7 @@
                                             {% endif %}
                                             {% for col in woocolumns %}
                                                 <option{% if col.id in defaultOrder %} style="display:none;"{% endif %} value="{{ col.id }}" data-name="{{ col.name }}" data-slug="{{ col.slug }}">
-                                                    {% if col.sub %} &nbsp;-&nbsp; {% endif %} {{ col.name }}
+                                                    {% if col.sub %} &nbsp;-&nbsp; {% endif %} {{ woo_column_name(col.name) }}
                                                 </option>
                                             {% endfor %}
                                         </select>
@@ -310,7 +310,7 @@
                                                      data-show-price-search-inputs="{{ dataShowPriceSearchInputs }}"
                                                      data-slug="{{ dataSlug }}"
                                                 >
-                                                    <div class="content">{{ contentName }}</div>
+                                                    <div class="content">{{ woo_column_name(contentName) }}</div>
                                                     <div class="stOptionHandlers">
                                                         <div class="stOptionDragHandler"><i class="fa fa-arrows-h"></i></div>
                                                         <div class="stOptionEditHandler"><i class="fa fa-fw fa-pencil"></i></div>
@@ -397,7 +397,7 @@
                                 <div class="setting-label">
                                     <label for="woo-features-ordering">
                                         {{ environment.translate('Sorting') }}
-                                        {{ tooltip.icon('<p style="width:227px; padding:5px margin:0">To allow dynamic sorting with arrows you must enable Header option.</p><p style="width:227px; padding:5px margin:0;color:red">Note that if there are merged cells in the table sorting will be disabled.</p><img src="http://supsystic.com/_assets/tables/tooltip/Ordrering.jpg"/>', 'top', true) }}
+                                        {{ tooltip.icon('<p style="width:227px; padding:5px margin:0">' ~ environment.translate('To allow dynamic sorting with arrows you must enable Header option.') ~ '</p><p style="width:227px; padding:5px margin:0;color:red">' ~ environment.translate('Note that if there are merged cells in the table sorting will be disabled.') ~ '</p><img src="http://supsystic.com/_assets/tables/tooltip/Ordrering.jpg"/>', 'top', true) }}
                                     </label>
                                 </div>
                                 <div class="setting-check">
@@ -560,7 +560,7 @@
                                 <div class="setting-label">
                                     <label for="woo-pagination-length">
                                         {{ environment.translate('Pagination List Content') }}
-                                        {{ tooltip.icon('Here you can set the number of rows to display on one Pagination page. Establish several numbers separated by comma to let users choose it personally. First number will be displayed by default. Since that the number of Pagination Pages will be recounted also.', 'top', true) }}
+                                        {{ tooltip.icon(environment.translate('Here you can set the number of rows to display on one Pagination page. Establish several numbers separated by comma to let users choose it personally. First number will be displayed by default. Since that the number of Pagination Pages will be recounted also.'), 'top', true) }}
                                     </label>
                                 </div>
                                 <div class="setting-input">
@@ -855,7 +855,7 @@
                                 <div class="setting-label">
                                     <label for="woocommerce-thumbnail-size">
                                         {{ environment.translate('Thumbnail size') }}
-                                        {{ tooltip.icon('Chouse thumbnail size in frontend.', 'top', true) }}
+                                        {{ tooltip.icon(environment.translate('Chouse thumbnail size in frontend.'), 'top', true) }}
                                     </label>
                                 </div>
                                 <div class="setting-input">
@@ -877,7 +877,7 @@
                                 <div class="setting-label">
                                     <label for="woocommerce-thumbnail-width">
                                         {{ environment.translate('Custom image size') }}
-                                        {{ tooltip.icon('Set width and height values in pixels (in that order).', 'top', true) }}
+                                        {{ tooltip.icon(environment.translate('Set width and height values in pixels (in that order).'), 'top', true) }}
                                     </label>
                                 </div>
                                 <div class="setting-input setting-input-inline">
@@ -1593,7 +1593,7 @@
                                 <div class="setting-input">
                                     <select name="features[export][]" id="woo-features-export" multiple="multiple" size="5" style="width:100%; min-height:120px;" data-placeholder="{{ environment.translate('Select export formats') }}" {% if not wooAdvancedAllowed %}disabled="disabled"{% endif %}>
                                         {% for name, value in wooExportFormats %}
-                                            <option value="{{ value }}"{% if table.settings.features.export is defined and value in table.settings.features.export %} selected="selected"{% endif %}>{{ name }}</option>
+                                            <option value="{{ value }}"{% if table.settings.features.export is defined and value in table.settings.features.export %} selected="selected"{% endif %}>{{ value == 'print' ? environment.translate('Print') : name }}</option>
                                         {% endfor %}
                                     </select>
                                 </div>
@@ -1676,7 +1676,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-length-menu" name="woocommerce[translations][length_menu]" value="{{ wooTranslations.length_menu|default('') }}" placeholder="Show _MENU_ entries" />
+                                    <input type="text" id="woo-translate-length-menu" name="woocommerce[translations][length_menu]" value="{{ wooTranslations.length_menu|default('') }}" placeholder="{# translators: _MENU_: the entries selector, keep as is #}{{ environment.translate('Show _MENU_ entries') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1687,7 +1687,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-info" name="woocommerce[translations][info]" value="{{ wooTranslations.info|default('') }}" placeholder="Showing _START_ to _END_ of _TOTAL_ entries" />
+                                    <input type="text" id="woo-translate-info" name="woocommerce[translations][info]" value="{{ wooTranslations.info|default('') }}" placeholder="{# translators: _START_, _END_, _TOTAL_: row numbers, keep as is #}{{ environment.translate('Showing _START_ to _END_ of _TOTAL_ entries') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1698,7 +1698,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-info-filtered" name="woocommerce[translations][info_filtered]" value="{{ wooTranslations.info_filtered|default('') }}" placeholder="(filtered from _MAX_ total entries)" />
+                                    <input type="text" id="woo-translate-info-filtered" name="woocommerce[translations][info_filtered]" value="{{ wooTranslations.info_filtered|default('') }}" placeholder="{# translators: _MAX_: total number of rows, keep as is #}{{ environment.translate('(filtered from _MAX_ total entries)') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1709,7 +1709,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-previous" name="woocommerce[translations][previous]" value="{{ wooTranslations.previous|default('') }}" placeholder="Previous" />
+                                    <input type="text" id="woo-translate-previous" name="woocommerce[translations][previous]" value="{{ wooTranslations.previous|default('') }}" placeholder="{{ environment.translate('Previous') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1720,7 +1720,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-next" name="woocommerce[translations][next]" value="{{ wooTranslations.next|default('') }}" placeholder="Next" />
+                                    <input type="text" id="woo-translate-next" name="woocommerce[translations][next]" value="{{ wooTranslations.next|default('') }}" placeholder="{{ environment.translate('Next') }}" />
                                 </div>
                             </div>
                             <div class="setting-title" data-icon="fa-filter">
@@ -1734,7 +1734,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-filters" name="woocommerce[translations][filters]" value="{{ wooTranslations.filters|default('') }}" placeholder="Filters" />
+                                    <input type="text" id="woo-translate-filters" name="woocommerce[translations][filters]" value="{{ wooTranslations.filters|default('') }}" placeholder="{{ environment.translate('Filters') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1745,7 +1745,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-columns" name="woocommerce[translations][columns]" value="{{ wooTranslations.columns|default('') }}" placeholder="Columns" />
+                                    <input type="text" id="woo-translate-columns" name="woocommerce[translations][columns]" value="{{ wooTranslations.columns|default('') }}" placeholder="{{ environment.translate('Columns') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1756,7 +1756,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-columns-search" name="woocommerce[translations][columns_search]" value="{{ wooTranslations.columns_search|default('') }}" placeholder="Search columns" />
+                                    <input type="text" id="woo-translate-columns-search" name="woocommerce[translations][columns_search]" value="{{ wooTranslations.columns_search|default('') }}" placeholder="{{ environment.translate('Search columns') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1767,7 +1767,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-availability" name="woocommerce[translations][availability]" value="{{ wooTranslations.availability|default('') }}" placeholder="Availability" />
+                                    <input type="text" id="woo-translate-availability" name="woocommerce[translations][availability]" value="{{ wooTranslations.availability|default('') }}" placeholder="{{ environment.translate('Availability') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1778,7 +1778,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-reset" name="woocommerce[translations][reset]" value="{{ wooTranslations.reset|default('') }}" placeholder="Reset" />
+                                    <input type="text" id="woo-translate-reset" name="woocommerce[translations][reset]" value="{{ wooTranslations.reset|default('') }}" placeholder="{{ environment.translate('Reset') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1789,7 +1789,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-price-label" name="woocommerce[translations][price_label]" value="{{ wooTranslations.price_label|default('') }}" placeholder="Price" />
+                                    <input type="text" id="woo-translate-price-label" name="woocommerce[translations][price_label]" value="{{ wooTranslations.price_label|default('') }}" placeholder="{{ environment.translate('Price') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1800,7 +1800,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-price-from" name="woocommerce[translations][price_from]" value="{{ wooTranslations.price_from|default('') }}" placeholder="From" />
+                                    <input type="text" id="woo-translate-price-from" name="woocommerce[translations][price_from]" value="{{ wooTranslations.price_from|default('') }}" placeholder="{{ environment.translate('From') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1811,7 +1811,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-price-to" name="woocommerce[translations][price_to]" value="{{ wooTranslations.price_to|default('') }}" placeholder="To" />
+                                    <input type="text" id="woo-translate-price-to" name="woocommerce[translations][price_to]" value="{{ wooTranslations.price_to|default('') }}" placeholder="{{ environment.translate('To') }}" />
                                 </div>
                             </div>
                             <div class="setting-title" data-icon="fa-hand-pointer-o">
@@ -1825,7 +1825,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-view-checkout" name="woocommerce[translations][view_checkout]" value="{{ wooTranslations.view_checkout|default('') }}" placeholder="View Checkout" />
+                                    <input type="text" id="woo-translate-view-checkout" name="woocommerce[translations][view_checkout]" value="{{ wooTranslations.view_checkout|default('') }}" placeholder="{{ environment.translate('View Checkout') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1836,7 +1836,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-add-selected" name="woocommerce[translations][add_selected_to_cart]" value="{{ wooTranslations.add_selected_to_cart|default('') }}" placeholder="Add selected to cart" />
+                                    <input type="text" id="woo-translate-add-selected" name="woocommerce[translations][add_selected_to_cart]" value="{{ wooTranslations.add_selected_to_cart|default('') }}" placeholder="{{ environment.translate('Add selected to cart') }}" />
                                 </div>
                             </div>
                             <div class="setting-wrapper">
@@ -1847,7 +1847,7 @@
                                     </label>
                                 </div>
                                 <div class="setting-input">
-                                    <input type="text" id="woo-translate-add-to-cart" name="woocommerce[translations][add_to_cart]" value="{{ wooTranslations.add_to_cart|default('') }}" placeholder="Add to cart" />
+                                    <input type="text" id="woo-translate-add-to-cart" name="woocommerce[translations][add_to_cart]" value="{{ wooTranslations.add_to_cart|default('') }}" placeholder="{{ environment.translate('Add to cart') }}" />
                                 </div>
                             </div>
                         </section>
@@ -1979,10 +1979,10 @@
                    <span><i class="fa fa-plus"></i>{{ environment.translate('Add selected products to the table') }}</span>
                 </button>
                 <div class="stSearchParams">
-                    <input type="checkbox" name="show_variations" id="st-show-variations" value="1"><label for="st-show-variations">{{ tooltip.icon(environment.translate('Displays all variations as separate items, which can then be added to the table.')) }} show variations</label>
+                    <input type="checkbox" name="show_variations" id="st-show-variations" value="1"><label for="st-show-variations">{{ tooltip.icon(environment.translate('Displays all variations as separate items, which can then be added to the table.')) }} {{ environment.translate('show variations') }}</label>
                 </div>
                 <div class="stSearchParams">
-                    <input type="checkbox" name="show_private" id="st-show-private" value="1" {% if not wooAdvancedAllowed %}disabled="disabled"{% endif %}><label for="st-show-private">show private{% if not wooAdvancedAllowed %} (PRO){% endif %}</label>
+                    <input type="checkbox" name="show_private" id="st-show-private" value="1" {% if not wooAdvancedAllowed %}disabled="disabled"{% endif %}><label for="st-show-private">{{ environment.translate('show private') }}{% if not wooAdvancedAllowed %} (PRO){% endif %}</label>
                 </div>
             </div>
             <div class="dt-buttons dt-buttons-remove-template stHidden">

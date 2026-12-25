@@ -45,19 +45,19 @@ class SupsysticTables_Wizard_Module extends SupsysticTables_Core_BaseModule
     $adminBar->add_menu([
       'parent' => 'new-content',
       'id' => $menu['menu_slug'] . '-admin-bar-new-item',
-      'title' => $icon . esc_html__('Data Table', 'supsystic_tables'),
+      'title' => $icon . esc_html__('Data Table', 'data-tables-generator-by-supsystic'),
       'href' => $url . '#add',
     ]);
     $adminBar->add_menu([
       'parent' => 'new-content',
       'id' => $menu['menu_slug'] . '-admin-bar-new-woo-item',
-      'title' => $icon . esc_html__('Woo Product Table', 'supsystic_tables'),
+      'title' => $icon . esc_html__('Woo Product Table', 'data-tables-generator-by-supsystic'),
       'href' => $url . '#add-woo',
     ]);
     $adminBar->add_menu([
       'parent' => 'new-content',
       'id' => $menu['menu_slug'] . '-admin-bar-new-pricing-item',
-      'title' => $icon . esc_html__('Pricing Table', 'supsystic_tables'),
+      'title' => $icon . esc_html__('Pricing Table', 'data-tables-generator-by-supsystic'),
       'href' => $url . '#add-pricing',
     ]);
   }

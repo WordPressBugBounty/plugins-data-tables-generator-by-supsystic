@@ -9,12 +9,12 @@
             ['Webcam HD', '12', '$59.00']
         ] %}
         {% set uses = [
-            {'icon': 'fa-cubes', 'title': 'Stock and inventory', 'text': 'Show stock levels straight from your shop or warehouse database.'},
-            {'icon': 'fa-tags', 'title': 'Price lists', 'text': 'Your team edits prices in Google Sheets, the site shows them.'},
-            {'icon': 'fa-file-excel-o', 'title': 'Daily exports', 'text': 'Your ERP or CRM drops a CSV or XLSX on FTP, the table reads it.'},
-            {'icon': 'fa-address-book-o', 'title': 'Directories', 'text': 'Members, partners or locations from any database table.'},
-            {'icon': 'fa-line-chart', 'title': 'Live dashboards', 'text': 'Combine live data with charts that follow every change.'},
-            {'icon': 'fa-pencil-square-o', 'title': 'Editable records', 'text': 'Visitors fix a row on the page and it is saved to the database.'}
+            {'icon': 'fa-cubes', 'title': environment.translate('Stock and inventory'), 'text': environment.translate('Show stock levels straight from your shop or warehouse database.')},
+            {'icon': 'fa-tags', 'title': environment.translate('Price lists'), 'text': environment.translate('Your team edits prices in Google Sheets, the site shows them.')},
+            {'icon': 'fa-file-excel-o', 'title': environment.translate('Daily exports'), 'text': environment.translate('Your ERP or CRM drops a CSV or XLSX on FTP, the table reads it.')},
+            {'icon': 'fa-address-book-o', 'title': environment.translate('Directories'), 'text': environment.translate('Members, partners or locations from any database table.')},
+            {'icon': 'fa-line-chart', 'title': environment.translate('Live dashboards'), 'text': environment.translate('Combine live data with charts that follow every change.')},
+            {'icon': 'fa-pencil-square-o', 'title': environment.translate('Editable records'), 'text': environment.translate('Visitors fix a row on the page and it is saved to the database.')}
         ] %}
 
         <div class="supXs12">
@@ -165,8 +165,8 @@
                     {% for use in uses %}
                         <div class="stb-sc-use">
                             <span class="stb-sc-use-icon"><i class="{{ use.icon }} fa fa-fw" aria-hidden="true"></i></span>
-                            <strong>{{ environment.translate(use.title) }}</strong>
-                            <span>{{ environment.translate(use.text) }}</span>
+                            <strong>{{ use.title }}</strong>
+                            <span>{{ use.text }}</span>
                         </div>
                     {% endfor %}
                 </div>

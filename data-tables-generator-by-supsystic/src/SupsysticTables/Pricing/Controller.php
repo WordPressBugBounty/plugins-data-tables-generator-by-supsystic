@@ -7,7 +7,7 @@ class SupsysticTables_Pricing_Controller extends SupsysticTables_Core_BaseContro
     $id = (int) $request->query->get('id');
     $table = $this->getModel('tables')->getById($id);
     if (!$table || $table->table_type !== 'pricing_table') {
-      return $this->response('error.twig', ['exception' => new InvalidArgumentException('Pricing table not found.')]);
+      return $this->response('error.twig', ['exception' => new InvalidArgumentException($this->translate('Pricing table not found.'))]);
     }
     $pricing = $this->getEnvironment()->getModule('pricing');
     $builder = $this->getModel('builder', 'pricing')->getBuilder($table);
@@ -36,16 +36,16 @@ class SupsysticTables_Pricing_Controller extends SupsysticTables_Core_BaseContro
   public function saveAction(RscDtgs_Http_Request $request)
   {
     if (!$this->_checkNonce($request) || !current_user_can($this->getConfig()->get('plugin_menu')['capability'])) {
-      return $this->ajaxError('Not allowed.');
+      return $this->ajaxError($this->translate('Not allowed.'));
     }
     $id = (int) $request->post->get('id');
     $table = $this->getModel('tables')->getById($id);
     if (!$table || $table->table_type !== 'pricing_table') {
-      return $this->ajaxError('Pricing table not found.');
+      return $this->ajaxError($this->translate('Pricing table not found.'));
     }
     $data = $request->post->get('builder');
     if (!is_array($data)) {
-      return $this->ajaxError('Invalid builder data.');
+      return $this->ajaxError($this->translate('Invalid builder data.'));
     }
     try {
       $model = $this->getModel('builder', 'pricing');

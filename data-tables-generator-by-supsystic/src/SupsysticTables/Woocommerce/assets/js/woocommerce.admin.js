@@ -2,6 +2,44 @@
   var WOO_DESIGN_PRESETS = {"warm_contrast":{"header_text":"#fff7ed","header_bg":"#7c2d12","header_font_size":"15","header_font_weight":"700","body_text":"#3f3f46","body_bg":"#fffdf8","body_font_size":"14","body_font_weight":"400","input_text":"#451a03","input_bg":"#fff7ed","select_text":"#451a03","select_bg":"#fff7ed","button_text":"#fff7ed","button_bg":"#9a3412","button_font_size":"13","button_font_weight":"700","button_hover_text":"#ffffff","button_hover_bg":"#7c2d12","stripe_text":"#3f3f46","stripe_bg":"#ffedd5","hover_text":"#27272a","hover_bg":"#fed7aa","price_text":"#9a3412","price_bg":"#fff7ed","border_color":"#fdba74"},"mono_slate":{"header_text":"#f8fafc","header_bg":"#334155","header_font_size":"14","header_font_weight":"700","body_text":"#334155","body_bg":"#ffffff","body_font_size":"14","body_font_weight":"400","input_text":"#1e293b","input_bg":"#f8fafc","select_text":"#1e293b","select_bg":"#f8fafc","button_text":"#f8fafc","button_bg":"#0f172a","button_font_size":"13","button_font_weight":"600","button_hover_text":"#ffffff","button_hover_bg":"#334155","stripe_text":"#334155","stripe_bg":"#f8fafc","hover_text":"#0f172a","hover_bg":"#e2e8f0","price_text":"#0f172a","price_bg":"#ffffff","border_color":"#cbd5e1"},"sage_market":{"header_text":"#f6fff8","header_bg":"#3b6b57","header_font_size":"14","header_font_weight":"700","body_text":"#254034","body_bg":"#fbfdf9","body_font_size":"14","body_font_weight":"400","input_text":"#254034","input_bg":"#f6fbf7","select_text":"#254034","select_bg":"#f6fbf7","button_text":"#f6fff8","button_bg":"#4f7c65","button_font_size":"13","button_font_weight":"600","button_hover_text":"#ffffff","button_hover_bg":"#365847","stripe_text":"#254034","stripe_bg":"#eef6f0","hover_text":"#1f3529","hover_bg":"#dbeadf","price_text":"#2f5d46","price_bg":"#fbfdf9","border_color":"#b9d0c0"},"midnight_glow":{"header_text":"#e0f2fe","header_bg":"#1e293b","header_font_size":"15","header_font_weight":"700","body_text":"#e2e8f0","body_bg":"#111827","body_font_size":"14","body_font_weight":"400","input_text":"#e2e8f0","input_bg":"#1f2937","select_text":"#e2e8f0","select_bg":"#1f2937","button_text":"#0f172a","button_bg":"#67e8f9","button_font_size":"13","button_font_weight":"700","button_hover_text":"#082f49","button_hover_bg":"#22d3ee","stripe_text":"#e2e8f0","stripe_bg":"#172033","hover_text":"#f8fafc","hover_bg":"#243447","price_text":"#67e8f9","price_bg":"#111827","border_color":"#334155"},"sandstone_shop":{"header_text":"#fffaf0","header_bg":"#8c5a2b","header_font_size":"14","header_font_weight":"700","body_text":"#5b4636","body_bg":"#fffcf7","body_font_size":"14","body_font_weight":"400","input_text":"#5b4636","input_bg":"#fff7eb","select_text":"#5b4636","select_bg":"#fff7eb","button_text":"#fff8ef","button_bg":"#c2783b","button_font_size":"13","button_font_weight":"700","button_hover_text":"#fff8ef","button_hover_bg":"#9f5d28","stripe_text":"#5b4636","stripe_bg":"#f6ecdf","hover_text":"#493528","hover_bg":"#f2ddc5","price_text":"#9f5d28","price_bg":"#fffcf7","border_color":"#e2c4a4"},"berry_editorial":{"header_text":"#fff1f7","header_bg":"#7a284b","header_font_size":"15","header_font_weight":"700","body_text":"#4b1f31","body_bg":"#fffafc","body_font_size":"14","body_font_weight":"400","input_text":"#4b1f31","input_bg":"#fff2f7","select_text":"#4b1f31","select_bg":"#fff2f7","button_text":"#fff5f8","button_bg":"#c44278","button_font_size":"13","button_font_weight":"700","button_hover_text":"#fff5f8","button_hover_bg":"#a92c5f","stripe_text":"#4b1f31","stripe_bg":"#fde8f0","hover_text":"#3c1827","hover_bg":"#f9d1e0","price_text":"#a92c5f","price_bg":"#fffafc","border_color":"#edb7ca"},"ocean_breeze":{"header_text":"#ecfeff","header_bg":"#0f5f78","header_font_size":"14","header_font_weight":"700","body_text":"#164e63","body_bg":"#f8fdff","body_font_size":"14","body_font_weight":"400","input_text":"#164e63","input_bg":"#f0fbff","select_text":"#164e63","select_bg":"#f0fbff","button_text":"#ecfeff","button_bg":"#0891b2","button_font_size":"13","button_font_weight":"700","button_hover_text":"#ecfeff","button_hover_bg":"#0e7490","stripe_text":"#164e63","stripe_bg":"#e0f7fa","hover_text":"#083344","hover_bg":"#bae6fd","price_text":"#0369a1","price_bg":"#f8fdff","border_color":"#a5d8e6"},"forest_merchant":{"header_text":"#f0fdf4","header_bg":"#14532d","header_font_size":"14","header_font_weight":"700","body_text":"#1f3d2a","body_bg":"#fbfefb","body_font_size":"14","body_font_weight":"400","input_text":"#1f3d2a","input_bg":"#f3fbf4","select_text":"#1f3d2a","select_bg":"#f3fbf4","button_text":"#f0fdf4","button_bg":"#15803d","button_font_size":"13","button_font_weight":"700","button_hover_text":"#f0fdf4","button_hover_bg":"#166534","stripe_text":"#1f3d2a","stripe_bg":"#e7f5ea","hover_text":"#16311f","hover_bg":"#d1fad8","price_text":"#166534","price_bg":"#fbfefb","border_color":"#b7dec0"},"rose_clay":{"header_text":"#fff8f6","header_bg":"#9a5b63","header_font_size":"14","header_font_weight":"700","body_text":"#5c3b41","body_bg":"#fffaf9","body_font_size":"14","body_font_weight":"400","input_text":"#5c3b41","input_bg":"#fff3f0","select_text":"#5c3b41","select_bg":"#fff3f0","button_text":"#fffaf7","button_bg":"#d27d6a","button_font_size":"13","button_font_weight":"700","button_hover_text":"#fffaf7","button_hover_bg":"#b86657","stripe_text":"#5c3b41","stripe_bg":"#f9ece7","hover_text":"#472e33","hover_bg":"#f3d7cf","price_text":"#b86657","price_bg":"#fffaf9","border_color":"#e6c0b8"},"lux_gold":{"header_text":"#fef3c7","header_bg":"#1f2937","header_font_size":"15","header_font_weight":"700","body_text":"#374151","body_bg":"#fffdfa","body_font_size":"14","body_font_weight":"400","input_text":"#374151","input_bg":"#fff9ed","select_text":"#374151","select_bg":"#fff9ed","button_text":"#fffaf0","button_bg":"#c08a1a","button_font_size":"13","button_font_weight":"700","button_hover_text":"#fffaf0","button_hover_bg":"#a16207","stripe_text":"#374151","stripe_bg":"#faf5e6","hover_text":"#1f2937","hover_bg":"#f6e7b7","price_text":"#a16207","price_bg":"#fffdfa","border_color":"#e6cf8b"}};
   var WOO_DESIGN_PRESET_DEFAULTS = {length_color:'#334155',length_font_size:'13',length_font_weight:'400',info_color:'#334155',info_font_size:'13',info_font_weight:'400',description_color:'#334155',description_font_size:'14',description_font_weight:'400',signature_color:'#334155',signature_font_size:'13',signature_font_weight:'400',processing_bg:'#ffffff',processing_color:'#000000',price_font_size:'16',price_font_weight:'600',price_filter_input_text:'#1f2933',price_filter_input_bg:'#ffffff',price_filter_input_font_size:'13',price_filter_input_font_weight:'400',price_filter_track:'#d7dce1',price_filter_fill:'#2271b1',price_filter_thumb:'#2271b1',price_filter_thumb_style:'circle',checkout_button_text:'#2271b1',checkout_button_bg:'#ffffff',checkout_button_font_size:'13',checkout_button_font_weight:'600',checkout_button_hover_text:'#ffffff',checkout_button_hover_bg:'#135e96',reset_button_text:'#334155',reset_button_bg:'#ffffff',reset_button_font_size:'13',reset_button_font_weight:'600',reset_button_hover_text:'#ffffff',reset_button_hover_bg:'#2271b1'};
 
+  // The texts of the editor's own lists (DataTables and the category picker): their libraries print English
+  function wooAdminTableLanguage(extra) {
+    return $.extend(
+      {
+        emptyTable: dtgsT('No data available in table'),
+        info: dtgsT('Showing _START_ to _END_ of _TOTAL_ entries'),
+        infoEmpty: dtgsT('Showing 0 to 0 of 0 entries'),
+        infoFiltered: dtgsT('(filtered from _MAX_ total entries)'),
+        lengthMenu: dtgsT('Show _MENU_ entries'),
+        loadingRecords: dtgsT('Loading...'),
+        search: dtgsT('Search:'),
+        zeroRecords: dtgsT('No matching records found'),
+        paginate: { first: dtgsT('First'), last: dtgsT('Last'), next: dtgsT('Next'), previous: dtgsT('Previous') },
+      },
+      extra || {}
+    );
+  }
+  function localizeMultipleSelect() {
+    if (!$.fn.multipleSelect || !$.fn.multipleSelect.defaults) {
+      return;
+    }
+    $.extend($.fn.multipleSelect.defaults, {
+      formatSelectAll: function () {
+        return dtgsT('[Select all]');
+      },
+      formatAllSelected: function () {
+        return dtgsT('All selected');
+      },
+      formatCountSelected: function () {
+        /* # = how many are selected, % = how many there are */
+        return dtgsT('# of % selected');
+      },
+      formatNoMatchesFound: function () {
+        return dtgsT('No matches found');
+      },
+    });
+  }
+
   function buildWooDesignPreset(preset) {
     return $.extend({}, WOO_DESIGN_PRESET_DEFAULTS, {
       length_color: preset.body_text || WOO_DESIGN_PRESET_DEFAULTS.length_color,
@@ -138,10 +176,10 @@
             ],
             order: [],
             responsive: true,
-            language: {
+            language: wooAdminTableLanguage({
               processing: '',
-              emptyTable: "There\'re no products in the WooCommerce store",
-            },
+              emptyTable: dtgsT("There're no products in the WooCommerce store"),
+            }),
             initComplete: function () {
               attachAdminProcessingLoader(_thisObj.tableSearch);
             },
@@ -205,10 +243,10 @@
             },
           ],
           order: [],
-          language: {
+          language: wooAdminTableLanguage({
             processing: '',
-            emptyTable: "There\'re no selected products",
-          },
+            emptyTable: dtgsT("There're no selected products"),
+          }),
           initComplete: function () {
             attachAdminProcessingLoader(_thisObj.tableContent);
           },
@@ -524,6 +562,7 @@
       autoInput = $('#stbAutoAddProductsWrapper input[name="woocommerce[auto_categories_list]"'),
       autoEnable = wooForm.find('input[name="woocommerce[auto_categories_enable]"]');
 
+    localizeMultipleSelect();
     autoSelect.multipleSelect({
       selectAll: true,
       onClick: function (element) {
@@ -845,7 +884,7 @@
         '</div>' +
         metaHtml +
         '</div>' +
-        '<button type="button" class="button-link-delete woo-excluded-product-remove" aria-label="Remove excluded product">&times;</button>' +
+        '<button type="button" class="button-link-delete woo-excluded-product-remove" aria-label="' + dtgsT('Remove excluded product') + '">&times;</button>' +
         '</div>'
       );
     }
@@ -877,7 +916,7 @@
         existingIds = getExcludedIds();
 
       if (!items || !items.length) {
-        excludeResults.html('<div class="woo-exclude-search-empty">No matching products found.</div>').removeClass('stHidden');
+        excludeResults.html('<div class="woo-exclude-search-empty">' + dtgsT('No matching products found.') + '</div>').removeClass('stHidden');
         return;
       }
 
@@ -912,7 +951,7 @@
           '<button type="button" class="button woo-exclude-result-add" ' +
           (disabled ? 'disabled="disabled"' : '') +
           '>' +
-          (disabled ? 'Added' : 'Exclude') +
+          (disabled ? dtgsT('Added') : dtgsT('Exclude')) +
           '</button>' +
           '</div>';
       });
@@ -1298,12 +1337,13 @@
         modal: true,
         autoOpen: false,
         dialogClass: 'stb-modal stb-modal-column',
-        title: 'Change column title',
+        title: dtgsT('Change column title'),
         close: function () {
           $dialog.dialog('close');
         },
-        buttons: {
-          Change: function (event) {
+        buttons: [{
+          text: dtgsT('Change'),
+          click: function (event) {
             var input = $.trim($dialog.find('input[type="text"]').val()),
               columnTitle = input !== '' ? input : originalName,
               checkbox = dialogCheckbox.is(':checked'),
@@ -1340,10 +1380,12 @@
 
             $dialog.dialog('close');
           },
-          Cancel: function () {
+        }, {
+          text: dtgsT('Cancel'),
+          click: function () {
             $dialog.dialog('close');
           },
-        },
+        }],
       });
 
       $dialog.dialog('open');

@@ -9,12 +9,12 @@
             {'name': 'Madison', 'color': '#26384c', 'rows': [['Mon', 'Push notices', '6'], ['Tue', 'QA round', '5'], ['Wed', 'Pricing page', '7']], 'total': '18'}
         ] %}
         {% set uses = [
-            {'icon': 'fa-clock-o', 'title': 'Timesheets', 'text': 'Each employee logs own hours in the same table.'},
-            {'icon': 'fa-check-square-o', 'title': 'Checklists', 'text': 'Personal to-do and onboarding lists for every user.'},
-            {'icon': 'fa-shopping-basket', 'title': 'Order forms', 'text': 'Customers fill in quantities, you see every order.'},
-            {'icon': 'fa-graduation-cap', 'title': 'Tests and scores', 'text': 'Students enter answers, teachers review each copy.'},
-            {'icon': 'fa-calculator', 'title': 'Budget planners', 'text': 'Members plan their own numbers in your template.'},
-            {'icon': 'fa-calendar-check-o', 'title': 'Attendance', 'text': 'A new copy every day, week, month or year.'}
+            {'icon': 'fa-clock-o', 'title': environment.translate('Timesheets'), 'text': environment.translate('Each employee logs own hours in the same table.')},
+            {'icon': 'fa-check-square-o', 'title': environment.translate('Checklists'), 'text': environment.translate('Personal to-do and onboarding lists for every user.')},
+            {'icon': 'fa-shopping-basket', 'title': environment.translate('Order forms'), 'text': environment.translate('Customers fill in quantities, you see every order.')},
+            {'icon': 'fa-graduation-cap', 'title': environment.translate('Tests and scores'), 'text': environment.translate('Students enter answers, teachers review each copy.')},
+            {'icon': 'fa-calculator', 'title': environment.translate('Budget planners'), 'text': environment.translate('Members plan their own numbers in your template.')},
+            {'icon': 'fa-calendar-check-o', 'title': environment.translate('Attendance'), 'text': environment.translate('A new copy every day, week, month or year.')}
         ] %}
 
         <div class="supXs12">
@@ -124,8 +124,8 @@
                     {% for use in uses %}
                         <div class="stb-sc-use">
                             <span class="stb-sc-use-icon"><i class="{{ use.icon }} fa fa-fw" aria-hidden="true"></i></span>
-                            <strong>{{ environment.translate(use.title) }}</strong>
-                            <span>{{ environment.translate(use.text) }}</span>
+                            <strong>{{ use.title }}</strong>
+                            <span>{{ use.text }}</span>
                         </div>
                     {% endfor %}
                 </div>

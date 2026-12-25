@@ -380,3 +380,48 @@ div.dtsFrontendExportNotice {
   line-height: 31px !important;
   padding: 0 8px 1px !important;
 }
+
+/* The icons of the plugin's own controls on the site (the WooCommerce bar, notices, loaders, tooltip cells):
+   Font Awesome 4.7 glyphs under a private font name and the marker class dtgs-icon, so the Font Awesome of a
+   theme and icons people put into cells never change (B067: a global Font Awesome changed theme icons) */
+@font-face {
+  font-family: 'Supsystic Tables Icons';
+  src: url('../../../../../app/assets/fonts/libraries/fontawesome/fontawesome-webfont.woff2?v=4.7.0') format('woff2'),
+    url('../../../../../app/assets/fonts/libraries/fontawesome/fontawesome-webfont.woff?v=4.7.0') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+.fa.dtgs-icon,
+.fa.dtgs-icon:before {
+  font-family: 'Supsystic Tables Icons' !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+}
+.fa.dtgs-icon {
+  display: inline-block;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.fa.dtgs-icon.fa-fw {
+  width: 1.28571429em;
+  text-align: center;
+}
+.fa.dtgs-icon.fa-spin {
+  animation: dtgs-icon-spin 2s infinite linear;
+}
+@keyframes dtgs-icon-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(359deg); }
+}
+.fa.dtgs-icon.fa-download:before { content: "\f019"; }
+.fa.dtgs-icon.fa-angle-down:before { content: "\f107"; }
+.fa.dtgs-icon.fa-eye:before { content: "\f06e"; }
+.fa.dtgs-icon.fa-folder-open:before { content: "\f07c"; }
+.fa.dtgs-icon.fa-filter:before { content: "\f0b0"; }
+.fa.dtgs-icon.fa-undo:before { content: "\f0e2"; }
+.fa.dtgs-icon.fa-check:before { content: "\f00c"; }
+.fa.dtgs-icon.fa-spinner:before { content: "\f110"; }
+.fa.dtgs-icon.fa-info-circle:before { content: "\f05a"; }

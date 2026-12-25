@@ -459,6 +459,14 @@
   }
 }
 @media (max-width: 600px) {
+  /* phones: the tabs wrap onto a second line instead of a scroll strip that cuts a word in half */
+  .tables-view .subsubsub.tabs-wrapper {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .tables-view .subsubsub.tabs-wrapper li a.button {
+    padding: 0 10px !important;
+  }
   .tables-view .stb-shortcode {
     flex-wrap: wrap;
   }
@@ -477,4 +485,10 @@
   .tables-view .subsubsub.tabs-wrapper * {
     transition: none !important;
   }
+}
+
+/* Right-to-left admin (fa, ar, he): the spreadsheet library has no right-to-left mode, so the grid stays left to right
+   (row numbers next to column A), as in other languages; the rest of the editor is mirrored by WordPress */
+.rtl #tableEditor {
+  direction: ltr;
 }

@@ -180,6 +180,8 @@
     {% if wooTextOverrides.next|default('') %}
         {% set languageOverride = languageOverride|merge({'next': wooTextOverrides.next}) %}
     {% endif %}
+    {# a stock English default kept in these fields shows the table's language (Core::languageOverride) #}
+    {% set languageOverride = language_override(languageOverride) %}
     {% set hasDescriptionText = table.settings.elements.descriptionText is defined and table.settings.elements.descriptionText|trim != '' %}
     {% set hasSignatureText = table.settings.elements.signatureText is defined and table.settings.elements.signatureText|trim != '' %}
     {% set isCaption = table.settings.elements.caption is defined or hasDescriptionText %}

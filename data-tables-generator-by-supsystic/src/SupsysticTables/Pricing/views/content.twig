@@ -1,15 +1,15 @@
 {% if builder.toggle and capabilities.toggle %}
-  {% set options = builder.toggleOptions|length ? builder.toggleOptions : [{'key':'monthly','label':'Monthly'},{'key':'yearly','label':'Yearly'}] %}
+  {% set options = builder.toggleOptions|length ? builder.toggleOptions : [{'key':'monthly','label':translate('Monthly')},{'key':'yearly','label':translate('Yearly')}] %}
   <div class="st-pricing-toggle st-pricing-toggle-{{ builder.toggleStyle }}" data-default="{{ builder.toggleDefault }}">
     {% if builder.toggleText %}<span class="st-pricing-toggle-label">{{ builder.toggleText }}</span>{% endif %}
     {% if builder.toggleStyle == 'select' %}
-      <select aria-label="Pricing option">
+      <select aria-label="{{ translate('Pricing option') }}">
         {% for option in options %}<option value="{{ option.key }}"{% if option.key == builder.toggleDefault %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
       </select>
     {% elseif builder.toggleStyle == 'checkbox' %}
       {% for option in options %}<label><input type="radio" name="st-pricing-option-{{ table.id }}" value="{{ option.key }}"{% if option.key == builder.toggleDefault %} checked{% endif %}> {{ option.label }}</label>{% endfor %}
     {% else %}
-      <div class="st-pricing-toggle-buttons" role="group" aria-label="Pricing option">
+      <div class="st-pricing-toggle-buttons" role="group" aria-label="{{ translate('Pricing option') }}">
       {% for option in options %}<button type="button" data-period="{{ option.key }}" class="{% if option.key == builder.toggleDefault %}is-active{% endif %}" aria-pressed="{% if option.key == builder.toggleDefault %}true{% else %}false{% endif %}">{{ option.label }}</button>{% endfor %}
       </div>
     {% endif %}

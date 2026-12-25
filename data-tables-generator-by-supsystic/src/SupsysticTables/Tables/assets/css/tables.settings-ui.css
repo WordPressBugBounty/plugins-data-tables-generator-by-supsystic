@@ -1316,6 +1316,11 @@
   :is(#row-tab-settings, #row-tab-woocommerce) .stb-settings-nav {
     position: static;
   }
+  /* phones: the section tabs wrap instead of a scroll strip that cuts a word in half */
+  :is(#row-tab-settings, #row-tab-woocommerce) .stb-settings-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   :is(#row-tab-settings, #row-tab-woocommerce) *,
@@ -1324,4 +1329,13 @@
     animation: none !important;
     transition: none !important;
   }
+}
+/* Long translations (bg, fi, hu…): the design buttons wrap instead of running off the panel on phones */
+.supsystic-plugin .tables-view :is(#row-tab-settings, #row-tab-woocommerce) .stb-design-actions {
+  flex-wrap: wrap;
+}
+.supsystic-plugin .tables-view :is(#row-tab-settings, #row-tab-woocommerce) .stb-design-actions .button {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
 }

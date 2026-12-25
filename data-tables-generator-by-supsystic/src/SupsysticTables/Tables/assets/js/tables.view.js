@@ -374,7 +374,7 @@ var g_stbCopyPasteColsCount = [];
 
         for (var i = 0; i < g_stbFixedColumnsWidth.length; i++) {
           if (g_stbFixedColumnsWidth[i]) {
-            fixedColumnWidthData += '<span>column ' + (i + 1) + ': ' + g_stbFixedColumnsWidth[i] + '</span></span><br />';
+            fixedColumnWidthData += '<span>' + dtgsTf('column %1$s: %2$s', i + 1, g_stbFixedColumnsWidth[i]) + '</span></span><br />';
           }
         }
         if (!fixedColumnWidthData) {
@@ -392,7 +392,7 @@ var g_stbCopyPasteColsCount = [];
         $this.find('input[name="columnWidth"]').val('');
       },
       buttons: {
-        Apply: function () {
+        [dtgsT('Apply')]: function () {
           var $this = $(this),
             editor = window.editor,
             selection = editor.getSelectedRange()[0],
@@ -409,13 +409,13 @@ var g_stbCopyPasteColsCount = [];
           }
           $(this).dialog('close');
         },
-        'Clear Fixed Width': function () {
-          if (confirm('Are you sure you want to clear wixed width for all columns?')) {
+        [dtgsT('Clear Fixed Width')]: function () {
+          if (confirm(dtgsT('Are you sure you want to clear wixed width for all columns?'))) {
             g_stbFixedColumnsWidth = [];
             $(this).dialog('close');
           }
         },
-        Cancel: function () {
+        [dtgsT('Cancel')]: function () {
           $(this).dialog('close');
         },
       },
@@ -433,12 +433,12 @@ var g_stbCopyPasteColsCount = [];
 
         for (i = 0; i < g_stbMultipleColumnsSorting.length; i++) {
           if (g_stbMultipleColumnsSorting[i]) {
-            columnsSortOrder += '<span>column ' + (g_stbMultipleColumnsSorting[i][0] + 1) + ': ' + g_stbMultipleColumnsSorting[i][1] + '</span><br />';
+            columnsSortOrder += '<span>' + dtgsTf('column %1$s: %2$s', g_stbMultipleColumnsSorting[i][0] + 1, g_stbMultipleColumnsSorting[i][1]) + '</span><br />';
           }
         }
         for (i = 0; i < g_stbDisableColumnsSorting.length; i++) {
           if (g_stbDisableColumnsSorting[i]) {
-            disableSortOrder += '<span>column ' + (g_stbDisableColumnsSorting[i] + 1) + ': disable</span><br />';
+            disableSortOrder += '<span>' + dtgsTf('column %s: disable', g_stbDisableColumnsSorting[i] + 1) + '</span><br />';
           }
         }
         if (!columnsSortOrder) {
@@ -455,7 +455,7 @@ var g_stbCopyPasteColsCount = [];
         $this.find('#disableSortOrderData').html(disableSortOrder);
       },
       buttons: {
-        Apply: function () {
+        [dtgsT('Apply')]: function () {
           var $this = $(this),
             editor = window.editor,
             selection = editor.getSelectedRange()[0],
@@ -481,19 +481,19 @@ var g_stbCopyPasteColsCount = [];
 
           $(this).dialog('close');
         },
-        'Clear Multiple Sorting': function () {
-          if (confirm('Are you sure you want to clear multiple sorting for all columns?')) {
+        [dtgsT('Clear Multiple Sorting')]: function () {
+          if (confirm(dtgsT('Are you sure you want to clear multiple sorting for all columns?'))) {
             g_stbMultipleColumnsSorting = [];
             $(this).dialog('close');
           }
         },
-        'Clear Disable Sorting': function () {
-          if (confirm('Are you sure you want to clear disable sorting for all columns?')) {
+        [dtgsT('Clear Disable Sorting')]: function () {
+          if (confirm(dtgsT('Are you sure you want to clear disable sorting for all columns?'))) {
             g_stbDisableColumnsSorting = [];
             $(this).dialog('close');
           }
         },
-        Cancel: function () {
+        [dtgsT('Cancel')]: function () {
           $(this).dialog('close');
         },
       },
@@ -508,7 +508,7 @@ var g_stbCopyPasteColsCount = [];
         $('.preicon_img .spinner').css('backgroundColor', color);
       },
       buttons: {
-        Cancel: function () {
+        [dtgsT('Cancel')]: function () {
           $(this).dialog('close');
         },
       },
@@ -524,10 +524,10 @@ var g_stbCopyPasteColsCount = [];
         dialog.find('.input-group').show();
         dialog.find('input').val($.trim($('#stbTableTitleLabel').text()) + '_Clone');
         dialog.next().find('button:first-of-type').removeAttr('disabled');
-        dialog.next().find('button:first-of-type').html('Clone').show();
+        dialog.next().find('button:first-of-type').html(dtgsT('Clone')).show();
       },
       buttons: {
-        Clone: function (e) {
+        [dtgsT('Clone')]: function (e) {
           var $dialog = $(this),
             $button = $(e.target).closest('button');
 
@@ -540,7 +540,7 @@ var g_stbCopyPasteColsCount = [];
             })
             .done(function (response) {
               if (response.success) {
-                var html = '<a href="' + app.replaceParameterByName(window.location.href, 'id', response.id) + '" class="ui-button" style="text-decoration: none !important;">Open cloned table</a><div style="float: right; margin-top: 5px;">Done!</div>';
+                var html = '<a href="' + app.replaceParameterByName(window.location.href, 'id', response.id) + '" class="ui-button" style="text-decoration: none !important;">' + dtgsT('Open cloned table') + '</a><div style="float: right; margin-top: 5px;">' + dtgsT('Done!') + '</div>';
 
                 $button.hide();
                 $dialog.find('.input-group').hide();
@@ -548,11 +548,11 @@ var g_stbCopyPasteColsCount = [];
               }
             })
             .fail(function (message) {
-              $button.removeAttr('disabled').html('Clone');
+              $button.removeAttr('disabled').html(dtgsT('Clone'));
               alert(message);
             });
         },
-        Cancel: function () {
+        [dtgsT('Cancel')]: function () {
           $(this).dialog('close');
         },
       },
@@ -578,7 +578,7 @@ var g_stbCopyPasteColsCount = [];
         $this.find('[type="checkbox"]').prop('checked', false).iCheck('update');
       },
       buttons: {
-        'Add Button': function (e) {
+        [dtgsT('Add Button')]: function (e) {
           var editor = app.Editor.Hot,
             range = editor.getSelectedRangeLast();
 
@@ -619,7 +619,7 @@ var g_stbCopyPasteColsCount = [];
             window.open('https://supsystic.com/plugins/contact-form-plugin/', '_blank');
           }
         },
-        Cancel: function () {
+        [dtgsT('Cancel')]: function () {
           $(this).dialog('close');
         },
       },
@@ -669,7 +669,7 @@ var g_stbCopyPasteColsCount = [];
     $('#buttonDelete').on('click', function () {
       var $button = $(this);
 
-      if (!confirm('Are you sure you want to delete the this table?')) {
+      if (!confirm(dtgsT('Are you sure you want to delete the this table?'))) {
         return;
       }
       app.createSpinner($button);
@@ -679,14 +679,14 @@ var g_stbCopyPasteColsCount = [];
           window.location.href = $('#menuItem_tables').attr('href');
         })
         .fail(function (error) {
-          alert('Failed to delete table: ' + error);
+          alert(dtgsTf('Failed to delete table: %s', error));
         })
         .always(function () {
           app.deleteSpinner($button);
         });
     });
     $('#buttonClearData').on('click', function () {
-      if (!confirm('Are you sure you want to clear all data in this table?')) {
+      if (!confirm(dtgsT('Are you sure you want to clear all data in this table?'))) {
         return;
       }
       editor.clear();
@@ -758,7 +758,7 @@ var g_stbCopyPasteColsCount = [];
           });
         },
         buttons: {
-          Close: function () {
+          [dtgsT('Close')]: function () {
             $(this).dialog('close');
           },
         },
@@ -812,7 +812,7 @@ var g_stbCopyPasteColsCount = [];
             .attr('title', cellMaxWidthSettings.attr('data-close-tooltip') || '');
         },
         buttons: {
-          Close: function () {
+          [dtgsT('Close')]: function () {
             $(this).dialog('close');
           },
         },
@@ -1337,7 +1337,7 @@ var g_stbCopyPasteColsCount = [];
         modal: true,
         dialogClass: $this.data('dclass') || '',
         buttons: {
-          Close: function () {
+          [dtgsT('Close')]: function () {
             $(this).dialog('close');
           },
         },

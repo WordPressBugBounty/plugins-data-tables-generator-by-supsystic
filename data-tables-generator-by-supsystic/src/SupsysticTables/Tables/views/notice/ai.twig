@@ -33,17 +33,17 @@
             <!-- Badge -->
             <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(74,232,234,0.12); border: 1px solid rgba(74,232,234,0.3); border-radius: 20px; padding: 4px 12px; margin-bottom: 14px;">
                 <span style="width: 7px; height: 7px; border-radius: 50%; background: #4ae8ea; display: inline-block; box-shadow: 0 0 6px #4ae8ea;"></span>
-                <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #4ae8ea; text-transform: uppercase; font-family: monospace;">NEW &mdash; MCP Integration</span>
+                <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #4ae8ea; text-transform: uppercase; font-family: monospace;">{{ translate('NEW — MCP Integration') }}</span>
             </div>
 
             <!-- Heading -->
             <h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 700; color: #ffffff; line-height: 1.3;">
-                ⚡ Data Tables now speak <span style="color: #4ae8ea;">AI</span>
+                ⚡ {# translators: %s: the word "AI", highlighted #}{{ translate('Data Tables now speak %s')|format('<span style="color: #4ae8ea;">AI</span>')|raw }}
             </h3>
 
             <!-- Description -->
             <p style="margin: 0 0 20px; font-size: 14px; color: #ffffff; max-width: 740px; line-height: 1.6;">
-                Connect <strong style="color: #4ae8ea;">Claude, Cursor, or any MCP-compatible</strong> AI agent to your WordPress tables via Model Context Protocol. Read, analyze, export, import, create, edit &mdash; in plain language. 🚀
+                {# translators: %1$s and %2$s: opening and closing bold tags #}{{ translate('Connect %1$sClaude, ChatGPT or any MCP-compatible%2$s AI agent to your WordPress tables via Model Context Protocol. Read, analyze, export, import, create, edit — in plain language.')|format('<strong style="color: #4ae8ea;">', '</strong>')|raw }} 🚀
             </p>
 
             <!-- Buttons -->
@@ -69,7 +69,7 @@
                         gap: 6px;
                     "
                 >
-                    ✦ Learn More
+                    ✦ {{ translate('Learn More') }}
                 </a>
 
                 <button
@@ -86,7 +86,7 @@
                         cursor: pointer;
                     "
                 >
-                    🕐 Maybe Tomorrow
+                    🕐 {{ translate('Maybe Tomorrow') }}
                 </button>
 
                 <button
@@ -103,7 +103,7 @@
                         border-radius: 6px;
                     "
                 >
-                    Not Interested
+                    {{ translate('Not Interested') }}
                 </button>
             </div>
 

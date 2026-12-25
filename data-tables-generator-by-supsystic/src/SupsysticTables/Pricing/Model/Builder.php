@@ -79,7 +79,7 @@ class SupsysticTables_Pricing_Model_Builder extends SupsysticTables_Core_BaseMod
     $html = isset($data['html']) ? (string) $data['html'] : '';
     $css = isset($data['css']) ? (string) $data['css'] : '';
     if (strlen($html) > 1000000 || strlen($css) > 200000) {
-      throw new InvalidArgumentException('Pricing table is too large.');
+      throw new InvalidArgumentException(__('Pricing table is too large.', 'data-tables-generator-by-supsystic'));
     }
     $allowed = wp_kses_allowed_html('post');
     foreach (['div', 'section', 'article', 'header', 'footer', 'span', 'p', 'h2', 'h3', 'h4', 'ul', 'li', 'strong', 'small', 'del', 'a', 'button', 'img', 'i', 'video', 'source', 'iframe'] as $tag) {

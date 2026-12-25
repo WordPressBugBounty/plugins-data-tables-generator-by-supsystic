@@ -5,14 +5,14 @@ var g_stbCellBgColorTimeoutSet = false,
 (function ($, app, undefined) {
   var svlFormatsClass = 'formatedCell',
     formatClasses = {
-      hiddenCell: ['Hidden', 'hiddenCell'],
-      invisibleCell: ['Invisible', 'invisibleCell'],
-      unescapeHTML: ['UnescapeHTML', 'unescapeHtml'],
-      editable: ['Editable', 'editableField'],
-      selectable: ['Selectable', 'selectableField'],
-      datefield: ['Date', 'datepickerField'],
-      collapsibleCell: ['Collapsible', 'collapsibleCell'],
-      tooltipCell: ['Tooltip', 'tooltipCell'],
+      hiddenCell: [dtgsT('Hidden'), 'hiddenCell'],
+      invisibleCell: [dtgsT('Invisible'), 'invisibleCell'],
+      unescapeHTML: [dtgsT('UnescapeHTML'), 'unescapeHtml'],
+      editable: [dtgsT('Editable'), 'editableField'],
+      selectable: [dtgsT('Selectable'), 'selectableField'],
+      datefield: [dtgsT('Date'), 'datepickerField'],
+      collapsibleCell: [dtgsT('Collapsible'), 'collapsibleCell'],
+      tooltipCell: [dtgsT('Tooltip'), 'tooltipCell'],
     };
 
   // Toolbar methods
@@ -221,7 +221,7 @@ var g_stbCellBgColorTimeoutSet = false,
         selection = editor.getSelectedRange()[0];
 
       if (!selection) {
-        alert('You must select a cell to insert link.');
+        alert(dtgsT('You must select a cell to insert link.'));
       } else {
         var cellText = editor.getDataAtCell(selection.highlight.row, selection.highlight.col) || '',
           selectedText = toolbar.getSelectedText(document.getElementsByClassName('handsontableInput')[0]);
@@ -245,8 +245,9 @@ var g_stbCellBgColorTimeoutSet = false,
             $this.find('.url, .link-text').val('');
             $this.find('.link-target').iCheck('uncheck');
           },
-          buttons: {
-            Insert: function (e) {
+          buttons: [{
+            text: dtgsT('Insert'),
+            click: function (e) {
               var $this = $(this),
                 target = $this.find('.link-target').is(':checked') ? '_blank' : '_self',
                 url = $this.find('.url').val(),
@@ -260,10 +261,12 @@ var g_stbCellBgColorTimeoutSet = false,
               editor.setDataAtCell(selection.highlight.row, selection.highlight.col, insertToField);
               $this.dialog('close');
             },
-            Cancel: function (e) {
+          }, {
+            text: dtgsT('Cancel'),
+            click: function (e) {
               $(this).dialog('close');
             },
-          },
+          }],
         });
       }
     },
@@ -275,7 +278,7 @@ var g_stbCellBgColorTimeoutSet = false,
         url;
 
       if (event.ctrlKey) {
-        url = prompt('Enter URL of image file:', 'http://');
+        url = prompt(dtgsT('Enter URL of image file:'), 'http://');
 
         if (null === url) {
           return;
@@ -376,7 +379,7 @@ var g_stbCellBgColorTimeoutSet = false,
         this.replaceClass('hiddenCell', ['hiddenCell', 'invisibleCell']);
         this.getEditor().render();
       } else {
-        alert('You must select the whole row or whole column of table.');
+        alert(dtgsT('You must select the whole row or whole column of table.'));
       }
     },
     removeHiddenCell: function () {
@@ -388,7 +391,7 @@ var g_stbCellBgColorTimeoutSet = false,
         this.replaceClass('invisibleCell', ['invisibleCell', 'hiddenCell']);
         this.getEditor().render();
       } else {
-        alert('You must select the whole row or whole column of table.');
+        alert(dtgsT('You must select the whole row or whole column of table.'));
       }
     },
     removeInvisibleCell: function () {
@@ -413,21 +416,21 @@ var g_stbCellBgColorTimeoutSet = false,
       if (app.Editor.Hot.getSelectedRange()) {
         g_stbColumnWidthDialog.dialog('open');
       } else {
-        alert('You must select at least one cell in column.');
+        alert(dtgsT('You must select at least one cell in column.'));
       }
     },
     setMultipleColumnsSorting: function () {
       if (app.Editor.Hot.getSelectedRange()) {
         g_stbMultipleColumnsSortingDialog.dialog('open');
       } else {
-        alert('You must select at least one cell in column.');
+        alert(dtgsT('You must select at least one cell in column.'));
       }
     },
     addContactFormBtn: function () {
       if (app.Editor.Hot.getSelectedRange()) {
         g_stbAddContactFormBtnDialog.dialog('open');
       } else {
-        alert('You must select at least one cell in column.');
+        alert(dtgsT('You must select at least one cell in column.'));
       }
     },
   };

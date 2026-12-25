@@ -506,7 +506,7 @@ class SupsysticTables_Woocommerce_Model_Wootables extends SupsysticTables_Core_B
             if ($average = $_product->get_average_rating()) {
               $reviews = $export
                 ? $average
-                : '<div class="star-rating" title="' . esc_attr(sprintf(__('Rated %s out of 5', 'woocommerce'), $average)) . '"><span style="width:' . esc_attr(($average / 5) * 100) . '%"><strong itemprop="ratingValue" class="rating">' . esc_html($average) . '</strong> ' . esc_html__('out of 5', 'woocommerce') . '</span></div>';
+                : '<div class="star-rating" title="' . esc_attr(sprintf(/* translators: %s: average rating of a product */ __('Rated %s out of 5', 'data-tables-generator-by-supsystic'), $average)) . '"><span style="width:' . esc_attr(($average / 5) * 100) . '%"><strong itemprop="ratingValue" class="rating">' . esc_html($average) . '</strong> ' . esc_html__('out of 5', 'data-tables-generator-by-supsystic') . '</span></div>';
             }
             $data['reviews'] = $reviews;
             break;
@@ -587,7 +587,7 @@ class SupsysticTables_Woocommerce_Model_Wootables extends SupsysticTables_Core_B
               $quantityHtml = woocommerce_quantity_input([], $_product, false);
               $addToCartUrl = do_shortcode('[add_to_cart_url id="' . $id . '"]');
               $translationSettings = !empty($settings['woocommerce']['translations']) && is_array($settings['woocommerce']['translations']) ? $settings['woocommerce']['translations'] : [];
-              $addToCartLabel = !empty($translationSettings['add_to_cart']) ? $translationSettings['add_to_cart'] : esc_html__('Add to cart', 'supsystic-tables');
+              $addToCartLabel = !empty($translationSettings['add_to_cart']) && trim((string) $translationSettings['add_to_cart']) !== 'Add to cart' ? $translationSettings['add_to_cart'] : esc_html__('Add to cart', 'data-tables-generator-by-supsystic');
 
               $addButtonHtml =
                 '<div class="stAddToCartButWrapp"><button href="' .
@@ -602,8 +602,8 @@ class SupsysticTables_Woocommerce_Model_Wootables extends SupsysticTables_Core_B
                 esc_html($addToCartLabel) .
                 '</button><a href="' .
                 esc_url($cartUrl) .
-                '" class="added_to_cart wc-forward stHidden" title="View cart">' .
-                esc_html__('View cart', 'supsystic-tables') .
+                '" class="added_to_cart wc-forward stHidden" title="' . esc_attr__('View cart', 'data-tables-generator-by-supsystic') . '">' .
+                esc_html__('View cart', 'data-tables-generator-by-supsystic') .
                 '</a></div>';
               $addToCartHtml = $variablesHtml . '<div class="stAddToCartWrapper woocommerce">' . $quantityHtml . $addButtonHtml . ($multyAddToCart ? '<input type="checkbox" class="stAddMulty" value="' . esc_attr($id) . '" data-quantity="1">' : '') . '</div>' . $varPricesHtml;
             }

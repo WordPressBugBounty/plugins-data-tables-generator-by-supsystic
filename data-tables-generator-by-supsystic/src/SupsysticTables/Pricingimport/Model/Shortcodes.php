@@ -86,7 +86,7 @@ class SupsysticTables_Pricingimport_Model_Shortcodes extends SupsysticTables_Cor
       $this->addPlace($places, 'option:' . $option, [
         'title' => $this->environment->translate('Widgets'),
         'type' => $this->environment->translate('Widget'),
-        'where' => $option === 'widget_block' ? 'Block widgets' : 'Text widgets',
+        'where' => $option === 'widget_block' ? $this->environment->translate('Block widgets') : $this->environment->translate('Text widgets'),
         'edit' => admin_url('widgets.php'),
         'view' => '',
         'status' => '',

@@ -47,7 +47,7 @@
       demo.find('.dtgs-demo-donut').css('background', count ? 'conic-gradient(var(--demo-accent) 0 ' + active + '%, #a78bfa ' + active + '% ' + (active + review) + '%, #cbd5e1 ' + (active + review) + '% 100%)' : 'var(--demo-line)').find('strong').text(count);
       var legend = demo.find('.dtgs-demo-legend').empty();
       Object.keys(statuses).forEach(function (status, i) { $('<span><i></i><b></b><small></small></span>').find('i').css('background', ['var(--demo-accent)', '#a78bfa', '#cbd5e1'][i]).end().find('b').text(status).end().find('small').text(statuses[status]).end().appendTo(legend); });
-      demo.find('.dtgs-demo-bars').attr('aria-label', 'Revenue: ' + Object.keys(totals).map(function (team) { return team + ' ' + money(totals[team]); }).join(', '));
+      demo.find('.dtgs-demo-bars').attr('aria-label', dtgsTf('Revenue: %s', Object.keys(totals).map(function (team) { return team + ' ' + money(totals[team]); }).join(', ')));
       demo.find('.dtgs-demo-donut').attr('aria-label', Object.keys(statuses).map(function (status) { return status + ': ' + statuses[status]; }).join(', '));
     }
     function render() {
@@ -55,19 +55,19 @@
       page = Math.min(page, pages - 1);
       var start = length < 0 ? 0 : page * length, visible = length < 0 ? items : items.slice(start, start + length), body = demo.find('tbody').empty();
       visible.forEach(function (row) {
-        var html = '<tr><td><label class="dtgs-demo-name"><input type="text" data-demo-edit="name" data-row-id="' + row.id + '" value="' + escape(row.name) + '" aria-label="Edit project ' + escape(row.name) + '" /><i class="fa fa-pencil" aria-hidden="true"></i></label></td><td>' + escape(row.team) + '</td><td><select class="dtgs-demo-status" data-demo-edit="status" data-row-id="' + row.id + '" aria-label="Edit status of ' + escape(row.name) + '">';
+        var html = '<tr><td><label class="dtgs-demo-name"><input type="text" data-demo-edit="name" data-row-id="' + row.id + '" value="' + escape(row.name) + '" aria-label="' + escape(dtgsTf('Edit project %s', row.name)) + '" /><i class="fa fa-pencil" aria-hidden="true"></i></label></td><td>' + escape(row.team) + '</td><td><select class="dtgs-demo-status" data-demo-edit="status" data-row-id="' + row.id + '" aria-label="' + escape(dtgsTf('Edit status of %s', row.name)) + '">';
         ['Active', 'Review', 'Planned'].forEach(function (status) { html += '<option' + (row.status === status ? ' selected' : '') + '>' + status + '</option>'; });
         html += '</select></td><td class="dtgs-demo-revenue">' + money(row.revenue) + '</td><td><span class="dtgs-demo-growth' + (row.growth < 0 ? ' is-down' : '') + '">' + (row.growth > 0 ? '+' : '') + row.growth.toFixed(1) + '%</span></td><td><time datetime="' + row.date + '">' + new Date(row.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: '2-digit' }) + '</time><i class="fa fa-calendar-o dtgs-demo-date-icon" aria-hidden="true"></i></td></tr>';
         body.append(html);
       });
-      if (!items.length) body.append('<tr><td colspan="6" class="dtgs-demo-empty">No matching projects. Try another search.</td></tr>');
+      if (!items.length) body.append('<tr><td colspan="6" class="dtgs-demo-empty">' + escape(dtgsT('No matching projects. Try another search.')) + '</td></tr>');
       demo.find('[data-demo-column]').attr('aria-sort', 'none').filter('[data-demo-column="' + sort + '"]').attr('aria-sort', direction === 1 ? 'ascending' : 'descending');
       demo.find('[data-demo-total]').text(money(items.reduce(function (sum, row) { return sum + row.revenue; }, 0)));
-      demo.find('[data-demo-info]').text(items.length ? (start + 1) + '–' + (start + visible.length) + ' of ' + items.length + (items.length === 1 ? ' project' : ' projects') : '0 projects');
+      demo.find('[data-demo-info]').text(items.length ? dtgsTn('%2$s–%3$s of %1$s project', '%2$s–%3$s of %1$s projects', items.length, start + 1, start + visible.length) : dtgsTn('%d project', '%d projects', 0));
       var nav = demo.find('[data-demo-pages]').empty();
-      $('<button type="button" data-demo-page="prev" aria-label="Previous demo page">‹</button>').prop('disabled', page === 0).appendTo(nav);
-      for (var i = 0; i < pages; i++) $('<button type="button">').attr({ 'data-demo-page': i, 'aria-label': 'Demo page ' + (i + 1), 'aria-current': i === page ? 'page' : null }).text(i + 1).appendTo(nav);
-      $('<button type="button" data-demo-page="next" aria-label="Next demo page">›</button>').prop('disabled', page === pages - 1).appendTo(nav);
+      $('<button type="button" data-demo-page="prev">‹</button>').attr('aria-label', dtgsT('Previous demo page')).prop('disabled', page === 0).appendTo(nav);
+      for (var i = 0; i < pages; i++) $('<button type="button">').attr({ 'data-demo-page': i, 'aria-label': dtgsTf('Demo page %s', i + 1), 'aria-current': i === page ? 'page' : null }).text(i + 1).appendTo(nav);
+      $('<button type="button" data-demo-page="next">›</button>').attr('aria-label', dtgsT('Next demo page')).prop('disabled', page === pages - 1).appendTo(nav);
       charts(items);
     }
     demo.on('input change', '[data-demo-filter]', function () { page = 0; render(); });
@@ -76,24 +76,24 @@
     demo.on('click', '[data-demo-page]', function () { var target = $(this).data('demo-page'); page = target === 'next' ? page + 1 : target === 'prev' ? page - 1 : Number(target); render(); });
     demo.on('change', '[data-demo-edit]', function () {
       var field = $(this), row = rows.filter(function (item) { return item.id === Number(field.data('row-id')); })[0];
-      if (row) { row[field.data('demo-edit')] = $.trim(field.val()) || row[field.data('demo-edit')]; render(); notice('Sample updated. Filters, totals and charts use the same data.'); }
+      if (row) { row[field.data('demo-edit')] = $.trim(field.val()) || row[field.data('demo-edit')]; render(); notice(dtgsT('Sample updated. Filters, totals and charts use the same data.')); }
     });
     demo.on('keydown', '[data-demo-edit="name"]', function (event) { if (event.key === 'Enter') { event.preventDefault(); $(this).trigger('change'); } });
     demo.on('click', '[data-demo-palette]', function () { demo.attr('data-demo-theme', $(this).data('demo-palette')); demo.find('[data-demo-palette]').attr('aria-pressed', 'false'); $(this).attr('aria-pressed', 'true'); });
     demo.on('click', '[data-demo-action]', function () {
       var action = $(this).data('demo-action');
-      if (action === 'reset') { seed(); page = 0; sort = 'revenue'; direction = -1; demo.find('[data-demo-filter]').val(''); demo.find('[data-demo-length]').val('5'); render(); notice('Preview reset.'); }
-      else if (action === 'import') { seed(); page = 0; demo.find('[data-demo-filter]').val(''); render(); notice('Sample imported: 8 projects. PRO supports CSV, Excel, JSON, Google Sheets and SQL sources.'); }
-      else if (action === 'add') { rows.push({ id: Date.now(), name: 'New project', team: 'Product', status: 'Planned', revenue: 3000, growth: 0, date: '2026-11-03' }); page = 0; sort = 'date'; direction = -1; demo.find('[data-demo-filter]').val(''); render(); notice('Sample row added. Edit its name or status directly in the table.'); }
+      if (action === 'reset') { seed(); page = 0; sort = 'revenue'; direction = -1; demo.find('[data-demo-filter]').val(''); demo.find('[data-demo-length]').val('5'); render(); notice(dtgsT('Preview reset.')); }
+      else if (action === 'import') { seed(); page = 0; demo.find('[data-demo-filter]').val(''); render(); notice(dtgsT('Sample imported: 8 projects. PRO supports CSV, Excel, JSON, Google Sheets and SQL sources.')); }
+      else if (action === 'add') { rows.push({ id: Date.now(), name: 'New project', team: 'Product', status: 'Planned', revenue: 3000, growth: 0, date: '2026-11-03' }); page = 0; sort = 'date'; direction = -1; demo.find('[data-demo-filter]').val(''); render(); notice(dtgsT('Sample row added. Edit its name or status directly in the table.')); }
     });
     demo.on('click', '[data-demo-export]', function () {
       var format = $(this).data('demo-export');
       demo.find('.dtgs-demo-export').prop('open', false);
-      if (format !== 'CSV') { notice(format + ' export is available in the full table. Try CSV here to download this sample.'); return; }
+      if (format !== 'CSV') { notice(dtgsTf('%s export is available in the full table. Try CSV here to download this sample.', format)); return; }
       var csv = [keys].concat(filteredRows().map(function (row) { return keys.map(function (key) { return row[key]; }); })).map(function (row) { return row.map(function (value) { if (typeof value === 'string' && /^[=+@\-\t\r]/.test(value)) value = "'" + value; return '"' + String(value).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
       var url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' })), link = document.createElement('a');
       link.href = url; link.download = 'classic-table-preview.csv'; link.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      notice('CSV sample exported with the current filters and sorting.');
+      notice(dtgsT('CSV sample exported with the current filters and sorting.'));
     });
     seed(); render();
   });

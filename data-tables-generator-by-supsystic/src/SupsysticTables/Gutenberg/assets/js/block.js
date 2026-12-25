@@ -22,21 +22,21 @@
   var data = window.SupsysticTablesBlockData || {};
   var tables = data.tables || [];
   var options = tables.length
-    ? [{ label: __('— Select a table —', 'supsystic_tables'), value: '' }].concat(tables)
-    : [{ label: __('No tables yet', 'supsystic_tables'), value: '' }];
+    ? [{ label: __('— Select a table —', 'data-tables-generator-by-supsystic'), value: '' }].concat(tables)
+    : [{ label: __('No tables yet', 'data-tables-generator-by-supsystic'), value: '' }];
   var previews = {};
   // The Supsystic icon and the Edit / Create links, like CES (plugins/.claude/fix/shared/builder-blocks-branding.md)
   // draggable=false + pointer-events:none (B073): otherwise dragging the block from the inserter drags the picture itself
   // and Gutenberg inserts a core/image with the logo instead of the block
   var icon = data.icon ? el('img', { src: data.icon, alt: '', width: 24, height: 24, draggable: false, style: { width: 24, height: 24, pointerEvents: 'none' } }) : 'editor-table';
   var EDIT_TEXT = {
-    woo_product_table: __('Edit this WooCommerce product table in Data Tables', 'supsystic_tables'),
-    pricing_table: __('Edit this pricing table in Data Tables', 'supsystic_tables'),
+    woo_product_table: __('Edit this WooCommerce product table in Data Tables', 'data-tables-generator-by-supsystic'),
+    pricing_table: __('Edit this pricing table in Data Tables', 'data-tables-generator-by-supsystic'),
   };
   var CREATE = [
-    ['#add', __('Create a table in Data Tables', 'supsystic_tables')],
-    ['#add-woo', __('Create a WooCommerce product table in Data Tables', 'supsystic_tables')],
-    ['#add-pricing', __('Create a pricing table in Data Tables', 'supsystic_tables')],
+    ['#add', __('Create a table in Data Tables', 'data-tables-generator-by-supsystic')],
+    ['#add-woo', __('Create a WooCommerce product table in Data Tables', 'data-tables-generator-by-supsystic')],
+    ['#add-pricing', __('Create a pricing table in Data Tables', 'data-tables-generator-by-supsystic')],
   ];
 
   function tableType(id) {
@@ -49,7 +49,7 @@
     }
     var items = [];
     if (id && data.editUrl) {
-      items.push(el(components.ExternalLink, { key: 'edit', href: data.editUrl + encodeURIComponent(id) }, EDIT_TEXT[tableType(id)] || __('Edit this table in Data Tables', 'supsystic_tables')));
+      items.push(el(components.ExternalLink, { key: 'edit', href: data.editUrl + encodeURIComponent(id) }, EDIT_TEXT[tableType(id)] || __('Edit this table in Data Tables', 'data-tables-generator-by-supsystic')));
     }
     if (data.createUrl) {
       CREATE.forEach(function (c) {
@@ -240,8 +240,8 @@
           {},
           el(
             components.PanelBody,
-            { title: __('Table', 'supsystic_tables'), initialOpen: true },
-            select(__('Select table', 'supsystic_tables')),
+            { title: __('Table', 'data-tables-generator-by-supsystic'), initialOpen: true },
+            select(__('Select table', 'data-tables-generator-by-supsystic')),
             links(id)
           )
         )
@@ -254,8 +254,8 @@
         inspector,
         el(
           components.Placeholder,
-          { icon: icon, label: __('Data Tables', 'supsystic_tables'), instructions: instructions },
-          withSelect ? select(__('Select table', 'supsystic_tables')) : null,
+          { icon: icon, label: __('Data Tables', 'data-tables-generator-by-supsystic'), instructions: instructions },
+          withSelect ? select(__('Select table', 'data-tables-generator-by-supsystic')) : null,
           // Nothing picked yet: the Create links right in the placeholder
           id ? null : links('')
         )
@@ -265,16 +265,16 @@
     if (!id) {
       return placeholder(
         tables.length
-          ? __('Pick a table to show it here as on the page.', 'supsystic_tables')
-          : __('No tables yet. Create one in Data Tables, then pick it here.', 'supsystic_tables'),
+          ? __('Pick a table to show it here as on the page.', 'data-tables-generator-by-supsystic')
+          : __('No tables yet. Create one in Data Tables, then pick it here.', 'data-tables-generator-by-supsystic'),
         tables.length > 0
       );
     }
     if (canvas === false) {
-      return placeholder(__('Selected: ', 'supsystic_tables') + tableLabel(id) + '. ' + __('It appears on the published page.', 'supsystic_tables'), true);
+      return placeholder(__('Selected: ', 'data-tables-generator-by-supsystic') + tableLabel(id) + '. ' + __('It appears on the published page.', 'data-tables-generator-by-supsystic'), true);
     }
     if (view.status === 'error') {
-      return placeholder(__('The preview of this table could not be loaded. It still appears on the published page.', 'supsystic_tables'), true);
+      return placeholder(__('The preview of this table could not be loaded. It still appears on the published page.', 'data-tables-generator-by-supsystic'), true);
     }
     if (view.status !== 'ready') {
       return el('div', blockProps, inspector, el(components.Spinner, {}));
@@ -297,11 +297,11 @@
 
   blocks.registerBlockType('supsystic-tables/data-table', {
     // In the shared "Supsystic" category, so the title has no "by Supsystic" (plugins/.claude/fix/shared/gutenberg-supsystic-category.md)
-    title: __('Data Tables', 'supsystic_tables'),
-    description: __('Insert one of your tables: a data table, a WooCommerce product table or a pricing table, shown here as on the page.', 'supsystic_tables'),
+    title: __('Data Tables', 'data-tables-generator-by-supsystic'),
+    description: __('Insert one of your tables: a data table, a WooCommerce product table or a pricing table, shown here as on the page.', 'data-tables-generator-by-supsystic'),
     icon: icon,
     category: 'supsystic',
-    keywords: [__('table', 'supsystic_tables'), __('data table', 'supsystic_tables'), __('pricing table', 'supsystic_tables'), 'supsystic'],
+    keywords: [__('table', 'data-tables-generator-by-supsystic'), __('data table', 'data-tables-generator-by-supsystic'), __('pricing table', 'data-tables-generator-by-supsystic'), 'supsystic'],
     attributes: {
       tableId: { type: 'string', default: '' },
     },

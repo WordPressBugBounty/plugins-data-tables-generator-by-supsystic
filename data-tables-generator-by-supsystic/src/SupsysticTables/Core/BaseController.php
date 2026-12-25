@@ -63,8 +63,12 @@ abstract class SupsysticTables_Core_BaseController extends RscDtgs_Mvc_Controlle
    * @param array $data
    * @return RscDtgs_Http_Response
    */
-  public function ajaxError($message = 'Something went wrong.', array $data = [])
+  public function ajaxError($message = null, array $data = [])
   {
+    if ($message === null) {
+      $message = $this->translate('Something went wrong.');
+    }
+
     return $this->response(RscDtgs_Http_Response::AJAX, array_merge($data, ['success' => false, 'message' => $message]));
   }
 

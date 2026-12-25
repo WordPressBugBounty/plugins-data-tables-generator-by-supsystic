@@ -4,10 +4,10 @@
  * Plugin Name: Data Tables Generator by Supsystic
  * Plugin URI: http://supsystic.com
  * Description: Three table types in one plugin: Excel-like data tables with formulas, WooCommerce product tables and pricing tables. Responsive and searchable.
- * Version: 1.18.2
+ * Version: 1.18.3
  * Author: supsystic.com
  * Author URI: http://supsystic.com
- * Text Domain: supsystic_tables
+ * Text Domain: data-tables-generator-by-supsystic
  * Domain Path: /app/langs
  * Requires PHP: 7.4
  */
@@ -16,7 +16,7 @@ function dtgsDeactivateLegacyWooAddonNotice()
 {
   global $pagenow;
   if ($pagenow == 'admin.php' || $pagenow == 'plugins.php') {
-    echo '<div class="notice notice-warning is-dismissible"><p><b>Woo Product Tables by Supsystic</b> was deactivated to prevent conflicts. WooCommerce product catalog functionality is now included in <b>Data Tables Generator by Supsystic</b>; advanced WooCommerce features are handled by Data Tables PRO.</p></div>';
+    echo '<div class="notice notice-warning is-dismissible"><p>' . wp_kses_post(__('<b>Woo Product Tables by Supsystic</b> was deactivated to prevent conflicts. WooCommerce product catalog functionality is now included in <b>Data Tables Generator by Supsystic</b>; advanced WooCommerce features are handled by Data Tables PRO.', 'data-tables-generator-by-supsystic')) . '</p></div>';
   }
 }
 if (is_admin() && function_exists('is_plugin_active') && is_plugin_active('tables-woo-generator-pro/index.php')) {
@@ -25,6 +25,9 @@ if (is_admin() && function_exists('is_plugin_active') && is_plugin_active('table
 }
 
 include dirname(__FILE__) . '/app/SupsysticTables.php';
+// The plugin's languages (app/langs, then PRO's) and the texts of its scripts
+require_once dirname(__FILE__) . '/app/I18n.php';
+require_once dirname(__FILE__) . '/app/JsL10n.php';
 
 if (!defined('SUPSYSTIC_STB_DEBUG')) {
   define('SUPSYSTIC_STB_DEBUG', false);

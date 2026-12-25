@@ -9,35 +9,35 @@
             '3d': '3D'
         } %}
         {% set charts = [
-            {'file': 'google-line', 'engine': 'google', 'name': 'Line chart', 'hint': 'Trends over time'},
-            {'file': 'chartjs-doughnut', 'engine': 'chartjs', 'name': 'Doughnut chart', 'hint': 'Parts as a ring'},
-            {'file': '3d-bar', 'engine': '3d', 'name': '3D bar chart', 'hint': 'Columns with depth'},
-            {'file': 'google-combo', 'engine': 'google', 'name': 'Combo chart', 'hint': 'Bars with a line'},
-            {'file': 'chartjs-column', 'engine': 'chartjs', 'name': 'Column chart', 'hint': 'Rounded columns with values'},
-            {'file': 'google-geo', 'engine': 'google', 'name': 'Geo map', 'hint': 'Values by country'},
-            {'file': 'chartjs-radar', 'engine': 'chartjs', 'name': 'Radar chart', 'hint': 'Compare features'},
-            {'file': 'google-area', 'engine': 'google', 'name': 'Area chart', 'hint': 'Volumes over time'},
-            {'file': '3d-donut', 'engine': '3d', 'name': '3D donut chart', 'hint': 'Share as a ring'},
-            {'file': 'google-waterfall', 'engine': 'google', 'name': 'Waterfall', 'hint': 'Running total'},
-            {'file': 'chartjs-bubble', 'engine': 'chartjs', 'name': 'Bubble chart', 'hint': 'Three values per point'},
-            {'file': 'google-gauge', 'engine': 'google', 'name': 'Gauge', 'hint': 'A value on a dial'},
-            {'file': 'chartjs-polar-area', 'engine': 'chartjs', 'name': 'Polar area', 'hint': 'Sizes by angle'},
-            {'file': 'google-candlestick', 'engine': 'google', 'name': 'Candlestick', 'hint': 'Price movements'},
-            {'file': '3d-pie', 'engine': '3d', 'name': '3D pie chart', 'hint': 'Share with depth'},
-            {'file': 'google-column', 'engine': 'google', 'name': 'Column chart', 'hint': 'Compare periods'},
-            {'file': 'chartjs-line', 'engine': 'chartjs', 'name': 'Line chart', 'hint': 'Smooth animated lines'},
-            {'file': 'google-donut', 'engine': 'google', 'name': 'Donut chart', 'hint': 'Parts of a whole'},
-            {'file': 'chartjs-area', 'engine': 'chartjs', 'name': 'Area chart', 'hint': 'Filled lines'},
-            {'file': 'google-bar', 'engine': 'google', 'name': 'Bar chart', 'hint': 'Compare categories'},
-            {'file': '3d-pyramid', 'engine': '3d', 'name': '3D pyramid', 'hint': 'Stages and levels'},
-            {'file': 'google-bubble', 'engine': 'google', 'name': 'Bubble chart', 'hint': 'Three values per point'},
-            {'file': 'chartjs-pie', 'engine': 'chartjs', 'name': 'Pie chart', 'hint': 'Parts of a whole'},
-            {'file': 'google-stepped-area', 'engine': 'google', 'name': 'Stepped area', 'hint': 'Changes in steps'},
-            {'file': 'chartjs-bar', 'engine': 'chartjs', 'name': 'Bar chart', 'hint': 'Horizontal bars'},
-            {'file': 'google-scatter', 'engine': 'google', 'name': 'Scatter chart', 'hint': 'Relations of values'},
-            {'file': 'google-pie', 'engine': 'google', 'name': 'Pie chart', 'hint': 'Parts of a whole'},
-            {'file': 'chartjs-scatter', 'engine': 'chartjs', 'name': 'Scatter chart', 'hint': 'Relations of values'},
-            {'file': 'google-histogram', 'engine': 'google', 'name': 'Histogram', 'hint': 'Spread of values'}
+            {'file': 'google-line', 'engine': 'google', 'name': environment.translate('Line chart'), 'hint': environment.translate('Trends over time')},
+            {'file': 'chartjs-doughnut', 'engine': 'chartjs', 'name': environment.translate('Doughnut chart'), 'hint': environment.translate('Parts as a ring')},
+            {'file': '3d-bar', 'engine': '3d', 'name': environment.translate('3D bar chart'), 'hint': environment.translate('Columns with depth')},
+            {'file': 'google-combo', 'engine': 'google', 'name': environment.translate('Combo chart'), 'hint': environment.translate('Bars with a line')},
+            {'file': 'chartjs-column', 'engine': 'chartjs', 'name': environment.translate('Column chart'), 'hint': environment.translate('Rounded columns with values')},
+            {'file': 'google-geo', 'engine': 'google', 'name': environment.translate('Geo map'), 'hint': environment.translate('Values by country')},
+            {'file': 'chartjs-radar', 'engine': 'chartjs', 'name': environment.translate('Radar chart'), 'hint': environment.translate('Compare features')},
+            {'file': 'google-area', 'engine': 'google', 'name': environment.translate('Area chart'), 'hint': environment.translate('Volumes over time')},
+            {'file': '3d-donut', 'engine': '3d', 'name': environment.translate('3D donut chart'), 'hint': environment.translate('Share as a ring')},
+            {'file': 'google-waterfall', 'engine': 'google', 'name': environment.translate('Waterfall'), 'hint': environment.translate('Running total')},
+            {'file': 'chartjs-bubble', 'engine': 'chartjs', 'name': environment.translate('Bubble chart'), 'hint': environment.translate('Three values per point')},
+            {'file': 'google-gauge', 'engine': 'google', 'name': environment.translate('Gauge'), 'hint': environment.translate('A value on a dial')},
+            {'file': 'chartjs-polar-area', 'engine': 'chartjs', 'name': environment.translate('Polar area'), 'hint': environment.translate('Sizes by angle')},
+            {'file': 'google-candlestick', 'engine': 'google', 'name': environment.translate('Candlestick'), 'hint': environment.translate('Price movements')},
+            {'file': '3d-pie', 'engine': '3d', 'name': environment.translate('3D pie chart'), 'hint': environment.translate('Share with depth')},
+            {'file': 'google-column', 'engine': 'google', 'name': environment.translate('Column chart'), 'hint': environment.translate('Compare periods')},
+            {'file': 'chartjs-line', 'engine': 'chartjs', 'name': environment.translate('Line chart'), 'hint': environment.translate('Smooth animated lines')},
+            {'file': 'google-donut', 'engine': 'google', 'name': environment.translate('Donut chart'), 'hint': environment.translate('Parts of a whole')},
+            {'file': 'chartjs-area', 'engine': 'chartjs', 'name': environment.translate('Area chart'), 'hint': environment.translate('Filled lines')},
+            {'file': 'google-bar', 'engine': 'google', 'name': environment.translate('Bar chart'), 'hint': environment.translate('Compare categories')},
+            {'file': '3d-pyramid', 'engine': '3d', 'name': environment.translate('3D pyramid'), 'hint': environment.translate('Stages and levels')},
+            {'file': 'google-bubble', 'engine': 'google', 'name': environment.translate('Bubble chart'), 'hint': environment.translate('Three values per point')},
+            {'file': 'chartjs-pie', 'engine': 'chartjs', 'name': environment.translate('Pie chart'), 'hint': environment.translate('Parts of a whole')},
+            {'file': 'google-stepped-area', 'engine': 'google', 'name': environment.translate('Stepped area'), 'hint': environment.translate('Changes in steps')},
+            {'file': 'chartjs-bar', 'engine': 'chartjs', 'name': environment.translate('Bar chart'), 'hint': environment.translate('Horizontal bars')},
+            {'file': 'google-scatter', 'engine': 'google', 'name': environment.translate('Scatter chart'), 'hint': environment.translate('Relations of values')},
+            {'file': 'google-pie', 'engine': 'google', 'name': environment.translate('Pie chart'), 'hint': environment.translate('Parts of a whole')},
+            {'file': 'chartjs-scatter', 'engine': 'chartjs', 'name': environment.translate('Scatter chart'), 'hint': environment.translate('Relations of values')},
+            {'file': 'google-histogram', 'engine': 'google', 'name': environment.translate('Histogram'), 'hint': environment.translate('Spread of values')}
         ] %}
         {% set counts = {'google': 0, 'chartjs': 0, '3d': 0} %}
         {% for chart in charts %}
@@ -100,11 +100,11 @@
                 <div class="stb-sc-grid">
                     {% for chart in charts %}
                         <figure class="stb-sc-chart" data-engine="{{ chart.engine }}">
-                            <button type="button" class="stb-sc-zoom" data-full="{{ img }}chart-{{ chart.file }}.webp" data-caption="{{ environment.translate(chart.name) ~ ' · ' ~ attribute(engines, chart.engine) }}" aria-label="{{ environment.translate('Open a larger picture') ~ ': ' ~ environment.translate(chart.name) }}">
-                                <img src="{{ img }}chart-{{ chart.file }}.webp" alt="{{ environment.translate(chart.name) }}" width="787" height="360" loading="lazy" />
+                            <button type="button" class="stb-sc-zoom" data-full="{{ img }}chart-{{ chart.file }}.webp" data-caption="{{ chart.name ~ ' · ' ~ attribute(engines, chart.engine) }}" aria-label="{{ environment.translate('Open a larger picture') ~ ': ' ~ chart.name }}">
+                                <img src="{{ img }}chart-{{ chart.file }}.webp" alt="{{ chart.name }}" width="787" height="360" loading="lazy" />
                             </button>
                             <figcaption>
-                                <span><strong>{{ environment.translate(chart.name) }}</strong><small>{{ environment.translate(chart.hint) }}</small></span>
+                                <span><strong>{{ chart.name }}</strong><small>{{ chart.hint }}</small></span>
                                 <em class="stb-sc-engine stb-sc-engine-{{ chart.engine }}">{{ attribute(engines, chart.engine) }}</em>
                             </figcaption>
                         </figure>

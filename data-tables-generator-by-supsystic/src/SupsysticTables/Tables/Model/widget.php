@@ -11,8 +11,8 @@ class SupsysticTables_Widget extends WP_Widget
   {
     $this->tables = new SupsysticTables_Tables_Model_Tables();
     // id_base stays "tables_widget", so widgets already placed keep working (plugins/.claude/fix/shared/wp-widgets-check.md)
-    parent::__construct('tables_widget', __('Data Tables by Supsystic', 'supsystic_tables'), [
-      'description' => __('Shows one of your tables: a data table, a WooCommerce product table or a pricing table.', 'supsystic_tables'),
+    parent::__construct('tables_widget', __('Data Tables by Supsystic', 'data-tables-generator-by-supsystic'), [
+      'description' => __('Shows one of your tables: a data table, a WooCommerce product table or a pricing table.', 'data-tables-generator-by-supsystic'),
     ]);
   }
 
@@ -62,18 +62,18 @@ class SupsysticTables_Widget extends WP_Widget
     $options = $this->getTableOptions();
 
     if (!$options) {
-      echo '<p>' . esc_html__('No tables yet.', 'supsystic_tables') . ' <a href="' . esc_url(admin_url('admin.php?page=supsystic-tables#add')) . '" target="_blank">' . esc_html__('Create a table in Data Tables', 'supsystic_tables') . '</a></p>';
+      echo '<p>' . esc_html__('No tables yet.', 'data-tables-generator-by-supsystic') . ' <a href="' . esc_url(admin_url('admin.php?page=supsystic-tables#add')) . '" target="_blank">' . esc_html__('Create a table in Data Tables', 'data-tables-generator-by-supsystic') . '</a></p>';
     }
     ?>
 
         <p>
-            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:'); ?></label>
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'data-tables-generator-by-supsystic'); ?></label>
             <input class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" type="text" value="<?php echo esc_attr($title); ?>">
         </p>
         <p>
-            <label for="<?php echo esc_attr($this->get_field_id('id')); ?>"><?php esc_html_e('Select table:', 'supsystic_tables'); ?></label>
+            <label for="<?php echo esc_attr($this->get_field_id('id')); ?>"><?php esc_html_e('Select table:', 'data-tables-generator-by-supsystic'); ?></label>
             <select id="<?php echo esc_attr($this->get_field_id('id')); ?>" class="widefat" name="<?php echo esc_attr($this->get_field_name('id')); ?>">
-                <option value=""><?php esc_html_e('— Select a table —', 'supsystic_tables'); ?></option>
+                <option value=""><?php esc_html_e('— Select a table —', 'data-tables-generator-by-supsystic'); ?></option>
                 <?php foreach ($options as $id => $label) { ?>
                     <option value="<?php echo esc_attr($id); ?>" <?php selected(!empty($instance['id']) ? (int) $instance['id'] : 0, $id); ?>><?php echo esc_html($label); ?></option>
                 <?php } ?>

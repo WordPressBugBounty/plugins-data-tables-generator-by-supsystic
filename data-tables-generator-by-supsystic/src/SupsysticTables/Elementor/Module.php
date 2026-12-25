@@ -164,6 +164,11 @@ class SupsysticTables_Elementor_Module extends SupsysticTables_Core_BaseModule
     foreach (array_filter($ui->getAssets(), [$tables, 'filterAssets']) as $asset) {
       $asset->load();
     }
+    // The site loads the loading animation of each table with the table; a widget dropped into the preview later comes by
+    // ajax, so the preview gets all of them
+    wp_enqueue_style('supsystic-tables-loaders-all', plugin_dir_url(dirname(__FILE__)) . 'Tables/assets/css/loaders.css', [], '1.1.0');
+    // and the token of the table requests, which the site loads with each table
+    wp_enqueue_script('dtgs_nonce_frontend');
 
     // A pricing table dropped into the preview comes by ajax, so its styles must already be on the page.
     $pricing = $environment->getModule('pricing');

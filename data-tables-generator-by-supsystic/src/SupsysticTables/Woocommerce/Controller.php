@@ -289,7 +289,7 @@ class SupsysticTables_Woocommerce_Controller extends SupsysticTables_Core_BaseCo
     $selectedProducts = $this->sanitizeCartProducts($request->post->get('selectedProducts'));
 
     if (!function_exists('wc_notice_count') || !function_exists('wc_print_notices') || !function_exists('WC') || !WC()->cart) {
-      return $this->ajaxError(__('WooCommerce cart is not available.', 'supsystic-tables'));
+      return $this->ajaxError(__('WooCommerce cart is not available.', 'data-tables-generator-by-supsystic'));
     }
 
     if (!empty($selectedProducts)) {
@@ -303,12 +303,12 @@ class SupsysticTables_Woocommerce_Controller extends SupsysticTables_Core_BaseCo
         return $this->ajaxError($e->getMessage());
       }
     } else {
-      return $this->ajaxError(__('Please select products', 'supsystic-tables'));
+      return $this->ajaxError(__('Please select products', 'data-tables-generator-by-supsystic'));
     }
 
     $errors = wc_notice_count() > 0;
 
-    return $this->ajaxSuccess(['errors' => $errors, 'message' => $errors ? wc_print_notices(true) : __('Product(s) added to the cart', 'supsystic-tables')]);
+    return $this->ajaxSuccess(['errors' => $errors, 'message' => $errors ? wc_print_notices(true) : __('Product(s) added to the cart', 'data-tables-generator-by-supsystic')]);
   }
 
   public function exportSettingsAction(RscDtgs_Http_Request $request)

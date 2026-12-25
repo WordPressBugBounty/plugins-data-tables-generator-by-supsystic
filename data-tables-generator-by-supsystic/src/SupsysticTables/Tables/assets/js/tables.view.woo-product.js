@@ -146,7 +146,7 @@
           $dialog.find('.preicon_img .spinner').css('backgroundColor', color);
         },
         buttons: {
-          Cancel: function () {
+          [dtgsT('Cancel')]: function () {
             $(this).dialog('close');
           },
         },
@@ -368,10 +368,10 @@
           dialog.find('.message').remove();
           dialog.find('.input-group').show();
           dialog.find('input').val($.trim($('#stbTableTitleLabel').text()) + '_Clone');
-          dialog.next().find('button:first-of-type').removeAttr('disabled').html('Clone').show();
+          dialog.next().find('button:first-of-type').removeAttr('disabled').html(dtgsT('Clone')).show();
         },
         buttons: {
-          Clone: function (e) {
+          [dtgsT('Clone')]: function (e) {
             var $dialog = $(this),
               $button = $(e.target).closest('button');
 
@@ -383,7 +383,7 @@
               })
               .done(function (response) {
                 if (response.success) {
-                  var html = '<a href="' + app.replaceParameterByName(window.location.href, 'id', response.id) + '" class="ui-button" style="text-decoration: none !important;">Open cloned table</a><div style="float: right; margin-top: 5px;">Done!</div>';
+                  var html = '<a href="' + app.replaceParameterByName(window.location.href, 'id', response.id) + '" class="ui-button" style="text-decoration: none !important;">' + dtgsT('Open cloned table') + '</a><div style="float: right; margin-top: 5px;">' + dtgsT('Done!') + '</div>';
 
                   $button.hide();
                   $dialog.find('.input-group').hide();
@@ -391,11 +391,11 @@
                 }
               })
               .fail(function (message) {
-                $button.removeAttr('disabled').html('Clone');
+                $button.removeAttr('disabled').html(dtgsT('Clone'));
                 alert(message);
               });
           },
-          Cancel: function () {
+          [dtgsT('Cancel')]: function () {
             $(this).dialog('close');
           },
         },
@@ -432,7 +432,7 @@
     $('#buttonDelete').on('click', function () {
       var $button = $(this);
 
-      if (!confirm('Are you sure you want to delete the this table?')) {
+      if (!confirm(dtgsT('Are you sure you want to delete the this table?'))) {
         return;
       }
 
@@ -443,7 +443,7 @@
           window.location.href = $('#menuItem_tables').attr('href');
         })
         .fail(function (error) {
-          alert('Failed to delete table: ' + error);
+          alert(dtgsTf('Failed to delete table: %s', error));
         })
         .always(function () {
           app.deleteSpinner($button);
@@ -451,7 +451,7 @@
     });
 
     $('#buttonClearData').on('click', function () {
-      if (!confirm('Are you sure you want to clear all products from this table?')) {
+      if (!confirm(dtgsT('Are you sure you want to clear all products from this table?'))) {
         return;
       }
 

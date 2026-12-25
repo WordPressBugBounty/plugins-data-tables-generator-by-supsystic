@@ -140,7 +140,7 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
             function () {
               if (done) {
                 done = false;
-                alert('Failed to save table data: There are errors during the request');
+                alert(dtgsT('Failed to save table data: There are errors during the request'));
               }
             }
           );
@@ -365,7 +365,7 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
           self.endSave();
         },
         function () {
-          alert('Failed to save table data: There are errors during the request');
+          alert(dtgsT('Failed to save table data: There are errors during the request'));
           self.endSave();
         }
       );
@@ -413,7 +413,7 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
             app.deleteSpinner($('#buttonSaveSettingsOnly'));
           },
           function () {
-            alert('Failed to save table settings: There are errors during the request');
+            alert(dtgsT('Failed to save table settings: There are errors during the request'));
             self.endSave();
             app.deleteSpinner($('#buttonSaveSettingsOnly'));
           }
@@ -800,7 +800,7 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
         } else {
           $(preview)
             .html($('<i/>', { class: 'fa fa-spinner fa-spin' }).attr('style', 'font-size: 2em !important'))
-            .prepend('<label> Table generate in process.... </label>');
+            .prepend('<label> ' + dtgsT('Table generate in process....') + ' </label>');
         }
       } else {
         g_stbNeedPreview = true;
@@ -1330,7 +1330,7 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
           if (!res.error) {
             labelFormattedText = $.trim($labelTxt.val());
             if (/script/i.test(labelFormattedText)) {
-              labelFormattedText = 'empty name';
+              labelFormattedText = dtgsT('empty name');
             }
             $labelHtml.html(labelFormattedText);
             $labelTxt.hide(g_stbAnimationSpeed).data('ready', 0);
@@ -1341,7 +1341,7 @@ var g_stbIsDataEdited = window.g_stbIsDataEdited;
           app.deleteSpinner($labelShell);
         })
         .fail(function (error) {
-          $('#stbTableTitleEditMsg').html('Failed to rename table: ' + error);
+          $('#stbTableTitleEditMsg').html(dtgsTf('Failed to rename table: %s', error));
         });
     };
 

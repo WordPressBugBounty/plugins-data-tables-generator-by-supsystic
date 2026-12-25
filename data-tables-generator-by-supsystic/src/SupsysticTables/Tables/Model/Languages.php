@@ -153,4 +153,39 @@ class SupsysticTables_Tables_Model_Languages extends SupsysticTables_Core_BaseMo
   {
     return array_unique(array_values($this->getDefaultLanguages()));
   }
+
+  /**
+   * The choices of Table Language: Default (the plugin's language), the visitor's browser, English (the texts of
+   * DataTables itself) and every language with data.
+   * @return array
+   */
+  public function getSelectableTranslations()
+  {
+    $list = $this->getTranslations();
+    $at = array_search('browser', $list, true);
+    array_splice($list, $at === false ? 0 : $at + 1, 0, ['English']);
+    return array_values(array_unique($list));
+  }
+
+  /**
+   * The language data name for a WordPress locale (de_DE → German, pt_BR → Portuguese-Brasil, zh_TW →
+   * Chinese-traditional), or 'default' (English: the texts of DataTables itself).
+   * @param string $locale
+   * @return string
+   */
+  public function getLanguageForLocale($locale)
+  {
+    $locale = (string) $locale;
+    $lang = strtolower((string) strtok($locale, '_'));
+    if ($locale === '' || $lang === 'en') {
+      return 'default';
+    }
+    $list = $this->getDefaultLanguages();
+    foreach ([str_replace('_', '-', $locale), $lang . '-' . substr($locale, strlen($lang) + 1, 2), $lang] as $key) {
+      if (isset($list[$key]) && $list[$key] !== 'default' && $list[$key] !== 'browser') {
+        return $list[$key];
+      }
+    }
+    return 'default';
+  }
 }

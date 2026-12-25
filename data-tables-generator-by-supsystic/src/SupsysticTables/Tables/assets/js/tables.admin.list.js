@@ -114,7 +114,7 @@
           .toggleClass('dtgs-page-active', item === state.page)
           .attr({
             'data-page': item,
-            'aria-label': 'Page ' + item,
+            'aria-label': dtgsTf('Page %s', item),
             'aria-current': item === state.page ? 'page' : null,
           })
           .appendTo($numbers);
@@ -178,7 +178,7 @@
       }
 
       setLoading(true);
-      setStatus('Loading tables…');
+      setStatus(dtgsT('Loading tables…'));
 
       activeRequest = $.ajax({
         url: window.ajaxurl,
@@ -203,7 +203,7 @@
             return;
           }
           if (!response || response.success !== true) {
-            setStatus((response && response.message) || 'Could not load the tables list.', 'error');
+            setStatus((response && response.message) || dtgsT('Could not load the tables list.'), 'error');
             return;
           }
 
@@ -221,7 +221,7 @@
         })
         .fail(function (xhr, status) {
           if (status !== 'abort' && sequence === requestSequence) {
-            setStatus('Could not load the tables list. Please try again.', 'error');
+            setStatus(dtgsT('Could not load the tables list. Please try again.'), 'error');
           }
         })
         .always(function () {
@@ -303,7 +303,7 @@
         return;
       }
 
-      if (!window.confirm(ids.length > 1 ? 'Delete ' + ids.length + ' selected tables?' : 'Delete this table?')) {
+      if (!window.confirm(ids.length > 1 ? dtgsTn('Delete %d selected table?', 'Delete %d selected tables?', ids.length) : dtgsT('Delete this table?'))) {
         return;
       }
 
@@ -322,7 +322,7 @@
           fetchAndRender();
         })
         .fail(function (message) {
-          setStatus(typeof message === 'string' ? message : 'Could not delete the table.', 'error');
+          setStatus(typeof message === 'string' ? message : dtgsT('Could not delete the table.'), 'error');
           setLoading(false);
           if ($trigger && $trigger.length) {
             $trigger.prop('disabled', false).find('i').removeClass('fa-spinner fa-spin').addClass('fa-trash-o');
@@ -356,11 +356,12 @@
         width: parseInt($button.attr('data-dwidth'), 10) || 480,
         modal: true,
         dialogClass: $button.attr('data-dclass') || '',
-        buttons: {
-          Close: function () {
+        buttons: [{
+          text: dtgsT('Close'),
+          click: function () {
             $(this).dialog('close');
           },
-        },
+        }],
       });
     });
 
