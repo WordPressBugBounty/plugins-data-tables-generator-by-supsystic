@@ -744,4 +744,5 @@ return [
   __('Get the Bundle', 'data-tables-generator-by-supsystic'),
   __('— all PRO plugins', 'data-tables-generator-by-supsystic'),
   __('Every Supsystic PRO plugin in one purchase.', 'data-tables-generator-by-supsystic'),
+  __('CRM, Forms, Popups, Email Marketing & Automations', 'data-tables-generator-by-supsystic'),
 ];

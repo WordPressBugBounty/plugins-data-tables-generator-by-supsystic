@@ -196,9 +196,26 @@ class BarsMaster_ChainQueryBuilder
   protected function _sanitizeValue($val, $search = false)
   {
     if (!is_numeric($val)) {
-      $val = '\'' . $val . '\'';
+      $val = '\'' . $this->_escapeString((string) $val) . '\'';
     }
     return $val;
+  }
+
+  /**
+   * Escapes a string for a quoted SQL literal the way WordPress does (mysqli_real_escape_string). Without it a backslash
+   * in a cell changed the stored serialized row (the row then read back empty) and a single quote broke the query.
+   * The "%" placeholder escape of wpdb is taken off again: "%s" placeholders stay for $wpdb->prepare() (BaseModel).
+   * @param string $val
+   * @return string
+   */
+  private function _escapeString($val)
+  {
+    global $wpdb;
+    if (isset($wpdb) && is_object($wpdb) && method_exists($wpdb, '_real_escape')) {
+      $escaped = $wpdb->_real_escape($val);
+      return method_exists($wpdb, 'remove_placeholder_escape') ? $wpdb->remove_placeholder_escape($escaped) : $escaped;
+    }
+    return addslashes($val);
   }
 
   /**

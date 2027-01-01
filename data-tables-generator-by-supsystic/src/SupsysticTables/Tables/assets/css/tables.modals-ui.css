@@ -1,21 +1,21 @@
 /* Popups of the table pages in the colors of the plugin menu. The plugin styles dialogs and their buttons with !important, so the overrides need it too. */
 
 .ui-dialog.stb-modal {
-  --stb-accent: #377dff;
-  --stb-accent-hover: #2366e8;
-  --stb-accent-soft: #eaf2ff;
-  --stb-ink: #0f172a;
-  --stb-text: #334155;
-  --stb-muted: #64748b;
-  --stb-line: #e2e8f0;
-  --stb-line-soft: #f1f5f9;
-  --stb-surface: #f8fafc;
-  --stb-navy: #26384c;
-  --stb-navy-hover: #17222e;
-  --stb-brand: linear-gradient(135deg, #4ae8ea 0%, #377dff 100%);
-  --stb-icon-bg: linear-gradient(145deg, rgba(74, 232, 234, 0.22), rgba(55, 125, 255, 0.16));
-  --stb-icon-ink: #1f5fd6;
-  --stb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.1);
+  --stb-accent: var(--dtgs-ui-accent, #0e8a93);
+  --stb-accent-hover: var(--dtgs-ui-accent-ink, #0b6e75);
+  --stb-accent-soft: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-ink: var(--dtgs-ui-ink, #13202e);
+  --stb-text: var(--dtgs-ui-text, #334155);
+  --stb-muted: var(--dtgs-ui-muted, #64748b);
+  --stb-line: var(--dtgs-ui-line, #e2e8f0);
+  --stb-line-soft: var(--dtgs-ui-surface-2, #f1f5f9);
+  --stb-surface: var(--dtgs-ui-surface, #f8fafc);
+  --stb-navy: var(--dtgs-ui-main, #0b7f88);
+  --stb-navy-hover: var(--dtgs-ui-main-hover, #0b6b73);
+  --stb-brand: var(--dtgs-ui-accent, #0e8a93);
+  --stb-icon-bg: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-icon-ink: var(--dtgs-ui-accent-ink, #0b6e75);
+  --stb-shadow: var(--dtgs-ui-shadow, 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.1));
   --stb-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
   max-width: calc(100vw - 32px);
   overflow: hidden;
@@ -43,7 +43,7 @@
   border: 0;
   border-bottom: 1px solid var(--stb-line);
   border-radius: 0;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
 }
 .ui-dialog.stb-modal .ui-dialog-title {
   display: flex;
@@ -99,7 +99,7 @@
   border: 0;
   border-radius: 8px;
   background: none !important;
-  color: #94a3b8;
+  color: var(--dtgs-ui-faint, #94a3b8);
   cursor: pointer;
   font-size: 0;
   line-height: 0;
@@ -128,7 +128,7 @@
   max-height: calc(100vh - 170px) !important;
   padding: 18px 22px !important;
   overflow: auto !important;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-sizing: border-box;
   color: var(--stb-text);
   font-size: 13px;
@@ -160,11 +160,11 @@
   min-height: 38px;
   margin: 0 !important;
   padding: 0 18px !important;
-  border: 1px solid #cdd6e1 !important;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0) !important;
   border-radius: 9px !important;
-  background: #fff !important;
+  background: var(--dtgs-ui-card, #fff) !important;
   box-shadow: none !important;
-  color: var(--stb-navy) !important;
+  color: var(--dtgs-ui-text, #334155) !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   line-height: 36px !important;
@@ -172,20 +172,20 @@
 }
 .ui-dialog.stb-modal .ui-dialog-buttonpane button:hover,
 .ui-dialog.stb-modal .ui-dialog-buttonpane button:focus {
-  border-color: #aebbc9 !important;
+  border-color: var(--dtgs-ui-accent, #0e8a93) !important;
   background: var(--stb-surface) !important;
-  color: var(--stb-navy) !important;
+  color: var(--dtgs-ui-accent, #0e8a93) !important;
 }
 /* The first button is the action of the popup */
 .ui-dialog.stb-modal .ui-dialog-buttonpane button:first-child {
-  border-color: var(--stb-navy) !important;
-  background: var(--stb-navy) !important;
+  border-color: var(--dtgs-ui-main, #0b7f88) !important;
+  background: var(--dtgs-ui-main, #0b7f88) !important;
   color: #fff !important;
 }
 .ui-dialog.stb-modal .ui-dialog-buttonpane button:first-child:hover,
 .ui-dialog.stb-modal .ui-dialog-buttonpane button:first-child:focus {
-  border-color: var(--stb-navy-hover) !important;
-  background: var(--stb-navy-hover) !important;
+  border-color: var(--dtgs-ui-main-hover, #0b6b73) !important;
+  background: var(--dtgs-ui-main-hover, #0b6b73) !important;
   color: #fff !important;
 }
 .ui-dialog.stb-modal .ui-dialog-buttonpane button[disabled] {
@@ -208,9 +208,9 @@
   height: 38px;
   margin: 0;
   padding: 0 12px;
-  border: 1px solid #d5dde8;
+  border: 1px solid var(--dtgs-ui-field, #cbd5e1);
   border-radius: 9px;
-  background: #fff;
+  background: var(--dtgs-ui-input, #fff);
   box-shadow: none;
   box-sizing: border-box;
   color: var(--stb-ink);
@@ -220,7 +220,7 @@
 .ui-dialog.stb-modal #cloneDialog input[type='text']:focus {
   border-color: var(--stb-accent);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
 }
 /* The result: "Open cloned table" and "Done!", see tables.view.js */
 .ui-dialog.stb-modal #cloneDialog .message {
@@ -232,7 +232,7 @@
 }
 .ui-dialog.stb-modal #cloneDialog .message > div {
   margin: 0 !important;
-  color: #0b7f84;
+  color: var(--dtgs-ui-ok, #16825a);
   font-size: 14px;
   font-weight: 600;
 }
@@ -246,9 +246,9 @@
   align-items: center;
   height: 38px !important;
   padding: 0 18px !important;
-  border: 1px solid var(--stb-navy) !important;
+  border: 1px solid var(--dtgs-ui-main, #0b7f88) !important;
   border-radius: 9px !important;
-  background: var(--stb-navy) !important;
+  background: var(--dtgs-ui-main, #0b7f88) !important;
   color: #fff !important;
   font-size: 14px !important;
   font-weight: 600;
@@ -256,8 +256,8 @@
 }
 .ui-dialog.stb-modal #cloneDialog .message .ui-button:hover,
 .ui-dialog.stb-modal #cloneDialog .message .ui-button:focus {
-  border-color: var(--stb-navy-hover) !important;
-  background: var(--stb-navy-hover) !important;
+  border-color: var(--dtgs-ui-main-hover, #0b6b73) !important;
+  background: var(--dtgs-ui-main-hover, #0b6b73) !important;
   color: #fff !important;
 }
 
@@ -277,29 +277,29 @@
   display: none;
 }
 .ui-dialog.stb-modal-upsell .ui-dialog-titlebar-close {
-  color: #c9d5e2;
+  color: var(--dtgs-ui-muted, #64748b);
 }
 .ui-dialog.stb-modal-upsell .ui-dialog-titlebar-close:hover,
 .ui-dialog.stb-modal-upsell .ui-dialog-titlebar-close:focus {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #fff;
+  background: var(--dtgs-ui-surface-2, #f1f5f9) !important;
+  color: var(--dtgs-ui-ink, #13202e);
 }
 .ui-dialog.stb-modal-upsell .ui-dialog-content {
   padding: 0 !important;
 }
 .ui-dialog.stb-modal-upsell .ui-dialog-buttonpane button:first-child,
 .ui-dialog.stb-modal-plain .ui-dialog-buttonpane button:first-child {
-  border-color: #cdd6e1 !important;
-  background: #fff !important;
-  color: var(--stb-navy) !important;
+  border-color: var(--dtgs-ui-line, #e2e8f0) !important;
+  background: var(--dtgs-ui-card, #fff) !important;
+  color: var(--dtgs-ui-text, #334155) !important;
 }
 .ui-dialog.stb-modal-upsell .ui-dialog-buttonpane button:first-child:hover,
 .ui-dialog.stb-modal-upsell .ui-dialog-buttonpane button:first-child:focus,
 .ui-dialog.stb-modal-plain .ui-dialog-buttonpane button:first-child:hover,
 .ui-dialog.stb-modal-plain .ui-dialog-buttonpane button:first-child:focus {
-  border-color: #aebbc9 !important;
+  border-color: var(--dtgs-ui-accent, #0e8a93) !important;
   background: var(--stb-surface) !important;
-  color: var(--stb-navy) !important;
+  color: var(--dtgs-ui-accent, #0e8a93) !important;
 }
 .stb-upsell *,
 .stb-upsell *:before,
@@ -308,18 +308,18 @@
 }
 .stb-upsell-hero {
   padding: 22px 26px 22px;
-  background: radial-gradient(80% 120% at 100% 0%, rgba(74, 232, 234, 0.2) 0, rgba(74, 232, 234, 0) 60%), radial-gradient(70% 90% at 0% 100%, rgba(55, 125, 255, 0.26) 0, rgba(55, 125, 255, 0) 60%), linear-gradient(160deg, #26384c 0%, #1d2b3c 100%);
-  color: #c9d5e2;
+  background: var(--dtgs-ui-accent-soft, #e6f6f7);
+  color: var(--dtgs-ui-text, #334155);
 }
 .stb-upsell-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
-  border: 1px solid rgba(74, 232, 234, 0.35);
+  border: 1px solid var(--dtgs-ui-accent-line, #bfe3e6);
   border-radius: 999px;
-  background: rgba(74, 232, 234, 0.12);
-  color: #7ff8ef;
+  background: var(--dtgs-ui-card, #fff);
+  color: var(--dtgs-ui-accent-ink, #0b6e75);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -336,7 +336,7 @@
 .stb-upsell-head h2 {
   margin: 0 0 6px;
   padding: 0;
-  color: #fff;
+  color: var(--dtgs-ui-ink, #13202e);
   font-size: 22px;
   font-weight: 700;
   line-height: 1.25;
@@ -344,7 +344,7 @@
 .stb-upsell-head p {
   max-width: 480px;
   margin: 0;
-  color: #c9d5e2;
+  color: var(--dtgs-ui-text, #334155);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -356,18 +356,18 @@
   height: 42px;
   padding: 0 20px;
   border-radius: 10px;
-  background: #4ae8ea;
-  box-shadow: 0 12px 26px -12px rgba(74, 232, 234, 0.7) !important;
+  background: var(--dtgs-ui-main, #0b7f88);
+  box-shadow: 0 12px 26px -12px rgba(11, 127, 136, 0.45) !important;
   color: #fff;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
-  text-shadow: 0 1px 2px rgba(19, 32, 46, 0.35) !important;
+  text-shadow: none !important;
   transition: background-color 0.15s;
 }
 .ui-dialog a.stb-upsell-cta:hover,
 .ui-dialog a.stb-upsell-cta:focus {
-  background: #7ff8ef;
+  background: var(--dtgs-ui-main-hover, #0b6b73);
   color: #fff;
 }
 .stb-upsell-flow {
@@ -389,10 +389,10 @@
   gap: 6px;
   min-width: 0;
   padding: 5px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #e2e9f1;
+  background: var(--dtgs-ui-card, #fff);
+  color: var(--dtgs-ui-text, #334155);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
@@ -400,11 +400,11 @@
 }
 .stb-upsell-files .fa {
   flex: none;
-  color: #7ff8ef;
+  color: var(--dtgs-ui-accent, #0e8a93);
 }
 .stb-upsell-arrow {
   flex: none;
-  color: #4ae8ea;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font-size: 18px;
 }
 .stb-upsell-table {
@@ -414,10 +414,10 @@
   align-items: center;
   gap: 4px;
   padding: 10px 16px;
-  border: 1px solid rgba(74, 232, 234, 0.45);
+  border: 1px solid var(--dtgs-ui-accent-line, #bfe3e6);
   border-radius: 12px;
-  background: rgba(74, 232, 234, 0.14);
-  color: #7ff8ef;
+  background: var(--dtgs-ui-card, #fff);
+  color: var(--dtgs-ui-accent-ink, #0b6e75);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
@@ -436,7 +436,7 @@
   padding: 14px 16px 8px;
   border: 1px solid var(--stb-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-shadow: var(--stb-shadow);
 }
 .stb-upsell-card-head {
@@ -481,7 +481,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  color: #0e8a93;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font: normal 12px/19px FontAwesome;
 }
 .stb-upsell-note {
@@ -553,7 +553,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  color: #0e8a93;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font: normal 12px/19px FontAwesome;
 }
 .stb-feature-uses {
@@ -591,7 +591,7 @@
   padding: 2px 7px;
   border: 1px solid var(--stb-line);
   border-radius: 7px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-shadow: none;
   color: var(--stb-text);
   font-size: 11.5px;
@@ -602,9 +602,9 @@
 }
 .ui-dialog .stb-feature-more button:hover,
 .ui-dialog .stb-feature-more button:focus {
-  border-color: #0e8a93;
-  background: #fff;
-  color: #0e8a93;
+  border-color: var(--dtgs-ui-accent, #0e8a93);
+  background: var(--dtgs-ui-card, #fff);
+  color: var(--dtgs-ui-accent, #0e8a93);
 }
 
 /* The small picture of a feature */
@@ -612,7 +612,7 @@
   overflow: hidden;
   border: 1px solid var(--stb-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-shadow: var(--stb-shadow);
 }
 .stb-fd-bar {
@@ -628,7 +628,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #d5dde6;
+  background: var(--dtgs-ui-field, #cbd5e1);
 }
 .stb-fd-bar span {
   margin-left: 6px;
@@ -671,13 +671,13 @@
   height: 31px;
   padding: 6px 9px;
   border: 0;
-  border-bottom: 1px solid #e3ebf2;
-  background: #fff;
+  border-bottom: 1px solid var(--dtgs-ui-line-soft, #eef2f6);
+  background: var(--dtgs-ui-card, #fff);
   color: var(--stb-text);
   white-space: nowrap;
 }
 .stb-fd-table tr:nth-child(odd) td {
-  background: #f2f8fc;
+  background: var(--dtgs-ui-surface, #f8fafc);
 }
 .stb-fd-table .is-right {
   text-align: right;
@@ -705,10 +705,10 @@
   gap: 5px;
   height: 25px;
   padding: 0 6px;
-  border: 2px solid #377dff;
+  border: 2px solid var(--dtgs-ui-accent, #0e8a93);
   border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.16);
+  background: var(--dtgs-ui-input, #fff);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.16);
   color: var(--stb-ink);
   font-weight: 600;
 }
@@ -716,13 +716,13 @@
   justify-content: space-between;
 }
 .stb-fd-table td.is-select .fa {
-  color: #377dff;
+  color: var(--dtgs-ui-accent, #0e8a93);
 }
 .stb-fd-table td.is-editing em {
   width: 1px;
   height: 13px;
   margin-left: -3px;
-  background: #377dff;
+  background: var(--dtgs-ui-accent, #0e8a93);
   animation: stb-fd-caret 1s steps(2, start) infinite;
 }
 .stb-fd-toast {
@@ -751,18 +751,18 @@
 .stb-fd-down {
   display: block;
   margin: 5px 0;
-  color: #0e8a93;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font-size: 15px;
   text-align: center;
 }
 .stb-fd-table.is-plain th {
-  background: #e6ecf2;
-  color: #64748b;
+  background: var(--dtgs-ui-surface-2, #f1f5f9);
+  color: var(--dtgs-ui-muted, #64748b);
   text-align: center;
 }
 .stb-fd-table .is-renamed .fa {
   margin-left: 6px;
-  color: #7ff8ef;
+  color: #2bc4c6;
   font-size: 10px;
 }
 .stb-fd-charts {
@@ -776,9 +776,9 @@
   justify-content: center;
   height: 88px;
   overflow: hidden;
-  border: 1px solid #e3ebf2;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
   border-radius: 8px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
 }
 .stb-fd-charts img {
   display: block;
@@ -792,8 +792,8 @@
   bottom: 10px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #1d2b3c;
-  color: #7ff8ef;
+  background: var(--dtgs-ui-accent-soft, #e6f6f7);
+  color: var(--dtgs-ui-accent-ink, #0b6e75);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -811,7 +811,7 @@
   align-items: center;
   gap: 6px;
   padding: 2px 9px 2px 5px;
-  border: 1px solid #e3ebf2;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
   border-radius: 999px;
   background: var(--stb-surface);
   color: var(--stb-text);
@@ -838,7 +838,7 @@
   padding: 4px;
   border: 1px solid var(--stb-line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.45);
   list-style: none;
   animation: stb-fd-pop 0.25s ease-out both;
@@ -854,8 +854,8 @@
   font-size: 11.5px;
 }
 .stb-fd-menu .is-on {
-  background: #eaf2ff;
-  color: #1f5fd6;
+  background: var(--dtgs-ui-accent-soft, #e6f6f7);
+  color: var(--dtgs-ui-accent-ink, #0b6e75);
   font-weight: 600;
 }
 .stb-fd-cal {
@@ -866,7 +866,7 @@
   padding: 8px;
   border: 1px solid var(--stb-line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.45);
   animation: stb-fd-pop 0.25s ease-out both;
 }
@@ -895,7 +895,7 @@
   line-height: 17px;
 }
 .stb-fd-cal .is-on {
-  background: #377dff;
+  background: var(--dtgs-ui-accent, #0e8a93);
   color: #fff;
   font-weight: 700;
 }
@@ -905,14 +905,14 @@
 }
 .stb-fd-table .is-group .fa {
   margin-right: 7px;
-  color: #0d4f73;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font-size: 13px;
 }
 .stb-fd-table .is-group .fa-minus-circle {
   color: #c2410c;
 }
 .stb-fd-table tr.is-child td {
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   color: var(--stb-text);
   font-size: 11.5px;
 }
@@ -920,11 +920,11 @@
   padding-left: 29px;
 }
 .stb-fd-tip {
-  color: #94a3b8;
+  color: var(--dtgs-ui-faint, #94a3b8);
   font-size: 14px;
 }
 .stb-fd-tip.is-on {
-  color: #377dff;
+  color: var(--dtgs-ui-accent, #0e8a93);
 }
 .stb-fd-bubble {
   position: absolute;
@@ -933,9 +933,9 @@
   width: 188px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: #1d2b3c;
+  background: var(--dtgs-ui-ink, #13202e);
   box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.6);
-  color: #fff;
+  color: var(--dtgs-ui-card, #fff);
   font-size: 11.5px;
   line-height: 1.4;
   white-space: normal;
@@ -948,7 +948,7 @@
   right: 34px;
   width: 10px;
   height: 10px;
-  background: #1d2b3c;
+  background: var(--dtgs-ui-ink, #13202e);
   transform: rotate(45deg);
 }
 .stb-fd-fonts {
@@ -959,9 +959,9 @@
 .stb-fd-fonts span {
   overflow: hidden;
   padding: 6px 10px;
-  border: 1px solid #e3ebf2;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
   border-radius: 8px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   color: var(--stb-ink);
   font-size: 16px;
   line-height: 1.25;
@@ -1049,23 +1049,23 @@
   gap: 6px;
 }
 .stbcf-locked .fa-diamond {
-  color: #0e8a93;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font-size: 11px;
 }
 .stb-fd-filtered tr.is-controls td {
   height: 34px;
   padding: 3px 4px;
-  background: #f2f8fc;
+  background: var(--dtgs-ui-surface, #f8fafc);
 }
 .stb-fd-ctl {
   display: flex;
   align-items: center;
   height: 25px;
   padding: 0 7px;
-  border: 1px solid #d6dee8;
+  border: 1px solid var(--dtgs-ui-field, #cbd5e1);
   border-radius: 6px;
-  background: #fff;
-  color: #94a3b8;
+  background: var(--dtgs-ui-input, #fff);
+  color: var(--dtgs-ui-faint, #94a3b8);
   font-size: 11px;
 }
 .stb-fd-range {
@@ -1078,7 +1078,7 @@
   flex: 1 1 auto;
   height: 3px;
   border-radius: 3px;
-  background: #0d4f73;
+  background: var(--dtgs-ui-accent, #0e8a93);
 }
 .stb-fd-menu-filter {
   top: 103px;
@@ -1098,9 +1098,9 @@
 }
 .stb-fd-active span {
   padding: 2px 8px;
-  border: 1px solid #d9e2ec;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
   border-radius: 999px;
-  background: #f1f5f9;
+  background: var(--dtgs-ui-surface-2, #f1f5f9);
   color: var(--stb-ink);
   font-weight: 600;
 }

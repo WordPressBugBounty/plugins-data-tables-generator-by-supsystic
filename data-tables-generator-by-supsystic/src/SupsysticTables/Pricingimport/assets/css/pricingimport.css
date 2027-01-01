@@ -1,20 +1,26 @@
-/* The page that moves the tables of Pricing Table: the cards and controls of the Settings page, teal accent */
+/* The page that moves the tables of Pricing Table: the cards and controls of the Settings page, teal accent.
+   The colors are the tokens of the plugin (Design/assets/css/admin.css, dark values in dark.css): the light and the
+   dark look of Photo Gallery by Supsystic. */
 .stb-pti {
-  --pti-accent: #0e8a93;
-  --pti-accent-hover: #0b747c;
-  --pti-accent-soft: #e7f5f6;
-  --pti-accent-line: rgba(14, 138, 147, 0.28);
-  --pti-ink: #0f172a;
-  --pti-text: #334155;
-  --pti-muted: #64748b;
-  --pti-line: #e2e8f0;
-  --pti-line-soft: #f1f5f9;
-  --pti-surface: #f8fafc;
-  --pti-danger: #b42318;
-  --pti-danger-soft: #fef3f2;
-  --pti-navy: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%);
-  --pti-cyan-ink: #7ff8ef;
-  --pti-icon-bg: linear-gradient(145deg, rgba(74, 232, 234, 0.22), rgba(14, 138, 147, 0.16));
+  --pti-accent: var(--dtgs-ui-accent, #0e8a93);
+  --pti-accent-hover: var(--dtgs-ui-accent-ink, #0b6e75);
+  --pti-accent-soft: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --pti-accent-line: var(--dtgs-ui-accent-line, #bfe3e6);
+  --pti-main: var(--dtgs-ui-main, #0b7f88);
+  --pti-main-hover: var(--dtgs-ui-main-hover, #0b6b73);
+  --pti-ink: var(--dtgs-ui-ink, #13202e);
+  --pti-text: var(--dtgs-ui-text, #334155);
+  --pti-muted: var(--dtgs-ui-muted, #64748b);
+  --pti-faint: var(--dtgs-ui-faint, #94a3b8);
+  --pti-line: var(--dtgs-ui-line, #e2e8f0);
+  --pti-line-soft: var(--dtgs-ui-line-soft, #eef2f6);
+  --pti-field: var(--dtgs-ui-field, #cbd5e1);
+  --pti-card: var(--dtgs-ui-card, #fff);
+  --pti-input: var(--dtgs-ui-input, #fff);
+  --pti-surface: var(--dtgs-ui-surface, #f8fafc);
+  --pti-danger: var(--dtgs-ui-danger, #dc2626);
+  --pti-danger-soft: var(--dtgs-ui-danger-soft, #fef2f2);
+  --pti-icon-bg: var(--dtgs-ui-accent-soft, #e6f6f7);
   --pti-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.1);
   --pti-radius: 14px;
   --pti-control: 34px;
@@ -111,37 +117,37 @@
   height: 38px;
   padding: 0 18px !important;
   border: 1px solid transparent !important;
-  background: var(--pti-navy) !important;
+  background: var(--pti-main) !important;
   color: #fff !important;
   font-size: 14px !important;
 }
 .supsystic-plugin .stb-pti .button.stb-pti-primary .fa {
-  color: var(--pti-cyan-ink);
+  color: #fff;
 }
 .supsystic-plugin .stb-pti .button.stb-pti-primary:hover,
 .supsystic-plugin .stb-pti .button.stb-pti-primary:focus {
-  background: #2f4560 !important;
+  background: var(--pti-main-hover) !important;
   color: #fff !important;
 }
 .supsystic-plugin .stb-pti .button.stb-pti-secondary {
   height: var(--pti-control);
   padding: 0 14px !important;
-  border: 1px solid var(--pti-accent) !important;
-  background: var(--pti-accent) !important;
-  color: #fff !important;
+  border: 1px solid var(--pti-line) !important;
+  background: var(--pti-card) !important;
+  color: var(--pti-text) !important;
   font-size: 13px !important;
 }
 .supsystic-plugin .stb-pti .button.stb-pti-secondary:hover,
 .supsystic-plugin .stb-pti .button.stb-pti-secondary:focus {
-  border-color: var(--pti-accent-hover) !important;
-  background: var(--pti-accent-hover) !important;
-  color: #fff !important;
+  border-color: var(--pti-accent) !important;
+  background: var(--pti-card) !important;
+  color: var(--pti-accent) !important;
 }
 .supsystic-plugin .stb-pti .button.stb-pti-small {
   height: 30px;
   padding: 0 11px !important;
   border: 1px solid var(--pti-line) !important;
-  background: #fff !important;
+  background: var(--pti-card) !important;
   color: var(--pti-text) !important;
   font-size: 12px !important;
   font-weight: 600;
@@ -164,11 +170,11 @@
 .supsystic-plugin .stb-pti .button[disabled] {
   border-color: var(--pti-line) !important;
   background: var(--pti-line-soft) !important;
-  color: #94a3b8 !important;
+  color: var(--pti-faint) !important;
   cursor: default;
 }
 .supsystic-plugin .stb-pti .button:disabled .fa {
-  color: #94a3b8;
+  color: var(--pti-faint);
 }
 .supsystic-plugin .stb-pti .button:focus-visible,
 .supsystic-plugin .stb-pti .stb-pti-link:focus-visible,
@@ -224,30 +230,30 @@
   gap: 14px;
   margin-bottom: var(--pti-gap);
   padding: 16px 18px;
-  border: 1px solid rgba(127, 248, 239, 0.18);
+  border: 1px solid var(--pti-accent-line);
   border-radius: var(--pti-radius);
-  background: var(--pti-navy);
+  background: var(--pti-accent-soft);
   box-shadow: var(--pti-shadow);
-  color: #cbd5e1;
+  color: var(--pti-text);
 }
 .stb-pti-welcome-icon {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: rgba(127, 248, 239, 0.12);
-  color: var(--pti-cyan-ink);
+  background: var(--pti-card);
+  color: var(--pti-accent);
 }
 .supsystic-plugin .stb-pti .stb-pti-welcome h3 {
   margin: 0;
   padding: 0;
-  color: #fff;
+  color: var(--pti-ink);
   font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
 }
 .supsystic-plugin .stb-pti .stb-pti-welcome p {
   margin: 3px 0 0;
-  color: #cbd5e1;
+  color: var(--pti-text);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -270,7 +276,7 @@
   padding: 12px 14px;
   border: 1px solid var(--pti-line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--pti-card);
   box-shadow: var(--pti-shadow);
 }
 .stb-pti-step-num {
@@ -316,7 +322,7 @@
 }
 .stb-pti-steps li.is-current .stb-pti-step-num {
   border-color: var(--pti-accent);
-  background: #fff;
+  background: var(--pti-card);
   color: var(--pti-accent);
 }
 .stb-pti-steps li.is-done .stb-pti-step-num {
@@ -338,7 +344,7 @@
   min-width: 0;
   border: 1px solid var(--pti-line);
   border-radius: var(--pti-radius);
-  background: #fff;
+  background: var(--pti-card);
   box-shadow: var(--pti-shadow);
 }
 .stb-pti-card-head {
@@ -413,9 +419,9 @@
   height: 18px;
   margin: 0;
   padding: 0;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--pti-field);
   border-radius: 5px;
-  background: #fff;
+  background: var(--pti-input);
   box-shadow: none;
   vertical-align: middle;
   cursor: pointer;
@@ -512,7 +518,7 @@
   border-bottom: 0;
 }
 .stb-pti-row:hover {
-  background: #fbfdfe;
+  background: var(--pti-surface);
 }
 .stb-pti-row .stb-pti-check {
   align-self: center;
@@ -604,11 +610,11 @@
 }
 .stb-pti-pill-working {
   border-color: var(--pti-accent-line);
-  background: #fff;
+  background: var(--pti-card);
   color: var(--pti-accent);
 }
 .stb-pti-pill-error {
-  border-color: #fecdca;
+  border-color: color-mix(in srgb, var(--pti-danger) 30%, var(--pti-card));
   background: var(--pti-danger-soft);
   color: var(--pti-danger);
 }
@@ -666,7 +672,7 @@
   margin-left: 4px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--pti-card);
   color: var(--pti-muted);
   font-size: 11px;
   font-weight: 600;
@@ -754,10 +760,10 @@
   gap: 14px;
   margin-top: var(--pti-gap);
   padding: 14px 16px;
-  border: 1px solid rgba(127, 248, 239, 0.18);
+  border: 1px solid var(--pti-accent-line);
   border-radius: 12px;
-  background: radial-gradient(120% 140% at 0% 0%, rgba(14, 138, 147, 0.32) 0%, rgba(14, 138, 147, 0) 55%), var(--pti-navy);
-  color: #cbd5e1;
+  background: radial-gradient(120% 140% at 0% 0%, var(--pti-accent-soft) 0%, transparent 55%), var(--pti-card);
+  color: var(--pti-text);
 }
 .stb-pti-coupon-icon {
   display: inline-flex;
@@ -767,8 +773,8 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(127, 248, 239, 0.12);
-  color: var(--pti-cyan-ink);
+  background: var(--pti-accent-soft);
+  color: var(--pti-accent);
 }
 .stb-pti-coupon-text {
   display: flex;
@@ -778,7 +784,7 @@
   min-width: 0;
 }
 .stb-pti-coupon-text strong {
-  color: #fff;
+  color: var(--pti-ink);
   font-size: 14px;
   font-weight: 650;
   line-height: 1.4;
@@ -788,10 +794,10 @@
   line-height: 1.45;
 }
 .stb-pti-coupon-code {
-  color: var(--pti-cyan-ink);
+  color: var(--pti-accent-hover);
   font-weight: 800;
   letter-spacing: 0.04em;
-  text-decoration: underline dashed rgba(127, 248, 239, 0.6);
+  text-decoration: underline dashed var(--pti-accent);
   text-underline-offset: 3px;
 }
 .supsystic-plugin .stb-pti .stb-pti-coupon-button {
@@ -802,8 +808,8 @@
   height: var(--pti-control);
   padding: 0 14px;
   border-radius: 9px;
-  background: var(--pti-cyan-ink);
-  color: #10233a;
+  background: var(--pti-ink);
+  color: var(--pti-card);
   font-size: 13px;
   font-weight: 700;
   line-height: 1;
@@ -812,8 +818,8 @@
 }
 .supsystic-plugin .stb-pti .stb-pti-coupon-button:hover,
 .supsystic-plugin .stb-pti .stb-pti-coupon-button:focus {
-  background: #fff;
-  color: #10233a;
+  background: var(--pti-main);
+  color: #fff;
 }
 .supsystic-plugin .stb-pti .stb-pti-note {
   margin: var(--pti-gap) 0 0;
@@ -868,7 +874,7 @@
 }
 .stb-pti-replaced {
   border-top: 1px solid var(--pti-line);
-  background: #fcfdfe;
+  background: var(--pti-surface);
 }
 .stb-pti-replaced-head {
   display: flex;
@@ -947,7 +953,7 @@
   overflow: auto;
   border: 1px solid var(--pti-line);
   border-radius: var(--pti-radius);
-  background: #fff;
+  background: var(--pti-card);
   box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.45);
   color: var(--pti-text);
   transform: translateY(calc(var(--wp-admin--admin-bar--height, 32px) / 2));
@@ -985,11 +991,11 @@
 }
 .supsystic-plugin .stb-pti .stb-pti-dialog .button.stb-pti-secondary {
   border-color: var(--pti-line) !important;
-  background: #fff !important;
+  background: var(--pti-card) !important;
   color: var(--pti-text) !important;
 }
 .supsystic-plugin .stb-pti .stb-pti-dialog .button.stb-pti-secondary:hover {
-  border-color: #cbd5e1 !important;
+  border-color: var(--pti-field) !important;
   background: var(--pti-surface) !important;
 }
 
@@ -1002,9 +1008,9 @@
   max-width: min(420px, calc(100vw - 48px));
   padding: 10px 14px;
   border-radius: 10px;
-  background: #10233a;
+  background: var(--pti-ink);
   box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.5);
-  color: #fff;
+  color: var(--pti-card);
   font-size: 13px;
   line-height: 1.4;
   overflow-wrap: anywhere;

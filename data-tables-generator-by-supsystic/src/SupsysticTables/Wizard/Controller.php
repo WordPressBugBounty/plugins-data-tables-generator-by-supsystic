@@ -22,7 +22,13 @@ class SupsysticTables_Wizard_Controller extends SupsysticTables_Core_BaseControl
     if (!$this->_checkNonce($request)) {
       die();
     }
-    $answers = json_decode((string) wp_unslash($request->post->get('answers')), true);
+    // The plugin's request holds $_POST as it was before WordPress added its slashes: read it as it is, and
+    // unslash only a value that was copied later. Pasted data with a quote, a backslash or a line break stays.
+    $raw = (string) $request->post->get('answers');
+    $answers = json_decode($raw, true);
+    if (!is_array($answers)) {
+      $answers = json_decode(wp_unslash($raw), true);
+    }
     if (!is_array($answers)) {
       return $this->ajaxError($this->translate('The answers of the wizard could not be read. Please try again.'));
     }

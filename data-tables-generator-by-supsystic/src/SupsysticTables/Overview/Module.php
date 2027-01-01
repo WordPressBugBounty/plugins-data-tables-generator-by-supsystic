@@ -35,15 +35,16 @@ class SupsysticTables_Overview_Module extends SupsysticTables_Core_BaseModule
       return;
     }
 
-    $ui->add($ui->createStyle('supsystic-tables-overview-css')->setHookName($hook)->setModuleSource($this, 'css/overview.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-overview-7'));
-    $ui->add($ui->createScript('supsystic-tables-overview-js')->setHookName($hook)->setModuleSource($this, 'js/overview.settings.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-overview-7'));
-    $ui->add($ui->createStyle('supsystic-tables-overview-classic-demo')->setHookName($hook)->setModuleSource($this, 'css/classic-demo.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-demo-2'));
-    $ui->add($ui->createScript('supsystic-tables-overview-classic-demo')->setHookName($hook)->setModuleSource($this, 'js/classic-demo.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($version . '-demo-2'));
+    // The Overview of Photo Gallery by Supsystic: what to make, what was made last, what it can do (views/index.twig)
+    $dir = $this->getLocation() . '/assets';
+    $ov = '-ov-' . max((int) @filemtime($dir . '/css/overview.css'), (int) @filemtime($dir . '/js/overview.js'));
+    $ui->add($ui->createStyle('supsystic-tables-overview-css')->setHookName($hook)->setModuleSource($this, 'css/overview.css')->setCachingAllowed($cachingAllowed)->setVersion($version . $ov));
+    $ui->add($ui->createScript('supsystic-tables-overview-js')->setHookName($hook)->setModuleSource($this, 'js/overview.js')->setCachingAllowed($cachingAllowed)->setVersion($version . $ov));
     if ($this->showProOffer()) {
       $ui->add($ui->createStyle('supsystic-tables-overview-pro-offer-css')->setHookName($hook)->setModuleSource($this, 'css/pro-offer.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-pro-offer-3'));
       $ui->add($ui->createScript('supsystic-tables-overview-pro-offer-js')->setHookName($hook)->setModuleSource($this, 'js/pro-offer.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-pro-offer-2'));
       // The price matrix of supsystic.com (licence switch, 1 Year and Lifetime with renewal, the Bundle under them)
-      $ui->add($ui->createStyle('supsystic-tables-overview-pricing')->setHookName($hook)->setModuleSource($this, 'pricing-component/sup-pricing.css')->setCachingAllowed($cachingAllowed)->setVersion('2026.12.02-2'));
+      $ui->add($ui->createStyle('supsystic-tables-overview-pricing')->setHookName($hook)->setModuleSource($this, 'pricing-component/sup-pricing.css')->setCachingAllowed($cachingAllowed)->setVersion('2026.12.30'));
       $ui->add($ui->createScript('supsystic-tables-overview-pricing')->setHookName($hook)->setModuleSource($this, 'pricing-component/sup-pricing.js')->setCachingAllowed($cachingAllowed)->setVersion('2026.12.02'));
     }
   }

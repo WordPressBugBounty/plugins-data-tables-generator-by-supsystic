@@ -44,7 +44,7 @@
                 <a href="#stb-anl-features" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-magic" aria-hidden="true"></i><span>{{ environment.translate('Features') }}</span></a>
                 <a href="#stb-anl-appearance" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-columns" aria-hidden="true"></i><span>{{ environment.translate('Appearance') }}</span></a>
                 <a href="#stb-anl-text" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-shopping-cart" aria-hidden="true"></i><span>{{ environment.translate('Catalog') }}</span></a>
-                <a href="#stb-anl-design" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-paint-brush" aria-hidden="true"></i><span>{{ environment.translate('Design') }}</span>{% if not wooAdvancedAllowed %}<i class="fa fa-diamond stb-tab-pro" aria-hidden="true"></i>{% endif %}</a>
+                <a href="#stb-anl-design" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-paint-brush" aria-hidden="true"></i><span>{{ environment.translate('Design') }}</span></a>
                 <a href="#stb-anl-export" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-download" aria-hidden="true"></i><span>{{ environment.translate('Export') }}</span>{% if not wooAdvancedAllowed %}<i class="fa fa-diamond stb-tab-pro" aria-hidden="true"></i>{% endif %}</a>
                 <a href="#stb-anl-translate" class="stb-anchor-nav-links" role="tab"><i class="fa fa-fw fa-language" aria-hidden="true"></i><span>{{ environment.translate('Translate') }}</span></a>
                 {% if not wooAdvancedAllowed %}
@@ -272,6 +272,7 @@
                                                     {% set dataTextAlign = col.text_align|default('') %}
                                                     {% set dataVerticalAlign = col.vertical_align|default('') %}
                                                     {% set dataShowPriceSearchInputs = col.show_price_search_inputs|default('') %}
+                                                    {% set dataImageSize = col.image_size|default('') %}
 
                                                     {% if dataNNDisplay in [1, '1'] and dataNN is not empty %}
                                                         {% set contentName = dataNN %}
@@ -291,6 +292,7 @@
                                                     {% set dataTextAlign = '' %}
                                                     {% set dataVerticalAlign = '' %}
                                                     {% set dataShowPriceSearchInputs = '' %}
+                                                    {% set dataImageSize = '' %}
                                                     {% set contentName = col.name %}
                                                 {% endif %}
 
@@ -308,6 +310,7 @@
                                                      data-text-align="{{ dataTextAlign }}"
                                                      data-vertical-align="{{ dataVerticalAlign }}"
                                                      data-show-price-search-inputs="{{ dataShowPriceSearchInputs }}"
+                                                     data-image-size="{{ dataImageSize }}"
                                                      data-slug="{{ dataSlug }}"
                                                 >
                                                     <div class="content">{{ woo_column_name(contentName) }}</div>
@@ -1131,9 +1134,6 @@
                                 <div class="setting-label">
                                     <label for="woo-design-enabled">
                                         {{ environment.translate('Enable custom design') }}
-                                        {% if not wooAdvancedAllowed %}
-                                            <a target="_blank" rel="noopener" class="supsystic-pro-feature woo-pro-tag" href="{{ wooProUrl }}">PRO</a>
-                                        {% endif %}
                                         {{ tooltip.icon(environment.translate('Apply custom WooCommerce product table colors without affecting standard data tables. Works on the frontend only.')) }}
                                     </label>
                                 </div>
@@ -1146,6 +1146,9 @@
                                 <div class="setting-label">
                                     <label for="woo-design-preset">
                                         {{ environment.translate('Style Preset') }}
+                                        {% if not wooAdvancedAllowed %}
+                                            <a target="_blank" rel="noopener" class="supsystic-pro-feature woo-pro-tag" href="{{ wooProUrl }}">PRO</a>
+                                        {% endif %}
                                         {{ tooltip.icon(environment.translate('Apply a ready-made storefront preset. Presets update table colors, typography, pagination, and the basic WooCommerce catalog UI below the table controls.')) }}
                                     </label>
                                 </div>
@@ -1952,6 +1955,16 @@
                     <option value="top">{{ environment.translate('Top') }}</option>
                     <option value="middle">{{ environment.translate('Middle') }}</option>
                     <option value="bottom">{{ environment.translate('Bottom') }}</option>
+                </select>
+                <label class="stPropertiesFieldLabel stPropertiesImageSizeLabel stHidden" for="st-column-image-size">
+                    <span class="stPropertiesLabelRow">
+                        <span class="stPropertiesLabelText">{{ environment.translate('Image size') }}</span>
+                    </span>
+                </label>
+                <select id="st-column-image-size" class="stColumnImageSizeInput stHidden">
+                    <option value="">{{ environment.translate('Default') }}</option>
+                    <option value="small">{{ environment.translate('Small') }}</option>
+                    <option value="large">{{ environment.translate('Large') }}</option>
                 </select>
                 <label class="stPropertiesPriceSearchInputsLabel stHidden">
                     <input type="checkbox" class="stColumnShowPriceSearchInputsInput stHidden" {% if not wooAdvancedAllowed %}disabled="disabled"{% endif %} />

@@ -601,10 +601,10 @@ class SupsysticTables_Pricing_Module extends SupsysticTables_Core_BaseModule
     $version = $environment->getConfig()->get('plugin_version') . '-pricing-ui-92';
     $ui->add($ui->createStyle('supsystic-pricing-grapes-css')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'css/grapes.min.css')->setVersion($version));
     $ui->add($ui->createStyle('supsystic-pricing-icons-css')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'css/font-awesome.min.css')->setVersion($version));
-    $ui->add($ui->createStyle('supsystic-pricing-editor-css')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'css/pricing.editor.css')->setVersion($version . '-palette-2'));
+    $ui->add($ui->createStyle('supsystic-pricing-editor-css')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'css/pricing.editor.css')->setVersion($version . '-palette-4'));
     $ui->add($ui->createScript('supsystic-pricing-grapes-js')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'js/grapes.js')->setVersion($version));
     $ui->add($ui->createScript('supsystic-pricing-style-bg-js')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'js/grapes.style.bg.min.js')->setVersion($version)->addDependency('supsystic-pricing-grapes-js'));
-    $ui->add($ui->createScript('supsystic-pricing-editor-js')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'js/pricing.editor.js')->setVersion($version . '-save-error-1')->addDependency('jquery')->addDependency('tables-core')->addDependency('tables-chosen')->addDependency('supsystic-pricing-grapes-js')->addDependency('supsystic-pricing-style-bg-js'));
+    $ui->add($ui->createScript('supsystic-pricing-editor-js')->setHookName('admin_enqueue_scripts')->setModuleSource($this, 'js/pricing.editor.js')->setVersion($version . '-save-error-1-font')->addDependency('jquery')->addDependency('tables-core')->addDependency('tables-chosen')->addDependency('supsystic-pricing-grapes-js')->addDependency('supsystic-pricing-style-bg-js'));
   }
 
   public function enqueueEditorDependencies()

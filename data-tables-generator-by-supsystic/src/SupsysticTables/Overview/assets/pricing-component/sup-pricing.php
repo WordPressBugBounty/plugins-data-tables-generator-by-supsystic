@@ -132,7 +132,10 @@ if (!function_exists('sup_pr_render')) {
         . '<h3 class="sup-pr-bndl-title" id="' . sup_pr_e($id . '-bndl') . '">' . sup_pr_e(__($bundle['title'], 'data-tables-generator-by-supsystic')) . ' <span>' . sup_pr_e(__($bundle['titleAccent'], 'data-tables-generator-by-supsystic')) . '</span></h3>'
         . '<p class="sup-pr-bndl-sub">' . sup_pr_e(__($bundle['sub'], 'data-tables-generator-by-supsystic')) . '</p><ul class="sup-pr-bndl-chips" aria-label="' . sup_pr_e(__('Included PRO plugins', 'data-tables-generator-by-supsystic')) . '">';
       foreach ($bundle['chips'] as $c) {
-        $o .= '<li class="sup-pr-bndl-chip' . ($c[0] === (isset($cfg['current']) ? $cfg['current'] : '') ? ' is-current' : '') . '" style="--c:' . sup_pr_e($c[2]) . '">' . sup_pr_e($c[1]) . '</li>';
+        // a chip with a line about the product (CES) takes a row of its own: the name in its color, then the line
+        $wide = !empty($c[3]);
+        $label = $wide ? '<span><b>' . sup_pr_e($c[1]) . '</b> — ' . sup_pr_e(__($c[3], 'data-tables-generator-by-supsystic')) . '</span>' : sup_pr_e($c[1]);
+        $o .= '<li class="sup-pr-bndl-chip' . ($wide ? ' is-wide' : '') . ($c[0] === (isset($cfg['current']) ? $cfg['current'] : '') ? ' is-current' : '') . '" style="--c:' . sup_pr_e($c[2]) . '">' . $label . '</li>';
       }
       $o .= '</ul><p class="sup-pr-bndl-safe">' . $I['shield'] . sup_pr_e(__('30-day money-back guarantee', 'data-tables-generator-by-supsystic')) . '</p></div>';
       foreach ($sizes as $t => $size) {

@@ -76,7 +76,7 @@ class SupsysticTables_Woocommerce_Controller extends SupsysticTables_Core_BaseCo
     if (!empty($woo['exclude_productids'])) {
       $labels[] = $this->translate('Excluded products');
     }
-    if (!empty($woo['design']) && is_array($woo['design'])) {
+    if (!empty($woo['design']) && is_array($woo['design']) && !$this->getEnvironment()->getModule('woocommerce')->isFreeWooDesign($woo['design'])) {
       foreach ($this->getWooDesignDefaults() as $key => $default) {
         if (isset($woo['design'][$key]) && is_scalar($woo['design'][$key]) && (string) $woo['design'][$key] !== (string) $default) {
           $labels[] = $this->translate('Custom design');
@@ -546,6 +546,12 @@ class SupsysticTables_Woocommerce_Controller extends SupsysticTables_Core_BaseCo
       $clean['auto_categories_list'] = !empty($woocommerce['auto_categories_list']) ? implode(',', $this->sanitizeCategoryIds(explode(',', $woocommerce['auto_categories_list']))) : '';
       $clean['exclude_productids'] = !empty($woocommerce['exclude_productids']) ? implode(',', $this->sanitizeIds(explode(',', $woocommerce['exclude_productids']))) : '';
       $clean['design'] = $this->sanitizeDesignSettings($design);
+    } else {
+      // The free version keeps a design only when it is one of the free palettes
+      $freeDesign = $this->sanitizeDesignSettings($design);
+      if ($this->getEnvironment()->getModule('woocommerce')->isFreeWooDesign($freeDesign)) {
+        $clean['design'] = $freeDesign;
+      }
     }
 
     if (!empty($woocommerce['translations']) && is_array($woocommerce['translations'])) {
@@ -840,6 +846,7 @@ class SupsysticTables_Woocommerce_Controller extends SupsysticTables_Core_BaseCo
         'text_align' => $this->isAdvancedWooAllowed() && !empty($column['text_align']) && in_array($column['text_align'], ['left', 'center', 'right'], true) ? $column['text_align'] : '',
         'vertical_align' => $this->isAdvancedWooAllowed() && !empty($column['vertical_align']) && in_array($column['vertical_align'], ['top', 'middle', 'bottom'], true) ? $column['vertical_align'] : '',
         'show_price_search_inputs' => $this->isAdvancedWooAllowed() && !empty($column['show_price_search_inputs']) ? 1 : 0,
+        'image_size' => !empty($column['image_size']) && in_array($column['image_size'], ['small', 'large'], true) ? $column['image_size'] : '',
       ];
 
       if ($cleanColumn['slug'] !== '') {

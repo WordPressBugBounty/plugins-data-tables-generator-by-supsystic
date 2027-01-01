@@ -1,21 +1,26 @@
 /* The Settings page: the same cards and controls as the settings of a table */
 .stb-gs {
-  --stb-accent: #377dff;
-  --stb-accent-hover: #2366e8;
-  --stb-accent-soft: #eaf2ff;
-  --stb-ink: #0f172a;
-  --stb-text: #334155;
-  --stb-muted: #64748b;
-  --stb-line: #e2e8f0;
-  --stb-line-soft: #f1f5f9;
-  --stb-surface: #f8fafc;
-  --stb-navy: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%);
-  --stb-cyan: #4ae8ea;
-  --stb-cyan-ink: #7ff8ef;
-  --stb-brand: linear-gradient(135deg, #4ae8ea 0%, #377dff 100%);
-  --stb-icon-bg: linear-gradient(145deg, rgba(74, 232, 234, 0.22), rgba(55, 125, 255, 0.16));
-  --stb-icon-ink: #1f5fd6;
-  --stb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.1);
+  /* the tokens of the plugin (Design/assets/css/admin.css, dark values in dark.css) */
+  --stb-accent: var(--dtgs-ui-accent, #0e8a93);
+  --stb-accent-hover: var(--dtgs-ui-main-hover, #0b6b73);
+  --stb-accent-soft: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-ink: var(--dtgs-ui-ink, #13202e);
+  --stb-text: var(--dtgs-ui-text, #334155);
+  --stb-muted: var(--dtgs-ui-muted, #64748b);
+  --stb-line: var(--dtgs-ui-line, #e2e8f0);
+  --stb-line-soft: var(--dtgs-ui-line-soft, #eef2f6);
+  --stb-surface: var(--dtgs-ui-surface, #f8fafc);
+  --stb-card: var(--dtgs-ui-card, #fff);
+  --stb-input: var(--dtgs-ui-input, #fff);
+  --stb-field: var(--dtgs-ui-field, #cbd5e1);
+  --stb-navy: var(--dtgs-ui-main, #0b7f88);
+  --stb-cyan: var(--dtgs-ui-accent, #0e8a93);
+  --stb-cyan-ink: #fff;
+  --stb-brand: var(--dtgs-ui-accent, #0e8a93);
+  --stb-icon-bg: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-icon-ink: var(--dtgs-ui-accent, #0e8a93);
+  --stb-shadow: none;
+  --stb-field-w: 300px;
   padding: 10px 20px 24px 0;
   color: var(--stb-text);
 }
@@ -84,7 +89,7 @@
 }
 .supsystic-plugin .stb-gs .stb-gs-actions .button:hover,
 .supsystic-plugin .stb-gs .stb-gs-actions .button:focus {
-  background: #2f4560 !important;
+  background: var(--stb-accent-hover) !important;
   color: #fff !important;
 }
 
@@ -109,7 +114,7 @@
 .stb-gs-card {
   border: 1px solid var(--stb-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--stb-card);
   box-shadow: var(--stb-shadow);
 }
 .stb-gs-card-head {
@@ -216,16 +221,16 @@
   height: 34px;
   margin: 0;
   padding: 0 10px !important;
-  border: 1px solid #d5dde8 !important;
+  border: 1px solid var(--stb-field) !important;
   border-radius: 8px;
-  background: #fff !important;
+  background: var(--stb-input) !important;
   box-shadow: none;
   color: var(--stb-ink) !important;
   font-size: 13px;
 }
 .supsystic-plugin .stb-gs input[type='text']:focus {
   border-color: var(--stb-accent) !important;
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
   outline: none;
 }
 .supsystic-plugin .stb-gs input.stb-gs-number {
@@ -252,9 +257,9 @@
   max-width: none;
   min-height: 34px;
   margin: 0;
-  border: 1px solid #d5dde8;
+  border: 1px solid var(--stb-field);
   border-radius: 8px;
-  background-color: #fff;
+  background-color: var(--stb-input);
   box-shadow: none;
   color: var(--stb-ink);
   font-size: 13px;
@@ -265,7 +270,7 @@
 }
 .wp-core-ui .stb-gs select:focus {
   border-color: var(--stb-accent);
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
   color: var(--stb-ink);
 }
 
@@ -279,7 +284,7 @@
   margin: 0;
   border: 0;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: var(--stb-field);
   cursor: pointer;
   transition: background-color 0.18s;
 }
@@ -297,7 +302,7 @@
   pointer-events: none;
 }
 .stb-gs .icheckbox_minimal.hover {
-  background: #b4c0d0;
+  background: var(--dtgs-ui-faint, #94a3b8);
 }
 .stb-gs .icheckbox_minimal.checked {
   background: var(--stb-brand);
@@ -306,7 +311,7 @@
   transform: translateX(16px);
 }
 .stb-gs .icheckbox_minimal.disabled {
-  background: #e2e8f0;
+  background: var(--stb-line);
   cursor: not-allowed;
 }
 
@@ -318,14 +323,14 @@
 .stb-gs .chosen-container-multi .chosen-choices {
   min-height: 34px;
   padding: 3px 5px;
-  border: 1px solid #d5dde8;
+  border: 1px solid var(--stb-field);
   border-radius: 8px;
-  background: #fff;
+  background: var(--stb-input);
   box-shadow: none;
 }
 .stb-gs .chosen-container-active .chosen-choices {
   border-color: var(--stb-accent);
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
 }
 .stb-gs .chosen-container-multi .chosen-choices li.search-choice {
   margin: 2px 4px 2px 0;
@@ -384,7 +389,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 9px 12px;
-  border: 1px dashed #c9d5e2;
+  border: 1px dashed var(--stb-field);
   border-radius: 8px;
   background: var(--stb-surface);
   color: var(--stb-muted);
@@ -439,4 +444,142 @@
   [dir='rtl'] .stb-gs {
     padding-left: 0;
   }
+}
+
+/* =====================================================================================================================
+   The look of Photo Gallery by Supsystic: the name of the page is in the top bar (no second heading), its lead line
+   and Save stay; one column of sections of one width, each with a light head and a teal icon; rows of a label on the
+   left and a field of one width on the right
+   ===================================================================================================================== */
+.supsystic-plugin .stb-gs {
+  max-width: 920px;
+  padding: 0;
+}
+.supsystic-plugin .stb-gs .stb-gs-head {
+  min-height: 36px;
+  margin: 0 0 16px;
+}
+.supsystic-plugin .stb-gs .stb-gs-title-icon,
+.supsystic-plugin .stb-gs .stb-gs-title h2 {
+  display: none;
+}
+.supsystic-item.stb-gs .stb-gs-title p {
+  margin: 0;
+}
+.supsystic-plugin .stb-gs .stb-gs-actions .button {
+  height: 36px;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+.supsystic-container .stb-gs-cards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.supsystic-container .stb-gs-cards > * {
+  grid-row: auto;
+  grid-column: auto;
+}
+.supsystic-plugin .stb-gs .stb-gs-card {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.supsystic-plugin .stb-gs .stb-gs-card-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--stb-line);
+  background: var(--stb-surface);
+}
+.supsystic-plugin .stb-gs .stb-gs-card-icon {
+  width: 34px;
+  height: 34px;
+}
+.supsystic-plugin .stb-gs .stb-gs-card-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.supsystic-item.stb-gs .stb-gs-card-head p {
+  font-size: 13px;
+}
+.supsystic-plugin .stb-gs .stb-gs-card-body {
+  padding: 0 0 4px;
+}
+.supsystic-plugin .stb-gs .stb-gs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stb-field-w);
+  align-items: center;
+  gap: 6px 20px;
+  padding: 12px 20px;
+}
+.supsystic-plugin .stb-gs .stb-gs-row.stb-gs-stacked {
+  display: grid;
+}
+.supsystic-plugin .stb-gs .stb-gs-row.stb-gs-stacked .setting-control {
+  display: block;
+  margin-top: 0;
+}
+.supsystic-plugin .stb-gs .stb-gs-row.stb-gs-sub {
+  margin-top: -10px;
+  padding-top: 0;
+  padding-left: 34px;
+}
+.supsystic-plugin .stb-gs .setting-description label {
+  color: var(--stb-ink);
+  font-weight: 500;
+}
+.supsystic-plugin .stb-gs .setting-control {
+  justify-content: flex-start;
+  min-width: 0;
+}
+/* a switch sits at the end of its field, a number field fills it */
+.supsystic-plugin .stb-gs .setting-control:has(> .icheckbox_minimal:only-child) {
+  justify-content: flex-end;
+}
+.supsystic-plugin .stb-gs .setting-control select,
+.supsystic-plugin .stb-gs .setting-control > input[type='text'],
+.supsystic-plugin .stb-gs .setting-control .chosen-container,
+.supsystic-plugin .stb-gs input.stbCopyTextCode,
+.supsystic-plugin .stb-gs .table-load-ajax-enabled input.stbCopyTextCode {
+  width: 100% !important;
+  max-width: none;
+  min-width: 0;
+}
+.stb-gs-card-language select {
+  max-width: none;
+}
+.supsystic-plugin .stb-gs .table-load-ajax-enabled .setting-control {
+  flex-wrap: nowrap;
+}
+.supsystic-plugin .stb-gs .table-load-ajax-enabled .setting-control input.stbCopyTextCode {
+  flex: 1 1 auto;
+  width: auto !important;
+}
+.supsystic-plugin .stb-gs .stb-gs-card-body > :not(.stb-gs-row) {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+.supsystic-plugin .stb-gs .stb-gs-pro {
+  background: #2bc4c6;
+  color: #fff;
+}
+@media (max-width: 782px) {
+  .supsystic-plugin .stb-gs .stb-gs-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .supsystic-plugin .stb-gs .setting-control:has(> .icheckbox_minimal:only-child) {
+    justify-content: flex-start;
+  }
+}
+[dir='rtl'] .supsystic-plugin .stb-gs {
+  padding: 0;
+}
+[dir='rtl'] .supsystic-plugin .stb-gs .stb-gs-row.stb-gs-sub {
+  padding-right: 34px;
+  padding-left: 20px;
+}
+/* "rows per page" is a row of its own like the others; its label starts with a capital as the other labels */
+.supsystic-plugin .stb-gs .stb-gs-rows-per-page .setting-description label {
+  display: inline-block;
+}
+.supsystic-plugin .stb-gs .stb-gs-rows-per-page .setting-description label::first-letter {
+  text-transform: uppercase;
 }

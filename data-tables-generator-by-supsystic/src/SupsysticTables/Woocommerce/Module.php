@@ -315,7 +315,7 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
 
   public function applyWooDesignStyles($table)
   {
-    if (!$this->isWooProductTable($table) || !$this->getEnvironment()->isPro()) {
+    if (!$this->isWooProductTable($table)) {
       return $table;
     }
 
@@ -325,7 +325,7 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
       ? $table->woo_settings['woocommerce']['design']
       : [];
 
-    if (empty($design['enabled'])) {
+    if (empty($design['enabled']) || (!$this->getEnvironment()->isPro() && !$this->isFreeWooDesign($design))) {
       return $table;
     }
 
@@ -1072,6 +1072,7 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
         'name' => $env->translate($preset['name']),
         'collection' => $env->translate($preset['collection']),
         'tone' => $preset['tone'],
+        'pro' => !empty($preset['pro']),
         'description' => $env->translate($preset['description']),
         'design' => [
           'header_text' => $styles['headerFontColor'],
@@ -1110,6 +1111,86 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
     }
 
     return $palettes;
+  }
+
+  /**
+   * The whole design of a palette, as the editor applies it (woocommerce.admin.js buildWooDesignPreset): the checkout and
+   * reset buttons, the price filter and the texts take the colors of the palette, not the WordPress blue of the defaults.
+   * @param string $key Palette key
+   * @return array|null woocommerce[design] with enabled on, or null for an unknown palette
+   */
+  public function getWooPaletteDesign($key)
+  {
+    $palettes = $this->getWooClassicPalettes();
+    if (!isset($palettes[$key])) {
+      return null;
+    }
+    $p = $palettes[$key]['design'];
+    $v = function ($name, $fallback = null) use ($p) {
+      return isset($p[$name]) && $p[$name] !== '' ? $p[$name] : $fallback;
+    };
+    $derived = array_filter([
+      'length_color' => $v('body_text'),
+      'info_color' => $v('body_text'),
+      'description_color' => $v('body_text'),
+      'signature_color' => $v('body_text'),
+      'processing_bg' => $v('body_bg'),
+      'processing_color' => $v('button_bg', $v('price_text', $v('body_text'))),
+      'price_font_size' => $v('body_font_size'),
+      'price_font_weight' => $v('button_font_weight', $v('header_font_weight')),
+      'price_filter_input_text' => $v('input_text'),
+      'price_filter_input_bg' => $v('input_bg'),
+      'price_filter_input_font_size' => $v('body_font_size'),
+      'price_filter_input_font_weight' => $v('body_font_weight'),
+      'price_filter_track' => $v('border_color'),
+      'price_filter_fill' => $v('button_bg'),
+      'price_filter_thumb' => $v('button_bg', $v('price_text')),
+      'checkout_button_text' => $v('button_bg'),
+      'checkout_button_bg' => $v('body_bg'),
+      'checkout_button_font_size' => $v('button_font_size'),
+      'checkout_button_font_weight' => $v('button_font_weight'),
+      'checkout_button_hover_text' => $v('button_hover_text'),
+      'checkout_button_hover_bg' => $v('button_hover_bg'),
+      'reset_button_text' => $v('body_text'),
+      'reset_button_bg' => $v('body_bg'),
+      'reset_button_font_size' => $v('button_font_size'),
+      'reset_button_font_weight' => $v('button_font_weight'),
+      'reset_button_hover_text' => $v('button_hover_text'),
+      'reset_button_hover_bg' => $v('button_bg'),
+    ], function ($value) {
+      return $value !== null;
+    });
+
+    return array_merge($derived, $p, ['enabled' => 'on']);
+  }
+
+  /**
+   * Whether a product table design is one of the free palettes (the free version applies only these).
+   * @param array $design woocommerce[design] settings
+   * @return bool
+   */
+  public function isFreeWooDesign($design)
+  {
+    if (!is_array($design) || empty($design['enabled'])) {
+      return false;
+    }
+    foreach ($this->getWooClassicPalettes() as $palette) {
+      if (!empty($palette['pro'])) {
+        continue;
+      }
+      $same = true;
+      foreach ($palette['design'] as $key => $value) {
+        if (!isset($design[$key]) || strtolower((string) $design[$key]) !== strtolower((string) $value)) {
+          $same = false;
+          break;
+        }
+      }
+      if ($same) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   public function onWoocommerceTabsContentData($data)
@@ -1221,7 +1302,7 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
     $location = untrailingslashit(plugin_dir_url(__FILE__));
 
     if ($this->getEnvironment()->isPluginPage() && $this->getEnvironment()->isModule('tables', 'view') && $this->isWooProductTableView()) {
-      $ui->add($ui->createStyle($prefix . 'woocommerce.admin.css')->setHookName($hookName)->setExternalSource($location . '/assets/css/woocommerce.admin.css')->addDependency('supsystic-tables-settings-ui-css')->setVersion($version . '-ui-8'));
+      $ui->add($ui->createStyle($prefix . 'woocommerce.admin.css')->setHookName($hookName)->setExternalSource($location . '/assets/css/woocommerce.admin.css')->addDependency('supsystic-tables-settings-ui-css')->setVersion($version . '-ui-8-gl2'));
       $ui->add(
         $ui
           ->createScript($prefix . 'woocommerce.admin.js')
@@ -1234,7 +1315,7 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
           ->addDependency('supsystic-tables-datatables-js')
           ->addDependency('supsystic-tables-datatables-responsive-js')
           ->addDependency('supsystic-tables-datetime-moment-js')
-          ->setVersion($version . '-ui-7'),
+          ->setVersion($version . '-ui-7-gl3'),
       );
       $ui->add(
         $ui
@@ -1248,8 +1329,8 @@ class SupsysticTables_Woocommerce_Module extends SupsysticTables_Core_BaseModule
       $ui->add($ui->createStyle($prefix . 'multiple-select.css')->setHookName($hookName)->setExternalSource($location . '/assets/css/multiple-select.css'));
     }
 
-    $ui->add($ui->createScript('tables.view.woo.js')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/js/tables.view.woo.pro.js')->addDependency('tables-core')->setVersion($version . '-ui-2'));
-    $ui->add($ui->createStyle($prefix . 'woocommerce.frontend.css')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/css/woocommerce.frontend.css')->setVersion($version . '-ui-2'));
+    $ui->add($ui->createScript('tables.view.woo.js')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/js/tables.view.woo.pro.js')->addDependency('tables-core')->setVersion($version . '-ui-5'));
+    $ui->add($ui->createStyle($prefix . 'woocommerce.frontend.css')->setHookName($dynamicHookName)->setExternalSource($location . '/assets/css/woocommerce.frontend.css')->setVersion($version . '-ui-6'));
   }
 
   public function getImageSizes()

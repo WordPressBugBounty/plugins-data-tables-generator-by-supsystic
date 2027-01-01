@@ -31,8 +31,8 @@
 
 /* Toolbar */
 #tableToolbar {
-  background-color: #e2dfdf;
-  border: 1px solid #cac4c4;
+  background-color: var(--dtgs-ui-surface, #f8fafc);
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
   padding: 3px;
   margin-bottom: 5px;
 }
@@ -62,8 +62,9 @@
   min-height: 38px;
   border: none;
   background-color: transparent;
+  color: var(--dtgs-ui-text, #334155);
   border-top: 5px solid transparent;
-  border-right: 1px solid #cac4c4;
+  border-right: 1px solid var(--dtgs-ui-line, #e2e8f0);
   border-bottom: 5px solid transparent;
   outline: 0;
   vertical-align: middle;
@@ -81,12 +82,12 @@
   width: 90px;
 }
 #tableToolbar button:hover {
-  -webkit-box-shadow: 0px 0px 1px 2px #beb7b7;
-  -moz-box-shadow: 0px 0px 1px 2px #beb7b7;
-  box-shadow: 0px 0px 1px 2px #beb7b7;
+  -webkit-box-shadow: 0px 0px 1px 2px var(--dtgs-ui-field, #cbd5e1);
+  -moz-box-shadow: 0px 0px 1px 2px var(--dtgs-ui-field, #cbd5e1);
+  box-shadow: 0px 0px 1px 2px var(--dtgs-ui-field, #cbd5e1);
 }
 #tableToolbar .inactive {
-  color: #8e8d8d;
+  color: var(--dtgs-ui-faint, #94a3b8);
 }
 /* Toolbar Dropdown */
 .tool-container .tool-items .tool-item i {
@@ -335,7 +336,7 @@ i.toolbar-word-wrap.word-wrap-visible {
 
 #tableToolbar i.formats-icon {
   font-weight: bold;
-  color: #444444;
+  color: var(--dtgs-ui-text, #334155);
 }
 
 .colorpicker div {
@@ -377,16 +378,22 @@ i.toolbar-word-wrap.word-wrap-visible {
   padding: 2px 5px 2px 7px;
   margin: 2px;
   font-size: 14px;
-  border: 1px solid #ccc;
-  color: #ccc;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0);
+  color: var(--dtgs-ui-faint, #94a3b8);
 }
 .pageCur {
-  border: 1px solid #000 !important;
-  color: #000 !important;
+  border: 1px solid var(--dtgs-ui-ink, #13202e) !important;
+  color: var(--dtgs-ui-ink, #13202e) !important;
 }
 .ui-autocomplete {
   max-height: 200px;
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 20px;
+}
+
+/* Dark look: the grid keeps its own colors; the black picture icons of the toolbar turn light */
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] #tableToolbar i.background-fill-icon,
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] #tableToolbar i.toolbar-word-wrap {
+  filter: invert(1);
 }

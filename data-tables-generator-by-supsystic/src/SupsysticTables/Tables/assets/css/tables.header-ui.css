@@ -1,25 +1,27 @@
 /* Header of the table page: title, shortcode, action buttons and main tabs (see tables.header-ui.js). */
 
-.tables-view {
-  --stb-accent: #377dff;
-  --stb-accent-hover: #2366e8;
-  --stb-accent-soft: #eaf2ff;
-  --stb-ink: #0f172a;
-  --stb-text: #334155;
-  --stb-muted: #64748b;
-  --stb-line: #e2e8f0;
-  --stb-line-soft: #f1f5f9;
-  --stb-surface: #f8fafc;
-  --stb-pro: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%);
-  --stb-pro-ink: #26384c;
-  --stb-pro-soft: #e6fbfb;
-  --stb-navy: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%);
-  --stb-cyan: #4ae8ea;
-  --stb-cyan-ink: #7ff8ef;
-  --stb-brand: linear-gradient(135deg, #4ae8ea 0%, #377dff 100%);
-  --stb-icon-bg: linear-gradient(145deg, rgba(74, 232, 234, 0.22), rgba(55, 125, 255, 0.16));
-  --stb-icon-ink: #1f5fd6;
-  --stb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.1);
+/* .dtgs-bar-shortcode: the shortcode row once the Design module moves it into the top bar */
+.tables-view,
+.dtgs-bar-shortcode {
+  --stb-accent: var(--dtgs-ui-accent, #0e8a93);
+  --stb-accent-hover: var(--dtgs-ui-accent-ink, #0b6e75);
+  --stb-accent-soft: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-ink: var(--dtgs-ui-ink, #13202e);
+  --stb-text: var(--dtgs-ui-text, #334155);
+  --stb-muted: var(--dtgs-ui-muted, #64748b);
+  --stb-line: var(--dtgs-ui-line, #e2e8f0);
+  --stb-line-soft: var(--dtgs-ui-surface-2, #f1f5f9);
+  --stb-surface: var(--dtgs-ui-surface, #f8fafc);
+  --stb-pro: #2bc4c6;
+  --stb-pro-ink: var(--dtgs-ui-accent-ink, #0b6e75);
+  --stb-pro-soft: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-navy: var(--dtgs-ui-main, #0b7f88);
+  --stb-cyan: #2bc4c6;
+  --stb-cyan-ink: var(--dtgs-ui-accent-ink, #0b6e75);
+  --stb-brand: var(--dtgs-ui-accent, #0e8a93);
+  --stb-icon-bg: var(--dtgs-ui-accent-soft, #e6f6f7);
+  --stb-icon-ink: var(--dtgs-ui-accent-ink, #0b6e75);
+  --stb-shadow: var(--dtgs-ui-shadow, 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.1));
 }
 
 /* ---------- Layout: title and shortcode on the left, actions on the right ---------- */
@@ -84,7 +86,7 @@
 }
 .tables-view #stbTableTitleShell .fa {
   margin: 0;
-  color: #94a3b8;
+  color: var(--dtgs-ui-faint, #94a3b8);
   font-size: 13px;
   vertical-align: middle;
   transition: color 0.15s;
@@ -100,7 +102,7 @@
   padding: 0 10px;
   border: 1px solid var(--stb-accent);
   border-radius: 8px;
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
   color: var(--stb-ink);
   font-size: 17px;
   font-weight: 600;
@@ -119,7 +121,7 @@
   flex: 1 1 100%;
   float: none;
   padding: 0;
-  color: #b91c1c;
+  color: var(--dtgs-ui-danger, #dc2626);
   font-size: 12.5px;
 }
 .tables-view #stbTableTitleEditMsg:empty {
@@ -127,14 +129,14 @@
 }
 
 /* ---------- Shortcode: type, code and copy button in one control ---------- */
-.tables-view .stb-shortcode-row {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-row {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
   margin: 8px 0 0;
 }
-.tables-view .stb-shortcode {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode {
   overflow: visible; /* .supRow scrolls by default */
   display: flex;
   flex: 1 1 auto;
@@ -143,37 +145,37 @@
   min-width: 0;
   margin: 0;
   min-height: 38px;
-  border: 1px solid #d5dde8;
+  border: 1px solid var(--dtgs-ui-field, #cbd5e1);
   border-radius: 10px;
-  background: #fff;
+  background: var(--dtgs-ui-input, #fff);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.tables-view .stb-shortcode:before,
-.tables-view .stb-shortcode:after,
-.tables-view .stb-shortcode > .clear {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode:before,
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode:after,
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > .clear {
   content: none;
   display: none;
 }
-.tables-view .stb-shortcode:focus-within {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode:focus-within {
   border-color: var(--stb-accent);
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
 }
-.tables-view .stb-shortcode > div {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > div {
   float: none;
   width: auto;
   max-width: none;
   min-height: 0;
   padding: 0;
 }
-.tables-view .stb-shortcode > .stb-shortcode-type {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > .stb-shortcode-type {
   position: relative;
   flex: none;
   border-right: 1px solid var(--stb-line);
   border-radius: 9px 0 0 9px;
   background: var(--stb-surface);
 }
-.tables-view .stb-shortcode > .stb-shortcode-type:before {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > .stb-shortcode-type:before {
   content: '\f121';
   position: absolute;
   top: 50%;
@@ -184,7 +186,7 @@
   transform: translateY(-50%);
   pointer-events: none;
 }
-.tables-view .stb-shortcode #stbCopyTextCodeExamples {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode #stbCopyTextCodeExamples {
   width: 100%;
   height: 36px !important;
   min-height: 36px;
@@ -194,17 +196,17 @@
   border-radius: 9px 0 0 9px;
   background-color: transparent !important;
   box-shadow: none !important;
-  color: #26384c !important;
+  color: var(--dtgs-ui-ink, #13202e) !important;
   font-size: 13px;
   font-weight: 600;
   line-height: 34px !important;
   cursor: pointer;
 }
-.tables-view .stb-shortcode > .stbCopyTextCodeShowBlock {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > .stbCopyTextCodeShowBlock {
   flex: 1 1 auto;
   min-width: 0;
 }
-.tables-view .stb-shortcode .stbCopyTextCode {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode .stbCopyTextCode {
   display: block;
   width: 100%;
   height: 36px;
@@ -220,11 +222,11 @@
   text-align: left;
   text-overflow: ellipsis;
 }
-.tables-view .stb-shortcode .stbCopyTextCode:focus {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode .stbCopyTextCode:focus {
   outline: none;
   box-shadow: none;
 }
-.tables-view .stb-shortcode-copy {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -235,35 +237,35 @@
   padding: 0 11px;
   border: 0;
   border-radius: 7px;
-  background: var(--stb-navy);
+  background: var(--dtgs-ui-accent-soft, #e6f6f7);
   box-shadow: none;
-  color: #fff;
+  color: var(--dtgs-ui-accent-ink, #0b6e75);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.tables-view .stb-shortcode-copy .fa {
-  color: var(--stb-cyan-ink);
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy .fa {
+  color: inherit;
 }
-.tables-view .stb-shortcode-copy:hover,
-.tables-view .stb-shortcode-copy:focus {
-  background: #2f4560;
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy:hover,
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy:focus {
+  background: var(--dtgs-ui-accent, #0e8a93);
   color: #fff;
   outline: none;
 }
-.tables-view .stb-shortcode-copy:focus-visible {
-  box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.3);
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy:focus-visible {
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.3);
 }
-.tables-view .stb-shortcode-copy.is-done,
-.tables-view .stb-shortcode-copy.is-done:hover {
-  background: #e6fbfb;
-  color: #0b7f84;
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy.is-done,
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy.is-done:hover {
+  background: var(--dtgs-ui-ok-soft, #ecfdf5);
+  color: var(--dtgs-ui-ok, #16825a);
 }
-.tables-view .stb-shortcode-copy.is-done .fa {
-  color: #0b7f84;
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-copy.is-done .fa {
+  color: var(--dtgs-ui-ok, #16825a);
 }
-.tables-view .stb-shortcode-row > .stbTooltipInfo {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-row > .stbTooltipInfo {
   display: flex;
   flex: none;
   align-items: center;
@@ -271,12 +273,12 @@
   padding: 0;
   text-align: center;
 }
-.tables-view .stb-shortcode-row > .stbTooltipInfo .supsystic-tooltip {
-  color: #94a3b8;
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-row > .stbTooltipInfo .supsystic-tooltip {
+  color: var(--dtgs-ui-faint, #94a3b8);
   font-size: 15px;
   transition: color 0.15s;
 }
-.tables-view .stb-shortcode-row > .stbTooltipInfo .supsystic-tooltip:hover {
+:is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode-row > .stbTooltipInfo .supsystic-tooltip:hover {
   color: var(--stb-accent);
 }
 
@@ -294,11 +296,11 @@
   margin: 0;
 }
 .supsystic-plugin .tables-view .control-buttons .button {
-  border: 1px solid #d5dde8 !important;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0) !important;
   border-radius: 9px !important;
-  background: #fff !important;
+  background: var(--dtgs-ui-card, #fff) !important;
   box-shadow: none !important;
-  color: #26384c !important;
+  color: var(--dtgs-ui-text, #334155) !important;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .supsystic-plugin .tables-view .control-buttons .button .fa {
@@ -308,35 +310,35 @@
 .supsystic-plugin .tables-view .control-buttons .button:hover,
 .supsystic-plugin .tables-view .control-buttons .button:focus {
   border-color: var(--stb-accent) !important;
-  background: #fff !important;
+  background: var(--dtgs-ui-card, #fff) !important;
   color: var(--stb-accent) !important;
 }
 .supsystic-plugin .tables-view .control-buttons #buttonSave {
   border-color: transparent !important;
-  background: var(--stb-navy) !important;
+  background: var(--dtgs-ui-main, #0b7f88) !important;
   color: #fff !important;
 }
 .supsystic-plugin .tables-view .control-buttons #buttonSave .fa {
-  color: var(--stb-cyan-ink);
+  color: #fff;
 }
 .supsystic-plugin .tables-view .control-buttons #buttonSave:hover,
 .supsystic-plugin .tables-view .control-buttons #buttonSave:focus {
-  background: #2f4560 !important;
+  background: var(--dtgs-ui-main-hover, #0b6b73) !important;
   color: #fff !important;
 }
 .supsystic-plugin .tables-view .control-buttons #buttonClearData:hover,
 .supsystic-plugin .tables-view .control-buttons #buttonClearData:focus,
 .supsystic-plugin .tables-view .control-buttons #buttonDelete:hover,
 .supsystic-plugin .tables-view .control-buttons #buttonDelete:focus {
-  border-color: #fca5a5 !important;
-  background: #fef2f2 !important;
-  color: #b91c1c !important;
+  border-color: var(--dtgs-ui-danger, #dc2626) !important;
+  background: var(--dtgs-ui-danger-soft, #fef2f2) !important;
+  color: var(--dtgs-ui-danger, #dc2626) !important;
 }
 .supsystic-plugin .tables-view .control-buttons #buttonClearData:hover .fa,
 .supsystic-plugin .tables-view .control-buttons #buttonClearData:focus .fa,
 .supsystic-plugin .tables-view .control-buttons #buttonDelete:hover .fa,
 .supsystic-plugin .tables-view .control-buttons #buttonDelete:focus .fa {
-  color: #b91c1c;
+  color: var(--dtgs-ui-danger, #dc2626);
 }
 .supsystic-plugin .tables-view .control-buttons .button[disabled],
 .supsystic-plugin .tables-view .control-buttons #buttonSave[disabled] {
@@ -347,7 +349,7 @@
 .supsystic-plugin .tables-view .control-buttons .button.pro-notify span:after {
   content: '\f219';
   margin-left: 6px;
-  color: #0e8a93;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font: normal normal normal 10px/1 FontAwesome;
 }
 
@@ -386,7 +388,7 @@
   transition: background-color 0.15s, color 0.15s;
 }
 .tables-view .subsubsub.tabs-wrapper li a.button .fa {
-  color: #94a3b8;
+  color: var(--dtgs-ui-faint, #94a3b8);
   transition: color 0.15s;
 }
 .tables-view .subsubsub.tabs-wrapper li a.button:hover,
@@ -399,7 +401,7 @@
   color: var(--stb-accent);
 }
 .tables-view .subsubsub.tabs-wrapper li a.button:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(55, 125, 255, 0.45) !important;
+  box-shadow: inset 0 0 0 2px rgba(14, 138, 147, 0.45) !important;
 }
 .tables-view .subsubsub.tabs-wrapper li a.button.current,
 .tables-view .subsubsub.tabs-wrapper li a.button.current:hover,
@@ -424,7 +426,7 @@
 /* Free version: the tabs of PRO are marked */
 .tables-view .subsubsub.tabs-wrapper li a.button .fa.stb-tab-pro {
   margin-left: 1px;
-  color: #0e8a93;
+  color: var(--dtgs-ui-accent, #0e8a93);
   font-size: 10px;
 }
 
@@ -467,16 +469,16 @@
   .tables-view .subsubsub.tabs-wrapper li a.button {
     padding: 0 10px !important;
   }
-  .tables-view .stb-shortcode {
+  :is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode {
     flex-wrap: wrap;
   }
-  .tables-view .stb-shortcode > .stb-shortcode-type {
+  :is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > .stb-shortcode-type {
     flex: 1 1 100%;
     border-right: 0;
     border-bottom: 1px solid var(--stb-line);
     border-radius: 9px 9px 0 0;
   }
-  .tables-view .stb-shortcode > .stbCopyTextCodeShowBlock {
+  :is(.tables-view, .supsystic-breadcrumbs) .stb-shortcode > .stbCopyTextCodeShowBlock {
     flex: 1 1 60%;
   }
 }

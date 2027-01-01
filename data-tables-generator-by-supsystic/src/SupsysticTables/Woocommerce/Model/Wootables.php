@@ -425,12 +425,23 @@ class SupsysticTables_Woocommerce_Model_Wootables extends SupsysticTables_Core_B
         $slug = $column['slug'];
         switch ($column['main_slug']) {
           case 'thumbnail':
-            $value = get_the_post_thumbnail($id, $imgSize);
+            // Image size of the column (Small / Large) wins over the table's thumbnail size; the photo opens large on a click
+            $thumbSize = isset($column['image_size']) && in_array($column['image_size'], ['small', 'large'], true) ? $column['image_size'] : '';
+            $columnImgSize = $thumbSize === 'large' ? 'woocommerce_thumbnail' : ($thumbSize === 'small' ? 'thumbnail' : $imgSize);
+            $thumbOf = $id;
+            $value = get_the_post_thumbnail($id, $columnImgSize);
             if (!empty($parentId) && empty($value)) {
               if (!isset($parents[$parentId]['thumbnail'])) {
-                $parents[$parentId]['thumbnail'] = get_the_post_thumbnail($parentId, $imgSize);
+                $parents[$parentId]['thumbnail'] = get_the_post_thumbnail($parentId, $columnImgSize);
               }
               $value = $parents[$parentId]['thumbnail'];
+              $thumbOf = $parentId;
+            }
+            if (!$export && !empty($value)) {
+              $fullUrl = wp_get_attachment_image_url(get_post_thumbnail_id($thumbOf), 'full');
+              $value = '<span class="stbWooThumb' . ($thumbSize !== '' ? ' stbWooThumb-' . $thumbSize : '') . '"'
+                . ($fullUrl ? ' role="button" tabindex="0" data-full="' . esc_url($fullUrl) . '" data-title="' . esc_attr($post->post_title) . '"' : '')
+                . '>' . $value . '</span>';
             }
             $data['thumbnail'] = $value;
             break;

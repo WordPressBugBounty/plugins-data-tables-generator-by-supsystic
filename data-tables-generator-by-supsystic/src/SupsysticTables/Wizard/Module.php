@@ -2,7 +2,7 @@
 
 /**
  * The wizard that creates tables. It opens over any page of the plugin by the #add link,
- * and it welcomes people right after the plugin is activated.
+ * and opens the Overview page once after the plugin is activated.
  */
 class SupsysticTables_Wizard_Module extends SupsysticTables_Core_BaseModule
 {
@@ -66,26 +66,19 @@ class SupsysticTables_Wizard_Module extends SupsysticTables_Core_BaseModule
   {
     $environment = $this->getEnvironment();
     $hook = 'admin_enqueue_scripts';
-    $version = $environment->getConfig()->get('plugin_version') . '-wizard-9';
+    $version = $environment->getConfig()->get('plugin_version') . '-wizard-9-gl3';
     $cachingAllowed = $environment->isProd();
 
     $ui->add($ui->createStyle('supsystic-tables-wizard-css')->setHookName($hook)->setModuleSource($this, 'css/tables.wizard.css')->setVersion($version)->setCachingAllowed($cachingAllowed));
     $ui->add($ui->createScript('supsystic-tables-wizard-js')->setHookName($hook)->setModuleSource($this, 'js/tables.wizard.js')->addDependency('jquery')->addDependency('tables-core')->setVersion($version)->setCachingAllowed($cachingAllowed));
-    add_action($hook, [$this, 'addWelcomeData'], 999);
-  }
-
-  public function addWelcomeData()
-  {
-    $welcome = isset($_GET['welcome']) || (defined('SUPSYSTIC_TBL_WELCOME_LANDING') && SUPSYSTIC_TBL_WELCOME_LANDING);
-    wp_localize_script('supsystic-tables-wizard-js', 'STB_WIZARD', ['welcome' => $welcome ? '1' : '']);
   }
 
   /**
-   * Once after the first activation: the wizard, on the welcome page.
+   * Once after the first activation: the Overview page.
    */
   public function redirectAfterActivation()
   {
-    // A background request or a visitor without rights must not use up the welcome
+    // A background request or a visitor without rights must not use up the first-run redirect
     if (wp_doing_ajax() || !current_user_can('manage_options') || !get_option(self::WELCOME_OPTION)) {
       return;
     }
@@ -95,7 +88,7 @@ class SupsysticTables_Wizard_Module extends SupsysticTables_Core_BaseModule
       return;
     }
     update_option('supsystic_tbl_default_page_visited', 1);
-    wp_safe_redirect(admin_url('admin.php?page=supsystic-tables&module=overview&welcome=1#add'));
+    wp_safe_redirect(admin_url('admin.php?page=supsystic-tables&module=overview'));
     exit;
   }
 }

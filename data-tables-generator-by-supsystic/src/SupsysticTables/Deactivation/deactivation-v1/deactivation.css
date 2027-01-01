@@ -4,13 +4,13 @@ html.sup-deact-open {
 }
 
 .sup-deact {
-  --sup-deact-navy: #263546;
-  --sup-deact-teal: #149b93;
-  --sup-deact-cyan: #4ae8ea;
-  --sup-deact-text: #52627a;
-  --sup-deact-muted: #7a879a;
+  --sup-deact-navy: #13202e;
+  --sup-deact-teal: #0e8a93;
+  --sup-deact-cyan: #2bc4c6;
+  --sup-deact-text: #334155;
+  --sup-deact-muted: #64748b;
   --sup-deact-line: #e2e8f0;
-  --sup-deact-soft: #f4fbfb;
+  --sup-deact-soft: #e6f6f7;
   position: fixed;
   inset: 0;
   z-index: 100100;
@@ -59,7 +59,7 @@ html.sup-deact-open {
   top: 0;
   height: 4px;
   border-radius: 16px 16px 0 0;
-  background: linear-gradient(90deg, var(--sup-deact-cyan), var(--sup-deact-teal));
+  background: linear-gradient(90deg, var(--sup-deact-cyan), #0b7f88);
 }
 
 .sup-deact__close {
@@ -136,7 +136,7 @@ html.sup-deact-open {
 }
 
 .sup-deact__chip:hover {
-  border-color: #c5d3e0;
+  border-color: #cbd5e1;
 }
 
 .sup-deact__chip.is-checked {
@@ -146,7 +146,7 @@ html.sup-deact-open {
 }
 
 .sup-deact__chip:focus-within {
-  box-shadow: 0 0 0 3px rgba(20, 155, 147, .3);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, .3);
 }
 
 .sup-deact__list {
@@ -162,7 +162,7 @@ html.sup-deact-open {
 }
 
 .sup-deact__item:hover {
-  border-color: #c5d3e0;
+  border-color: #cbd5e1;
 }
 
 .sup-deact__item.is-checked {
@@ -195,7 +195,7 @@ html.sup-deact-open {
   flex: 0 0 18px;
   width: 18px;
   height: 18px;
-  border: 2px solid #b7c4d3;
+  border: 2px solid #94a3b8;
   border-radius: 50%;
   background: #fff;
   transition: border-color .15s ease;
@@ -220,7 +220,7 @@ html.sup-deact-open {
 }
 
 .sup-deact__option input:focus-visible + .sup-deact__mark {
-  box-shadow: 0 0 0 3px rgba(20, 155, 147, .3);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, .3);
 }
 
 .sup-deact__label {
@@ -256,7 +256,7 @@ html.sup-deact-open {
 .sup-deact textarea.sup-deact__details:focus {
   border-color: var(--sup-deact-teal);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(20, 155, 147, .18);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, .18);
 }
 
 .sup-deact__help {
@@ -306,7 +306,7 @@ html.sup-deact-open {
 .sup-deact input.sup-deact__email-input:focus {
   border-color: var(--sup-deact-teal);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(20, 155, 147, .18);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, .18);
 }
 
 .sup-deact input.sup-deact__email-input[aria-invalid="true"] {
@@ -421,12 +421,12 @@ html.sup-deact-open {
 }
 
 .sup-deact__btn--primary {
-  background: var(--sup-deact-navy);
+  background: #0b7f88;
   color: #fff;
 }
 
 .sup-deact__btn--primary:hover {
-  background: #1a2633;
+  background: #0b6b73;
 }
 
 .sup-deact__btn:focus-visible,

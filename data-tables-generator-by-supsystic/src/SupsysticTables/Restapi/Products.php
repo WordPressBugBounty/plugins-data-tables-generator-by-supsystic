@@ -117,7 +117,7 @@ class SupsysticTables_Restapi_Products
     $palettes = [];
     $module = $this->environment->getModule('woocommerce');
     foreach ($module && method_exists($module, 'getWooClassicPalettes') ? $module->getWooClassicPalettes() : [] as $key => $palette) {
-      $palettes[$key] = ['name' => $palette['name'], 'tone' => $palette['tone']];
+      $palettes[$key] = ['name' => $palette['name'], 'tone' => $palette['tone'], 'pro' => !empty($palette['pro'])];
     }
 
     return [
@@ -195,12 +195,12 @@ class SupsysticTables_Restapi_Products
       $answers['title'] = (string) $input['title'];
     }
     if (isset($input['palette']) && $input['palette'] !== '' && $input['palette'] !== null) {
-      if (!$this->isPro()) {
-        throw new InvalidArgumentException('palette ' . self::PRO_NOTE);
-      }
       $palettes = $this->environment->getModule('woocommerce')->getWooClassicPalettes();
       if (!isset($palettes[(string) $input['palette']])) {
         throw new InvalidArgumentException('palette: unknown. GET /product-columns lists the palettes.');
+      }
+      if (!empty($palettes[(string) $input['palette']]['pro']) && !$this->isPro()) {
+        throw new InvalidArgumentException('palette ' . self::PRO_NOTE);
       }
       $answers['palette'] = (string) $input['palette'];
     }
@@ -377,12 +377,14 @@ class SupsysticTables_Restapi_Products
       $touched[] = $key;
     }
     if (array_key_exists('palette', $changes)) {
-      $this->requirePro('palette');
       $palettes = $this->environment->getModule('woocommerce')->getWooClassicPalettes();
       if (!isset($palettes[(string) $changes['palette']])) {
         throw new InvalidArgumentException('palette: unknown. GET /product-columns lists the palettes.');
       }
-      $woo['design'] = array_merge($palettes[(string) $changes['palette']]['design'], ['enabled' => 'on']);
+      if (!empty($palettes[(string) $changes['palette']]['pro'])) {
+        $this->requirePro('palette');
+      }
+      $woo['design'] = $this->environment->getModule('woocommerce')->getWooPaletteDesign((string) $changes['palette']);
       $touched[] = 'design';
     }
 

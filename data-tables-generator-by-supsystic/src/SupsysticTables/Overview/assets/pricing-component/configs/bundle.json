@@ -6,7 +6,8 @@
     [
       "ces",
       "CES",
-      "#ffbe2b"
+      "#ffbe2b",
+      "CRM, Forms, Popups, Email Marketing & Automations"
     ],
     [
       "dt",
@@ -29,18 +30,8 @@
       "#6ff3ea"
     ],
     [
-      "popup",
-      "Classic Popup",
-      "#f78fb3"
-    ],
-    [
-      "cf",
-      "Contact Form",
-      "#f5a65b"
-    ],
-    [
       "pt",
-      "Pricing Table",
+      "Pricing Tables",
       "#8fb8ff"
     ]
   ],

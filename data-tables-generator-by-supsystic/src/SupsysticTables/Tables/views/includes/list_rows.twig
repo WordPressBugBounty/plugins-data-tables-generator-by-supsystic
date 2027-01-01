@@ -16,10 +16,14 @@
         </td>
         <td class="dtgs-col-created">{{ table.created_label|default('—') }}</td>
         <td class="dtgs-col-code">
-            <input type="text" readonly class="dtgs-copy-code shortcode" value="{{ table.shortcode }}" aria-label="{{ environment.translate('Shortcode') }}">
-        </td>
-        <td class="dtgs-col-code">
-            <input type="text" readonly class="dtgs-copy-code phpcode" value="{{ table.phpcode }}" aria-label="{{ environment.translate('PHP code') }}">
+            <div class="dtgs-code-field">
+                <input type="text" readonly class="dtgs-copy-code shortcode" value="{{ table.shortcode }}" title="{{ table.shortcode }}" aria-label="{{ environment.translate('Shortcode') }}">
+                <button type="button" class="dtgs-code-copy" title="{{ environment.translate('Copy') }}" aria-label="{{ environment.translate('Copy') ~ ': ' ~ environment.translate('Shortcode') }}" data-copied="{{ environment.translate('Copied') }}"><svg class="dtgs-ic-copy" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><svg class="dtgs-ic-done" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+            </div>
+            <div class="dtgs-code-field">
+                <input type="text" readonly class="dtgs-copy-code phpcode" value="{{ table.phpcode }}" title="{{ table.phpcode }}" aria-label="{{ environment.translate('PHP code') }}">
+                <button type="button" class="dtgs-code-copy" title="{{ environment.translate('Copy') }}" aria-label="{{ environment.translate('Copy') ~ ': ' ~ environment.translate('PHP code') }}" data-copied="{{ environment.translate('Copied') }}"><svg class="dtgs-ic-copy" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><svg class="dtgs-ic-done" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+            </div>
         </td>
         <td class="dtgs-col-actions">
             <a class="button dtgs-row-action" href="{{ table.edit_url }}">
@@ -36,7 +40,7 @@
     </tr>
 {% else %}
     <tr class="dtgs-empty-row">
-        <td colspan="8">
+        <td colspan="7">
             <i class="fa fa-table" aria-hidden="true"></i>
             <strong>{{ environment.translate('No tables found') }}</strong>
             <span>{{ environment.translate('Try another search or create a new table.') }}</span>

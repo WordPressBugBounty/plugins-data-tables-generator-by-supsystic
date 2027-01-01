@@ -13,8 +13,10 @@
 .stAddToCartWrapper {
   width: max-content;
   width: -moz-max-content;
-  display: flex;
+  /* inline: the column alignment (left, center, right) moves the quantity, the button and the tick together */
+  display: inline-flex;
   align-items: center;
+  vertical-align: middle;
 }
 
 .stAddToCartWrapper .quantity,
@@ -534,3 +536,212 @@
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
+/* Product table controls: one height, the text in the middle (themes and wp-admin give .button their own line-height) */
+.supsystic-tables-wrap .stb-before-woo .stAddMultyWrapper .button:not(.stHidden),
+.supsystic-tables-wrap .stAddToCartWrapper .button.stAddToCart:not(.stHidden),
+.supsystic-tables-wrap .stAddToCartWrapper .added_to_cart:not(.stHidden) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 14px;
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.supsystic-tables-wrap .stAddToCartWrapper .quantity input.qty {
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 8px;
+  line-height: normal;
+  vertical-align: middle;
+}
+.supsystic-tables-wrap:has(.stb-before-woo) .dataTables_wrapper .dataTables_length label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.supsystic-tables-wrap:has(.stb-before-woo) .dataTables_wrapper .dataTables_length select {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 68px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 10px 28px;
+  line-height: normal;
+  vertical-align: middle;
+}
+/* Product photos: they follow the column alignment, Small / Large sizes, a click opens the photo large */
+/* A table made before Image size (no size picked): the wrapper is inline, the photo lays out exactly as before */
+.supsystic-tables-wrap .stbWooThumb {
+  display: inline;
+}
+.supsystic-tables-wrap .stbWooThumb-small,
+.supsystic-tables-wrap .stbWooThumb-large {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  line-height: 0;
+}
+.supsystic-tables-wrap .stbWooThumb[data-full] {
+  cursor: zoom-in;
+}
+.supsystic-tables-wrap .stbWooThumb:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.supsystic-tables-wrap .stbWooThumb-small img,
+.supsystic-tables-wrap .stbWooThumb-large img {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.supsystic-tables-wrap .stbWooThumb-small img {
+  width: 56px;
+}
+.supsystic-tables-wrap .stbWooThumb-large img {
+  width: 120px;
+}
+/* The photo viewer */
+.stbWooLb {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 22, 0.92);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.stbWooLb.is-open {
+  opacity: 1;
+}
+.stbWooLb-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px 56px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.stbWooLb-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.stbWooLb.is-fit .stbWooLb-img {
+  cursor: default;
+}
+.stbWooLb.is-zoomed .stbWooLb-stage {
+  display: block;
+  padding: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+.stbWooLb.is-zoomed .stbWooLb-img {
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: zoom-out;
+}
+.stbWooLb-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.stbWooLb .stbWooLb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+.stbWooLb .stbWooLb-btn:hover,
+.stbWooLb .stbWooLb-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.26);
+  outline: none;
+}
+.stbWooLb .stbWooLb-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stbWooLb.is-fit .stbWooLb-zoom {
+  display: none;
+}
+.stbWooLb .stbWooLb-zoom .stbWooLb-out,
+.stbWooLb.is-zoomed .stbWooLb-zoom .stbWooLb-in {
+  display: none;
+}
+.stbWooLb.is-zoomed .stbWooLb-zoom .stbWooLb-out {
+  display: block;
+}
+.stbWooLb-title {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+.stbWooLb.is-zoomed .stbWooLb-title {
+  display: none;
+}
+html.stbWooLb-lock,
+html.stbWooLb-lock body {
+  overflow: hidden !important;
+}
+[dir='rtl'] .stbWooLb-tools {
+  right: auto;
+  left: 12px;
+}
+

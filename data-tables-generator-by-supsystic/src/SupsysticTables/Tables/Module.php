@@ -1195,7 +1195,7 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
     }
 
     $ui->add($ui->createStyle('supsystic-tables-shortcode-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.shortcode.css')->setVersion($version . '-icons-1')->setCachingAllowed($cachingAllowed));
-    $ui->add($ui->createStyle('supsystic-tables-classic-design-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.classic-design.css')->setVersion($version . '-classic-5')->setCachingAllowed($cachingAllowed));
+    $ui->add($ui->createStyle('supsystic-tables-classic-design-css')->setHookName($dynamicHookName)->setModuleSource($this, 'css/tables.classic-design.css')->setVersion($version . '-classic-8')->setCachingAllowed($cachingAllowed));
     $ui->add($ui->createScript('supsystic-tables-classic-design-frontend')->setHookName($dynamicHookName)->setModuleSource($this, 'js/tables.classic-design.frontend.js')->addDependency('jquery')->setVersion($version . '-classic-4')->setCachingAllowed($cachingAllowed));
 
     // Scripts
@@ -1259,9 +1259,9 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
       $ui->add($ui->createScript('jquery-ui-autocomplete')->setHookName($hookName));
 
       if ($environment->isAction('index')) {
-        $listAssetVersion = $version . '-native-ssp-3';
+        $listAssetVersion = $version . '-native-ssp-10';
         $ui->add($ui->createScript('supsystic-tables-tables-index-list')->setHookName($hookName)->setModuleSource($this, 'js/tables.admin.list.js')->setCachingAllowed($cachingAllowed)->setVersion($listAssetVersion)->addDependency('jquery-ui-dialog'));
-        $ui->add($ui->createStyle('supsystic-tables-modals-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.modals-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-modals-3'));
+        $ui->add($ui->createStyle('supsystic-tables-modals-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.modals-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-modals-3-gl1'));
         $ui->add($ui->createStyle('supsystic-tables-tables-index-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.index.css')->setCachingAllowed($cachingAllowed)->setVersion($listAssetVersion));
         $ui->add($ui->createStyle('jquery-slider')->setHookName($hookName)->setLocalSource('css/jquery-slider.css')->setCachingAllowed($cachingAllowed)->setVersion($version));
         $ui->add($ui->createStyle('jquery-ui-min')->setHookName($hookName)->setLocalSource('css/jquery-ui.min.css')->setCachingAllowed($cachingAllowed)->setVersion($version));
@@ -1276,9 +1276,9 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
       }
 
       if ($environment->isAction('view')) {
-        $ui->add($ui->createStyle('supsystic-tables-tables-view')->setHookName($hookName)->setModuleSource($this, 'css/tables.view.css')->setCachingAllowed($cachingAllowed)->setVersion($version));
-        $ui->add($ui->createStyle('supsystic-tables-modals-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.modals-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-modals-9'));
-        $ui->add($ui->createStyle('supsystic-tables-header-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.header-ui.css')->addDependency('supsystic-tables-tables-view')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-8'));
+        $ui->add($ui->createStyle('supsystic-tables-tables-view')->setHookName($hookName)->setModuleSource($this, 'css/tables.view.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-gl1'));
+        $ui->add($ui->createStyle('supsystic-tables-modals-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.modals-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-modals-9-gl1'));
+        $ui->add($ui->createStyle('supsystic-tables-header-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.header-ui.css')->addDependency('supsystic-tables-tables-view')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-8-gl2'));
         $ui->add($ui->createScript('supsystic-tables-header-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.header-ui.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($version . '-header-ui-7'));
 
         $ui->add($ui->createScript('supsystic-tables-tables-model')->setHookName($hookName)->setModuleSource($this, 'js/tables.model.js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-rows-1'));
@@ -1293,8 +1293,8 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
               ->setCachingAllowed($cachingAllowed)
               ->setVersion($version . '-woo-ui-3'),
           );
-          $ui->add($ui->createStyle('supsystic-tables-classic-design-admin-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.classic-design.admin.css')->setVersion($version)->setCachingAllowed($cachingAllowed));
-          $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->addDependency('supsystic-tables-header-ui-css')->setVersion($version . '-settings-ui-13')->setCachingAllowed($cachingAllowed));
+          $ui->add($ui->createStyle('supsystic-tables-classic-design-admin-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.classic-design.admin.css')->setVersion($version . '-gl1')->setCachingAllowed($cachingAllowed));
+          $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->addDependency('supsystic-tables-header-ui-css')->setVersion($version . '-settings-ui-13-gl1')->setCachingAllowed($cachingAllowed));
           $ui->add($ui->createScript('supsystic-tables-settings-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.settings-ui.js')->addDependency('jquery')->setVersion($version . '-settings-ui-12')->setCachingAllowed($cachingAllowed));
           return;
         }
@@ -1303,7 +1303,7 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
         add_action($hookName, [$this, 'loadMediaScripts']);
 
         // Styles
-        $ui->add($ui->createStyle('supsystic-tables-tables-editor-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.editor.css')->setCachingAllowed($cachingAllowed)->setVersion($version));
+        $ui->add($ui->createStyle('supsystic-tables-tables-editor-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.editor.css')->setCachingAllowed($cachingAllowed)->setVersion($version . '-gl1'));
 
         // Scripts
         $ui->add($ui->createScript('supsystic-tables-moment-duration-js')->setHookName($hookName)->setModuleSource($this, 'libraries/moment-duration-format.js')->setCachingAllowed(true)->setVersion('1.3.0')->addDependency('moment'));
@@ -1316,14 +1316,14 @@ class SupsysticTables_Tables_Module extends SupsysticTables_Core_BaseModule
         $ui->add($ui->createScript('supsystic-tables-editor-formula-js')->setHookName($hookName)->setModuleSource($this, 'js/editor/tables.editor.formula.js')->setCachingAllowed($cachingAllowed)->setVersion($version)->addDependency('jquery-ui-autocomplete'));
 
         $ui->add($ui->createScript('supsystic-tables-tables-view')->setHookName($hookName)->setModuleSource($this, 'js/tables.view.js')->addDependency('supsystic-tables-editor-init-js')->setCachingAllowed($cachingAllowed)->setVersion($version . '-source-4'));
-        $ui->add($ui->createStyle('supsystic-tables-classic-design-admin-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.classic-design.admin.css')->setVersion($version . '-classic-4')->setCachingAllowed($cachingAllowed));
-        $ui->add($ui->createScript('supsystic-tables-classic-design-admin-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.classic-design.js')->addDependency('supsystic-tables-tables-view')->setVersion($version . '-classic-5')->setCachingAllowed($cachingAllowed));
+        $ui->add($ui->createStyle('supsystic-tables-classic-design-admin-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.classic-design.admin.css')->setVersion($version . '-classic-4-gl1')->setCachingAllowed($cachingAllowed));
+        $ui->add($ui->createScript('supsystic-tables-classic-design-admin-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.classic-design.js')->addDependency('supsystic-tables-tables-view')->setVersion($version . '-classic-8')->setCachingAllowed($cachingAllowed));
         // Table settings layout: section tabs, cards, search, PRO tab (free)
-        $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->setDependencies(['supsystic-tables-header-ui-css', 'supsystic-tables-classic-design-admin-css'])->setVersion($version . '-settings-ui-13')->setCachingAllowed($cachingAllowed));
+        $ui->add($ui->createStyle('supsystic-tables-settings-ui-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.settings-ui.css')->setDependencies(['supsystic-tables-header-ui-css', 'supsystic-tables-classic-design-admin-css'])->setVersion($version . '-settings-ui-13-gl1')->setCachingAllowed($cachingAllowed));
         $ui->add($ui->createScript('supsystic-tables-settings-ui-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.settings-ui.js')->addDependency('supsystic-tables-classic-design-admin-js')->setVersion($version . '-settings-ui-12')->setCachingAllowed($cachingAllowed));
         if (!$environment->isPro()) {
           // PRO showcase on the Diagrams and Table History tabs of the free version
-          $ui->add($ui->createStyle('supsystic-tables-pro-showcase-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.pro-showcase.css')->setVersion($version . '-showcase-11')->setCachingAllowed($cachingAllowed));
+          $ui->add($ui->createStyle('supsystic-tables-pro-showcase-css')->setHookName($hookName)->setModuleSource($this, 'css/tables.pro-showcase.css')->setVersion($version . '-showcase-11-gl1')->setCachingAllowed($cachingAllowed));
           $ui->add($ui->createScript('supsystic-tables-pro-showcase-js')->setHookName($hookName)->setModuleSource($this, 'js/tables.pro-showcase.js')->addDependency('jquery')->setVersion($version . '-showcase-11')->setCachingAllowed($cachingAllowed));
         }
       }

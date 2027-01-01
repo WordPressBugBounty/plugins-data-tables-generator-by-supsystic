@@ -1,0 +1,1113 @@
+/*
+ * One look for all admin pages of Data Tables (Design module), the same as Photo Gallery by Supsystic: a light top
+ * bar with the name of the page and the light / dark switch, the sections as a rail along the whole page, white
+ * content, a quiet footer, teal for the main action and the active things.
+ * Printed after the stylesheets of the modules, so the same selectors win; !important only where the old rules use it.
+ * The colors are tokens: dark.css gives them their dark values (data-dtgs-theme="dark" on .supsystic-plugin).
+ */
+.supsystic-plugin,
+.ui-dialog,
+.dtgs-ui {
+  --dtgs-ui-ink: #13202e;
+  --dtgs-ui-text: #334155;
+  --dtgs-ui-muted: #64748b;
+  --dtgs-ui-faint: #94a3b8;
+  --dtgs-ui-line: #e2e8f0;
+  --dtgs-ui-line-soft: #eef2f6;
+  --dtgs-ui-field: #cbd5e1;
+  --dtgs-ui-bg: #fff;
+  --dtgs-ui-card: #fff;
+  --dtgs-ui-input: #fff;
+  --dtgs-ui-surface: #f8fafc;
+  --dtgs-ui-surface-2: #f1f5f9;
+  --dtgs-ui-accent: #0e8a93;
+  --dtgs-ui-accent-ink: #0b6e75;
+  --dtgs-ui-accent-soft: #e6f6f7;
+  --dtgs-ui-accent-line: #bfe3e6;
+  --dtgs-ui-main: #0b7f88;
+  --dtgs-ui-main-hover: #0b6b73;
+  --dtgs-ui-gear: linear-gradient(135deg, #2bc4c6 0%, #0b7f88 100%);
+  --dtgs-ui-danger: #dc2626;
+  --dtgs-ui-danger-soft: #fef2f2;
+  --dtgs-ui-warn: #b45309;
+  --dtgs-ui-warn-soft: #fffbeb;
+  --dtgs-ui-ok: #16825a;
+  --dtgs-ui-ok-soft: #ecfdf5;
+  --dtgs-ui-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --dtgs-ui-radius: 8px;
+  --dtgs-ui-control: 34px;
+  --dtgs-ui-rail: 76px;
+  --dtgs-ui-head: 52px;
+}
+
+/* =====================================================================================================================
+   The frame of every page: top bar, rail, content, footer
+   ===================================================================================================================== */
+#wpbody-content > .wrapper {
+  margin: 0 0 0 -20px;
+}
+#wpbody-content > h2:empty {
+  display: none;
+}
+#wpbody-content > .wrapper > .supsystic-plugin {
+  position: relative;
+  /* the content floats (the old stylesheet): the page wraps it, so the rail reaches the footer */
+  display: flow-root;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - 32px);
+  background: var(--dtgs-ui-bg);
+  color: var(--dtgs-ui-text);
+  font-size: 13px;
+}
+#wpbody-content > .wrapper > .supsystic-plugin > .supsystic-content {
+  position: static;
+}
+
+/* Top bar: the name of the page and where it is, over the whole width */
+.supsystic-plugin .supsystic-breadcrumbs {
+  position: sticky;
+  top: 32px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-height: var(--dtgs-ui-head);
+  margin: 0;
+  padding: 0 20px 0 calc(var(--dtgs-ui-rail) + 20px);
+  border-bottom: 1px solid var(--dtgs-ui-line);
+  background: var(--dtgs-ui-bg);
+  color: var(--dtgs-ui-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.supsystic-plugin .supsystic-breadcrumbs::before {
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  /* on the line of the rail's own border, so the two lines meet without a step */
+  left: calc(var(--dtgs-ui-rail) - 1px);
+  width: 1px;
+  background: var(--dtgs-ui-line);
+  content: '';
+}
+/* The Supsystic gear of the admin menu over the rail, in teal so it shows on white */
+.supsystic-plugin .supsystic-breadcrumbs::after {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--dtgs-ui-rail) / 2 - 15px);
+  width: 30px;
+  height: 30px;
+  background: var(--dtgs-ui-gear);
+  -webkit-mask: url('../../../../../app/assets/img/supsystic-adminbar.png') center / contain no-repeat;
+  mask: url('../../../../../app/assets/img/supsystic-adminbar.png') center / contain no-repeat;
+  content: '';
+  transform: translateY(-50%);
+}
+.supsystic-plugin .supsystic-breadcrumbs > a,
+.supsystic-plugin .supsystic-breadcrumbs > span {
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: var(--dtgs-ui-muted) !important;
+  font-weight: 500;
+  text-decoration: none;
+}
+.supsystic-plugin .supsystic-breadcrumbs > a:hover {
+  background: var(--dtgs-ui-surface);
+  color: var(--dtgs-ui-accent) !important;
+}
+.supsystic-plugin .supsystic-breadcrumbs > a:first-child,
+.supsystic-plugin .supsystic-breadcrumbs > span:first-child {
+  margin-left: -6px;
+}
+.supsystic-plugin .supsystic-breadcrumbs > i,
+.supsystic-plugin .supsystic-breadcrumbs > .fa {
+  color: var(--dtgs-ui-field) !important;
+  font-size: 13px;
+}
+/* the switch is the last child of the bar: the name of the page is the one before it */
+.supsystic-plugin .supsystic-breadcrumbs > a:has(+ .dtgs-ui-theme),
+.supsystic-plugin .supsystic-breadcrumbs > span:has(+ .dtgs-ui-theme) {
+  color: var(--dtgs-ui-ink) !important;
+  font-weight: 600;
+}
+
+/* The light / dark switch at the end of the top bar */
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-ui-theme {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--dtgs-ui-line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dtgs-ui-muted);
+  cursor: pointer;
+}
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-ui-theme:hover,
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-ui-theme:focus-visible {
+  border-color: var(--dtgs-ui-accent);
+  color: var(--dtgs-ui-accent);
+  outline: none;
+}
+.supsystic-plugin .dtgs-ui-theme svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.supsystic-plugin .dtgs-ui-theme .dtgs-ui-theme-sun,
+.supsystic-plugin[data-dtgs-theme='dark'] .dtgs-ui-theme .dtgs-ui-theme-moon {
+  display: none;
+}
+.supsystic-plugin[data-dtgs-theme='dark'] .dtgs-ui-theme .dtgs-ui-theme-sun {
+  display: block;
+}
+/* a page whose breadcrumbs did not take the switch keeps it out of the way */
+.supsystic-plugin > .dtgs-ui-theme {
+  position: absolute;
+  top: 9px;
+  right: 20px;
+  z-index: 31;
+}
+
+/* The sections: a rail on the left along the whole page, the buttons stay in sight while the page scrolls */
+.supsystic-plugin .supsystic-content .supsystic-navigation,
+.supsystic-plugin .supsystic-content .supsystic-navigation.supsystic-sticky-active {
+  position: absolute !important;
+  top: var(--dtgs-ui-head);
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: var(--dtgs-ui-rail);
+  margin: 0;
+  padding: 6px;
+  overflow: visible;
+  border: 0;
+  border-right: 1px solid var(--dtgs-ui-line);
+  border-radius: 0;
+  background: var(--dtgs-ui-bg);
+  box-shadow: none;
+}
+.supsystic-plugin .supsystic-navigation ul {
+  position: sticky;
+  top: calc(32px + var(--dtgs-ui-head) + 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+}
+.supsystic-plugin .supsystic-navigation ul li,
+.supsystic-plugin .supsystic-navigation ul li:hover,
+.supsystic-plugin .supsystic-navigation ul li.active {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+}
+.supsystic-plugin .supsystic-navigation ul li a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--dtgs-ui-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.supsystic-plugin .supsystic-navigation ul li a:hover,
+.supsystic-plugin .supsystic-navigation ul li a:focus-visible {
+  border: 0;
+  background: var(--dtgs-ui-surface);
+  color: var(--dtgs-ui-ink);
+  outline: 0;
+  transform: none;
+}
+.supsystic-plugin .supsystic-navigation ul li.active a {
+  border: 0;
+  background: var(--dtgs-ui-accent-soft);
+  color: var(--dtgs-ui-accent);
+  box-shadow: none;
+}
+.supsystic-plugin .supsystic-navigation ul li a span {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+}
+/* The icons of the sections: the thin line icons of the builders */
+.supsystic-plugin .supsystic-navigation .dtgs-nav-i {
+  display: block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* a section that an add-on puts in the rail with a font icon */
+.supsystic-plugin .supsystic-navigation ul li a i {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto !important;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 16px !important;
+  transform: none;
+}
+
+/* The content: next to the rail, with the room of the builders */
+.supsystic-plugin .supsystic-content .supsystic-container {
+  box-sizing: border-box;
+  float: none;
+  width: auto;
+  min-height: calc(100vh - 32px - var(--dtgs-ui-head) - 45px);
+  margin: 0 0 0 var(--dtgs-ui-rail);
+  padding: 16px 20px 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dtgs-ui-bg);
+  box-shadow: none;
+}
+.supsystic-plugin .supsystic-container.dtgs-list-page {
+  padding: 16px 20px 20px;
+}
+/* the grid wrapper of the old stylesheet adds its own 15px on both sides: the pages keep only the room of the
+   container, as the pages of Photo Gallery */
+.supsystic-plugin .dtgs-page .supContainer-fluid {
+  padding-right: 0;
+  padding-left: 0;
+}
+/* the old script gives the panels the height of the old floating menu */
+.supsystic-plugin .supsystic-item {
+  min-height: 0 !important;
+}
+
+/* Footer: a quiet line under the content */
+.supsystic-plugin .supsystic-footer-wrapper {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  box-sizing: border-box;
+  min-height: 0;
+  margin: 0 0 0 var(--dtgs-ui-rail);
+  padding: 10px 20px;
+  border-top: 1px solid var(--dtgs-ui-line);
+  background: var(--dtgs-ui-surface);
+  color: var(--dtgs-ui-muted);
+  font-size: 12px;
+}
+.supsystic-plugin .supsystic-footer-wrapper a {
+  color: var(--dtgs-ui-accent);
+  text-decoration: none;
+}
+/* the Supsystic logo in the teal of the gear of the top bar: the picture is the mask of the gradient */
+.supsystic-plugin .supsystic-footer-wrapper a[href^='https://supsystic.com'] {
+  display: inline-block;
+  line-height: 0;
+  background: var(--dtgs-ui-gear);
+  -webkit-mask: url('../../../Overview/assets/img/supsystic-logo-small.png') center / contain no-repeat;
+  mask: url('../../../Overview/assets/img/supsystic-logo-small.png') center / contain no-repeat;
+}
+.supsystic-plugin .supsystic-footer-wrapper a[href^='https://supsystic.com'] > img {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-height: none;
+  opacity: 0;
+}
+
+@media screen and (max-width: 810px) {
+  .supsystic-plugin,
+  .ui-dialog {
+    --dtgs-ui-rail: 44px;
+  }
+  .supsystic-plugin .supsystic-breadcrumbs {
+    padding-left: calc(var(--dtgs-ui-rail) + 12px);
+    padding-right: 12px;
+  }
+  .supsystic-plugin .supsystic-breadcrumbs::after {
+    left: calc(var(--dtgs-ui-rail) / 2 - 12px);
+    width: 24px;
+    height: 24px;
+  }
+  .supsystic-plugin .supsystic-navigation ul li a {
+    min-height: 42px;
+  }
+  .supsystic-plugin .supsystic-navigation ul li a span {
+    display: none;
+  }
+  .supsystic-plugin .supsystic-content .supsystic-container,
+  .supsystic-plugin .supsystic-container.dtgs-list-page {
+    padding: 12px;
+  }
+  .supsystic-plugin .supsystic-footer-wrapper {
+    padding: 10px 12px;
+  }
+}
+@media screen and (max-width: 782px) {
+  .supsystic-plugin .supsystic-breadcrumbs {
+    top: 46px;
+  }
+  .supsystic-plugin .supsystic-navigation ul {
+    top: calc(46px + var(--dtgs-ui-head) + 6px);
+  }
+  #wpbody-content > .wrapper {
+    margin-left: -10px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .supsystic-plugin .supsystic-breadcrumbs {
+    top: 0;
+  }
+}
+
+/* Right to left (fa, ar, he): the rail is on the right */
+[dir='rtl'] #wpbody-content > .wrapper {
+  margin: 0 -20px 0 0;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs {
+  padding: 0 calc(var(--dtgs-ui-rail) + 20px) 0 20px;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs::before {
+  right: calc(var(--dtgs-ui-rail) - 1px);
+  left: auto;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs::after {
+  right: calc(var(--dtgs-ui-rail) / 2 - 15px);
+  left: auto;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs > a:first-child,
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs > span:first-child {
+  margin-right: -6px;
+  margin-left: 0;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs > .fa-angle-right {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs .dtgs-ui-theme {
+  margin: 0 auto 0 0;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-content .supsystic-navigation,
+[dir='rtl'] .supsystic-plugin .supsystic-content .supsystic-navigation.supsystic-sticky-active {
+  right: 0;
+  left: auto;
+  border-right: 0;
+  border-left: 1px solid var(--dtgs-ui-line);
+}
+[dir='rtl'] .supsystic-plugin .supsystic-content .supsystic-container,
+[dir='rtl'] .supsystic-plugin .supsystic-footer-wrapper {
+  margin: 0 var(--dtgs-ui-rail) 0 0;
+}
+[dir='rtl'] .supsystic-plugin > .dtgs-ui-theme {
+  right: auto;
+  left: 20px;
+}
+@media screen and (max-width: 810px) {
+  [dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs {
+    padding: 0 calc(var(--dtgs-ui-rail) + 12px) 0 12px;
+  }
+  [dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs::after {
+    right: calc(var(--dtgs-ui-rail) / 2 - 12px);
+  }
+}
+@media screen and (max-width: 782px) {
+  [dir='rtl'] #wpbody-content > .wrapper {
+    margin-right: -10px;
+  }
+}
+
+/* =====================================================================================================================
+   Controls of the pages (not inside the editors, where only the colors follow: see "Editors" below)
+   ===================================================================================================================== */
+/* ---------- Buttons ---------- */
+.supsystic-plugin .dtgs-page .button:not(.wp-color-result),
+.supsystic-plugin .dtgs-page .button-secondary:not(.wp-color-result),
+.ui-dialog .ui-dialog-buttonpane .button,
+.ui-dialog .ui-dialog-buttonpane .ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--dtgs-ui-control);
+  min-height: var(--dtgs-ui-control);
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--dtgs-ui-line) !important;
+  border-radius: var(--dtgs-ui-radius) !important;
+  background: var(--dtgs-ui-card) !important;
+  box-shadow: none !important;
+  color: var(--dtgs-ui-text) !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1 !important;
+  text-decoration: none;
+  text-shadow: none !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.supsystic-plugin .dtgs-page .button .fa,
+.ui-dialog .ui-dialog-buttonpane .button .fa {
+  width: auto;
+  margin: 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+}
+.supsystic-plugin .dtgs-page .button:not(.wp-color-result):hover,
+.supsystic-plugin .dtgs-page .button:not(.wp-color-result):focus,
+.ui-dialog .ui-dialog-buttonpane .button:hover,
+.ui-dialog .ui-dialog-buttonpane .button:focus,
+.ui-dialog .ui-dialog-buttonpane .ui-button:hover,
+.ui-dialog .ui-dialog-buttonpane .ui-button:focus {
+  border-color: var(--dtgs-ui-accent) !important;
+  background: var(--dtgs-ui-card) !important;
+  color: var(--dtgs-ui-accent) !important;
+}
+.supsystic-plugin .dtgs-page .button:not(.wp-color-result):focus-visible,
+.ui-dialog .button:not(.wp-color-result):focus-visible {
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.2) !important;
+  outline: none;
+}
+/* Main action: teal */
+.supsystic-plugin .dtgs-page .button-primary,
+.supsystic-plugin .dtgs-page .button.button-primary,
+.ui-dialog .ui-dialog-buttonpane .button-primary:not(.dtgs-dlg-plain) {
+  border-color: transparent !important;
+  background: var(--dtgs-ui-main) !important;
+  color: #fff !important;
+}
+.supsystic-plugin .dtgs-page .button-primary:hover,
+.supsystic-plugin .dtgs-page .button-primary:focus,
+.supsystic-plugin .dtgs-page .button.button-primary:hover,
+.supsystic-plugin .dtgs-page .button.button-primary:focus,
+.ui-dialog .ui-dialog-buttonpane .button-primary:not(.dtgs-dlg-plain):hover,
+.ui-dialog .ui-dialog-buttonpane .button-primary:not(.dtgs-dlg-plain):focus {
+  border-color: transparent !important;
+  background: var(--dtgs-ui-main-hover) !important;
+  color: #fff !important;
+}
+/* the Save of a settings page is its main action */
+.supsystic-plugin .dtgs-page .stb-gs-actions .button {
+  border-color: transparent !important;
+  background: var(--dtgs-ui-main) !important;
+  color: #fff !important;
+}
+.supsystic-plugin .dtgs-page .stb-gs-actions .button:hover,
+.supsystic-plugin .dtgs-page .stb-gs-actions .button:focus {
+  background: var(--dtgs-ui-main-hover) !important;
+  color: #fff !important;
+}
+.supsystic-plugin .dtgs-page .button.button-hero {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+/* Disabled */
+.supsystic-plugin .dtgs-page .button[disabled],
+.supsystic-plugin .dtgs-page .button:disabled,
+.supsystic-plugin .dtgs-page .button.disabled,
+.supsystic-plugin .dtgs-page .button-disabled {
+  border-color: var(--dtgs-ui-line) !important;
+  background: var(--dtgs-ui-surface) !important;
+  color: var(--dtgs-ui-faint) !important;
+  cursor: default;
+}
+/* Link buttons: teal text, no underline */
+.supsystic-plugin .button-link,
+.supsystic-plugin button.button-link {
+  color: var(--dtgs-ui-accent);
+  text-decoration: none;
+}
+.supsystic-plugin .button-link:hover,
+.supsystic-plugin .button-link:focus {
+  color: var(--dtgs-ui-accent-ink);
+}
+
+/* ---------- Fields and selects ---------- */
+.supsystic-plugin .dtgs-page input[type='text'],
+.supsystic-plugin .dtgs-page input[type='number'],
+.supsystic-plugin .dtgs-page input[type='search'],
+.supsystic-plugin .dtgs-page input[type='url'],
+.supsystic-plugin .dtgs-page input[type='email'],
+.supsystic-plugin .dtgs-page input[type='password'],
+.supsystic-plugin .dtgs-page select,
+.supsystic-plugin .dtgs-page textarea {
+  min-height: var(--dtgs-ui-control);
+  /* the old stylesheet of the plugin draws grey fields with only a top border, with !important */
+  border: 1px solid var(--dtgs-ui-field) !important;
+  border-radius: var(--dtgs-ui-radius);
+  background-color: var(--dtgs-ui-input) !important;
+  box-shadow: none;
+  color: var(--dtgs-ui-ink) !important;
+  font-size: 13px;
+}
+.supsystic-plugin .dtgs-page input[type='text'],
+.supsystic-plugin .dtgs-page input[type='number'],
+.supsystic-plugin .dtgs-page input[type='search'],
+.supsystic-plugin .dtgs-page input[type='url'],
+.supsystic-plugin .dtgs-page input[type='email'],
+.supsystic-plugin .dtgs-page input[type='password'] {
+  padding: 0 10px !important;
+}
+.supsystic-plugin .dtgs-page input[type='text']:focus,
+.supsystic-plugin .dtgs-page input[type='number']:focus,
+.supsystic-plugin .dtgs-page input[type='search']:focus,
+.supsystic-plugin .dtgs-page select:focus,
+.supsystic-plugin .dtgs-page textarea:focus {
+  border-color: var(--dtgs-ui-accent) !important;
+}
+.supsystic-plugin .dtgs-page select {
+  padding: 0 28px 0 10px;
+  line-height: 1.2;
+}
+.supsystic-plugin .dtgs-page textarea {
+  padding: 8px 10px;
+}
+/* everywhere, the editors too: the focus ring and the placeholder of the plugin */
+.supsystic-plugin input[type='text']:focus,
+.supsystic-plugin input[type='number']:focus,
+.supsystic-plugin input[type='search']:focus,
+.supsystic-plugin input[type='url']:focus,
+.supsystic-plugin input[type='email']:focus,
+.supsystic-plugin input[type='password']:focus,
+.supsystic-plugin select:focus,
+.supsystic-plugin textarea:focus,
+.ui-dialog input[type='text']:focus,
+.ui-dialog input[type='number']:focus,
+.ui-dialog select:focus,
+.ui-dialog textarea:focus {
+  border-color: var(--dtgs-ui-accent);
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
+  outline: none;
+}
+.supsystic-plugin .dtgs-page input[readonly] {
+  background-color: var(--dtgs-ui-surface);
+}
+.supsystic-plugin input::placeholder,
+.supsystic-plugin textarea::placeholder {
+  color: var(--dtgs-ui-faint);
+}
+
+/* ---------- Checkboxes and radios (iCheck) in one modern look on the pages; the switches of the settings and the
+   editors keep their own shape (the editors take the colors below) ---------- */
+/* jQuery UI moves its dialogs to <body>, outside .supsystic-plugin: the click layer of iCheck needs a frame there */
+.ui-dialog .icheckbox_minimal,
+.ui-dialog .iradio_minimal {
+  position: relative;
+}
+.supsystic-plugin .dtgs-page .icheckbox_minimal:not(.stb-gs *),
+.supsystic-plugin .dtgs-page .iradio_minimal:not(.stb-gs *) {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--dtgs-ui-faint);
+  background: var(--dtgs-ui-input);
+  vertical-align: -4px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.supsystic-plugin .dtgs-page .icheckbox_minimal:not(.stb-gs *) {
+  border-radius: 5px;
+}
+.supsystic-plugin .dtgs-page .iradio_minimal:not(.stb-gs *) {
+  border-radius: 50%;
+}
+.supsystic-plugin .dtgs-page .icheckbox_minimal.hover:not(.stb-gs *),
+.supsystic-plugin .dtgs-page .iradio_minimal.hover:not(.stb-gs *) {
+  border-color: var(--dtgs-ui-accent);
+}
+.supsystic-plugin .dtgs-page .icheckbox_minimal.checked:not(.stb-gs *) {
+  border-color: var(--dtgs-ui-accent);
+  background: var(--dtgs-ui-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.supsystic-plugin .dtgs-page .iradio_minimal.checked:not(.stb-gs *) {
+  border-color: var(--dtgs-ui-accent);
+  background: radial-gradient(circle, var(--dtgs-ui-accent) 0 4px, var(--dtgs-ui-input) 4.5px);
+}
+.supsystic-plugin .dtgs-page .icheckbox_minimal.disabled:not(.stb-gs *),
+.supsystic-plugin .dtgs-page .iradio_minimal.disabled:not(.stb-gs *) {
+  border-color: var(--dtgs-ui-field);
+  background-color: var(--dtgs-ui-surface);
+  cursor: default;
+}
+.supsystic-plugin .dtgs-page label > .icheckbox_minimal:not(.stb-gs *),
+.supsystic-plugin .dtgs-page label > .iradio_minimal:not(.stb-gs *) {
+  margin-right: 8px;
+}
+[dir='rtl'] .supsystic-plugin .dtgs-page label > .icheckbox_minimal:not(.stb-gs *),
+[dir='rtl'] .supsystic-plugin .dtgs-page label > .iradio_minimal:not(.stb-gs *) {
+  margin-right: 0;
+  margin-left: 8px;
+}
+/* plain browser checkboxes and radios take the accent */
+.supsystic-plugin input[type='checkbox'],
+.supsystic-plugin input[type='radio'],
+.ui-dialog input[type='checkbox'],
+.ui-dialog input[type='radio'] {
+  accent-color: var(--dtgs-ui-accent);
+}
+
+/* ---------- Toolbars of the pages ---------- */
+.supsystic-plugin ul.supsystic-bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Old jQuery UI dialogs: rounded frame, a title bar, a button bar; the action teal, Cancel plain ---------- */
+body.wp-admin .ui-dialog.ui-widget.ui-widget-content {
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--dtgs-ui-line) !important;
+  border-radius: 12px !important;
+  background: var(--dtgs-ui-card) !important;
+  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35) !important;
+  color: var(--dtgs-ui-text);
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar.ui-widget-header {
+  padding: 12px 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dtgs-ui-line) !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: var(--dtgs-ui-card) !important;
+  color: var(--dtgs-ui-ink) !important;
+  font-size: 15px;
+  font-weight: 700 !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-content {
+  padding: 16px !important;
+  color: var(--dtgs-ui-text);
+}
+body.wp-admin .ui-dialog .ui-dialog-buttonpane {
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  border-top: 1px solid var(--dtgs-ui-line) !important;
+  border-radius: 0 0 12px 12px;
+  background: var(--dtgs-ui-surface) !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  float: none;
+}
+body.wp-admin .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset .button,
+body.wp-admin .ui-dialog .ui-dialog-buttonpane button {
+  margin: 0 !important;
+}
+.ui-widget-overlay {
+  background: #0f172a !important;
+  opacity: 0.45 !important;
+}
+
+/* ---------- Pills, chips and switches the pages share ---------- */
+.supsystic-plugin .dtgs-ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--dtgs-ui-accent-soft);
+  color: var(--dtgs-ui-accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* chosen.js pickers in the frame of the fields */
+.supsystic-plugin .dtgs-page .chosen-container .chosen-single,
+.supsystic-plugin .dtgs-page .chosen-container-multi .chosen-choices {
+  min-height: var(--dtgs-ui-control);
+  border: 1px solid var(--dtgs-ui-field) !important;
+  border-radius: var(--dtgs-ui-radius) !important;
+  background: var(--dtgs-ui-input) !important;
+  box-shadow: none !important;
+}
+.supsystic-plugin .chosen-container-active .chosen-single,
+.supsystic-plugin .chosen-container-active .chosen-choices {
+  border-color: var(--dtgs-ui-accent) !important;
+}
+.supsystic-plugin .chosen-container-multi .chosen-choices li.search-choice {
+  border: 1px solid var(--dtgs-ui-accent-line) !important;
+  border-radius: 999px !important;
+  background: var(--dtgs-ui-accent-soft) !important;
+  box-shadow: none !important;
+  color: var(--dtgs-ui-accent-ink) !important;
+}
+.supsystic-plugin .chosen-container .chosen-results li.highlighted {
+  background: var(--dtgs-ui-accent) !important;
+  color: #fff !important;
+}
+
+/* The action of a dialog without a primary button: the first button that does not only close it (admin.js) */
+body.wp-admin .ui-dialog .ui-dialog-buttonpane .dtgs-dlg-main,
+body.wp-admin .ui-dialog .ui-dialog-buttonpane .button.dtgs-dlg-main {
+  border-color: transparent !important;
+  background: var(--dtgs-ui-main) !important;
+  color: #fff !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-buttonpane .dtgs-dlg-main:hover,
+body.wp-admin .ui-dialog .ui-dialog-buttonpane .dtgs-dlg-main:focus {
+  border-color: transparent !important;
+  background: var(--dtgs-ui-main-hover) !important;
+  color: #fff !important;
+}
+
+/* =====================================================================================================================
+   File fields as drop zones (admin.js): the field lies over the zone, invisible, so a click and a dropped file reach
+   it as before; the zone shows what it takes and the chosen file
+   ===================================================================================================================== */
+.dtgs-drop {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 96px;
+  margin: 0;
+  border: 1.5px dashed var(--dtgs-ui-field);
+  border-radius: 12px;
+  background: var(--dtgs-ui-surface);
+  color: var(--dtgs-ui-text);
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.dtgs-drop *,
+.dtgs-drop *::before,
+.dtgs-drop *::after {
+  box-sizing: border-box;
+}
+.dtgs-drop:hover,
+.dtgs-drop.is-focus {
+  border-color: var(--dtgs-ui-accent);
+  background: var(--dtgs-ui-accent-soft);
+}
+.dtgs-drop.is-focus {
+  box-shadow: 0 0 0 3px rgba(14, 138, 147, 0.15);
+}
+.dtgs-drop.is-over {
+  border-style: solid;
+  border-color: var(--dtgs-ui-accent);
+  background: var(--dtgs-ui-accent-soft);
+  box-shadow: 0 0 0 4px rgba(14, 138, 147, 0.12);
+}
+.dtgs-drop.has-file {
+  border-style: solid;
+  border-color: var(--dtgs-ui-line);
+  background: var(--dtgs-ui-card);
+}
+/* the field itself, over the whole zone */
+.dtgs-drop input[type='file'],
+.ui-dialog .dtgs-drop input[type='file'],
+.ui-dialog.stb-modal #stbImportDialog .dtgs-drop input[type='file'] {
+  position: absolute !important;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer;
+}
+.dtgs-drop-ask,
+.dtgs-drop-file {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 93px;
+  padding: 16px 18px;
+}
+.dtgs-drop-ask[hidden],
+.dtgs-drop-file[hidden],
+.dtgs-drop-types[hidden] {
+  display: none !important;
+}
+.dtgs-drop-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--dtgs-ui-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 14px -8px rgba(15, 23, 42, 0.25);
+  color: var(--dtgs-ui-accent);
+  transition: transform 0.2s ease;
+}
+.dtgs-drop.is-over .dtgs-drop-ic {
+  transform: translateY(-2px) scale(1.05);
+}
+.dtgs-drop.has-file .dtgs-drop-ic {
+  background: var(--dtgs-ui-accent-soft);
+  box-shadow: none;
+}
+.dtgs-drop-ic svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dtgs-drop-txt {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dtgs-drop-txt b {
+  overflow: hidden;
+  color: var(--dtgs-ui-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtgs-drop-txt > span {
+  color: var(--dtgs-ui-muted);
+  font-size: 12.5px;
+}
+.dtgs-drop-types {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--dtgs-ui-card);
+  box-shadow: inset 0 0 0 1px var(--dtgs-ui-line);
+  color: var(--dtgs-ui-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+/* the cross lies over the field, so it takes the click */
+.dtgs-drop .dtgs-drop-x {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--dtgs-ui-line);
+  border-radius: 9px;
+  background: var(--dtgs-ui-card);
+  color: var(--dtgs-ui-muted);
+  cursor: pointer;
+}
+.dtgs-drop .dtgs-drop-x:hover,
+.dtgs-drop .dtgs-drop-x:focus-visible {
+  border-color: var(--dtgs-ui-danger);
+  color: var(--dtgs-ui-danger);
+  outline: none;
+}
+.dtgs-drop .dtgs-drop-x svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 600px) {
+  .dtgs-drop-types {
+    display: none;
+  }
+}
+
+/* The old dialogs take the font of the WordPress admin, not Verdana of the old jQuery UI theme */
+body.wp-admin .ui-dialog.ui-widget,
+body.wp-admin .ui-dialog.ui-widget :is(button, input, select, textarea, .ui-dialog-title) {
+  font-family: inherit;
+}
+
+/* =====================================================================================================================
+   The table editor (user 12-30): the room of the pages at the sides, the shortcode bar over the whole width under the
+   title and the buttons, no empty band under the tabs, the toolbar as one flow of buttons (no forced second row)
+   ===================================================================================================================== */
+.supsystic-plugin .dtgs-editor > .tables-view > .supContainer-fluid {
+  padding-right: 0;
+  padding-left: 0;
+}
+.supsystic-plugin .dtgs-editor .stb-table-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 24px;
+}
+.supsystic-plugin .dtgs-editor .stb-table-header > .stbCopyTextCodeSelectionShell {
+  display: contents;
+}
+.supsystic-plugin .dtgs-editor .stb-table-header .stb-table-title {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.supsystic-plugin .dtgs-editor .stb-table-header > .stbMainBtnsShell {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  min-width: 0;
+}
+.supsystic-plugin .dtgs-editor .stb-table-header .stb-shortcode-row {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+}
+@media screen and (max-width: 1100px) {
+  .supsystic-plugin .dtgs-editor .stb-table-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .supsystic-plugin .dtgs-editor .stb-table-header > .stbMainBtnsShell {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+.supsystic-plugin .dtgs-editor .subsubsub.tabs-wrapper {
+  margin-bottom: 14px;
+}
+.supsystic-plugin .dtgs-editor .tables-view .row-tab {
+  margin-top: 0;
+}
+.supsystic-plugin .dtgs-editor #tableToolbar > br {
+  display: none;
+}
+
+/* The shortcode of a table in the top bar of the editor (admin.js moves it there) */
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode {
+  flex: 0 1 560px;
+  min-width: 0;
+  margin: 0 10px 0 auto;
+  font-size: 13px;
+  font-weight: 400;
+}
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode + .dtgs-ui-theme {
+  margin-left: 0;
+}
+/* One soft frame, no lines inside: kind of code, the code, Copy */
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode .stb-shortcode {
+  min-height: 36px;
+  border-color: var(--dtgs-ui-line) !important;
+  background: var(--dtgs-ui-surface) !important;
+  box-shadow: none !important;
+}
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode .stb-shortcode > .stb-shortcode-type {
+  border: 0 !important;
+  background: transparent !important;
+}
+.supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode .stb-shortcode .stbCopyTextCode {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode {
+  margin: 0 auto 0 10px;
+}
+[dir='rtl'] .supsystic-plugin .supsystic-breadcrumbs .dtgs-bar-shortcode + .dtgs-ui-theme {
+  margin-right: 0;
+}
+.supsystic-plugin .supsystic-breadcrumbs > span:has(+ .dtgs-bar-shortcode) {
+  color: var(--dtgs-ui-ink) !important;
+  font-weight: 600;
+}
+
+/* Toolbar of the table editor: icon buttons without their words (the tooltip names them; the words stay for screen
+   readers), the two lists of the font in one look, the size list wide enough for "Default" */
+.supsystic-plugin .dtgs-editor #tableToolbar button:is([data-method='media'], [data-method='merge'], [data-method='editColumnsHeader'], [data-dialog='#edit_columnProFeatureDialog']) > span {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.supsystic-plugin .dtgs-editor #tableToolbar :is(select#fontFamily, select#fontSize) {
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--dtgs-ui-field);
+  border-radius: 8px;
+  background-color: var(--dtgs-ui-input);
+  box-shadow: none;
+  color: var(--dtgs-ui-ink);
+  font-size: 13px;
+  line-height: 32px;
+}
+.supsystic-plugin .dtgs-editor #tableToolbar select#fontSize {
+  width: 86px;
+  min-width: 0;
+  padding-right: 24px;
+  padding-left: 9px;
+}
+.supsystic-plugin .dtgs-editor #tableToolbar select#fontFamily {
+  width: 132px;
+  min-width: 0;
+  padding-right: 24px;
+  padding-left: 9px;
+}
+/* the font family is a PRO option in the free plugin: the list looks like the other one, a click opens the PRO window */
+.supsystic-plugin .dtgs-editor #tableToolbar .pro-notify select#fontFamily:disabled {
+  opacity: 1;
+  color: var(--dtgs-ui-muted);
+  pointer-events: none;
+}
+.supsystic-plugin .dtgs-editor #tableToolbar .pro-notify:has(> select#fontFamily) {
+  cursor: pointer;
+}
+.supsystic-plugin .dtgs-editor #tableToolbar :is(select#fontFamily, select#fontSize):hover {
+  border-color: var(--dtgs-ui-accent);
+}

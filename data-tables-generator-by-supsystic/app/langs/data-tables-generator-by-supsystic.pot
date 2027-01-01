@@ -6,212 +6,213 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25 15:57+0000\n"
+"POT-Creation-Date: 2026-12-30 12:39+0000\n"
 "X-Domain: data-tables-generator-by-supsystic\n"
 
 #. translators: %d: table id
-#: app/SupsysticTables.php:635 src/SupsysticTables/Tables/Model/Tables.php:175
+#: app/SupsysticTables.php:627 src/SupsysticTables/Tables/Model/Tables.php:175
 #, php-format
 msgid "Table #%d"
 msgstr ""
 
-#: app/SupsysticTables.php:644
+#: app/SupsysticTables.php:636
 msgid "Insert a Data Table"
 msgstr ""
 
-#: app/SupsysticTables.php:645 app/i18n-dynamic.php:427 app/js-strings.php:239
+#: app/SupsysticTables.php:637 app/i18n-dynamic.php:427 app/js-strings.php:231
 #: src/SupsysticTables/Elementor/elementor/widget.php:57
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1169
 msgid "Table"
 msgstr ""
 
-#: app/SupsysticTables.php:646
+#: app/SupsysticTables.php:638
 msgid "Search tables"
 msgstr ""
 
-#: app/SupsysticTables.php:647 src/SupsysticTables/Tables/Model/widget.php:65
+#: app/SupsysticTables.php:639 src/SupsysticTables/Tables/Model/widget.php:65
 msgid "No tables yet."
 msgstr ""
 
-#: app/SupsysticTables.php:648 app/js-strings.php:90 src/SupsysticTables/Elementor/elementor/widget.php:75
+#: app/SupsysticTables.php:640 app/js-strings.php:90 src/SupsysticTables/Elementor/elementor/widget.php:75
 #: src/SupsysticTables/Tables/Model/widget.php:65
 msgid "Create a table in Data Tables"
 msgstr ""
 
 #. translators: button of the Insert Link dialog
-#: app/SupsysticTables.php:649 app/js-strings.php:156
+#: app/SupsysticTables.php:641 app/js-strings.php:153
 msgid "Insert"
 msgstr ""
 
-#: app/SupsysticTables.php:650 app/i18n-dynamic.php:705 app/js-strings.php:53
+#: app/SupsysticTables.php:642 app/i18n-dynamic.php:705 app/js-strings.php:53
 #: src/SupsysticTables/Pricing/views/editor.twig:245 src/SupsysticTables/Pricing/views/editor.twig:256
 #: src/SupsysticTables/Pricing/views/editor.twig:267 src/SupsysticTables/Tables/views/partials/proGuard.twig:29
 msgid "Cancel"
 msgstr ""
 
 #. translators: button
-#: app/SupsysticTables.php:651 app/i18n-dynamic.php:332 app/js-strings.php:73
-#: src/SupsysticTables/Diagram/views/partials/tabContent.twig:195
+#: app/SupsysticTables.php:643 app/i18n-dynamic.php:332 app/js-strings.php:73
+#: src/SupsysticTables/Diagram/views/partials/tabContent.twig:195 src/SupsysticTables/Overview/views/index.twig:36
+#: src/SupsysticTables/Overview/views/index.twig:222
 #: src/SupsysticTables/Tables/views/partials/historyTabContent.twig:143
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:184
 msgid "Close"
 msgstr ""
 
-#: app/SupsysticTables.php:669
+#: app/SupsysticTables.php:661
 msgid "Supsystic Security Alert:"
 msgstr ""
 
-#: app/SupsysticTables.php:669
+#: app/SupsysticTables.php:661
 msgid "Data Tables Generator PRO by Supsystic has been automatically deactivated."
 msgstr ""
 
-#: app/SupsysticTables.php:671
+#: app/SupsysticTables.php:663
 #, php-format
 msgid "We detected that the installed copy of Data Tables Generator PRO by Supsystic (version %s) does not match any version Supsystic ever officially released. This file pattern is associated with a known supply-chain compromise containing a remote-access backdoor — not a bug in our software, but a maliciously modified file."
 msgstr ""
 
-#: app/SupsysticTables.php:672
+#: app/SupsysticTables.php:664
 msgid "For your safety, we have deactivated this plugin automatically. Please complete the cleanup:"
 msgstr ""
 
-#: app/SupsysticTables.php:673
+#: app/SupsysticTables.php:665
 msgid "Go to Plugins and click \"Delete\" on Data Tables Generator PRO by Supsystic — this removes the plugin folder completely."
 msgstr ""
 
-#: app/SupsysticTables.php:675
+#: app/SupsysticTables.php:667
 #, php-format
 msgid "Log in to your account and download the current official version: %s"
 msgstr ""
 
-#: app/SupsysticTables.php:676
+#: app/SupsysticTables.php:668
 msgid "Check Users → All Users for any account you don't recognize, especially usernames starting with \"wp_\" — delete it if you didn't create it."
 msgstr ""
 
-#: app/SupsysticTables.php:677
+#: app/SupsysticTables.php:669
 msgid "Update WordPress to the latest version. If you're already on the latest version, use \"Re-install Now\" on the Updates screen to force-refresh all core files."
 msgstr ""
 
-#: app/SupsysticTables.php:678
+#: app/SupsysticTables.php:670
 msgid "Run a malware scan — via your hosting provider's antivirus tool, or by installing the Wordfence plugin and running a scan."
 msgstr ""
 
-#: app/SupsysticTables.php:679
+#: app/SupsysticTables.php:671
 msgid "Change your WordPress passwords for all admin and editor/moderator accounts."
 msgstr ""
 
-#: app/SupsysticTables.php:680
+#: app/SupsysticTables.php:672
 msgid "We've also emailed this notice to the site administrator."
 msgstr ""
 
-#: app/SupsysticTables.php:682
+#: app/SupsysticTables.php:674
 #, php-format
 msgid "Questions? Contact our support: %s"
 msgstr ""
 
 #. translators: %s: site address
-#: app/SupsysticTables.php:692
+#: app/SupsysticTables.php:684
 #, php-format
 msgid "[Supsystic Security Alert] Compromised Data Tables Generator PRO by Supsystic detected and deactivated on %s"
 msgstr ""
 
-#: app/SupsysticTables.php:693
+#: app/SupsysticTables.php:685
 msgid "Hello,"
 msgstr ""
 
 #. translators: %s: site address
-#: app/SupsysticTables.php:695
+#: app/SupsysticTables.php:687
 #, php-format
 msgid "This is an automated security alert from Data Tables Generator by Supsystic (free version), triggered on %s."
 msgstr ""
 
-#: app/SupsysticTables.php:696
+#: app/SupsysticTables.php:688
 msgid "WHAT HAPPENED"
 msgstr ""
 
 #. translators: %s: version number of the plugin
-#: app/SupsysticTables.php:698
+#: app/SupsysticTables.php:690
 #, php-format
 msgid "We detected that the PRO version of this plugin installed on your site (version %s) does not match any version we have officially released. Files matching this pattern have been found to contain a backdoor that allows unauthenticated remote code execution, creation of a hidden administrator account, and theft of site credentials. This is not an official Supsystic release -- it was distributed through a compromised or unofficial source."
 msgstr ""
 
-#: app/SupsysticTables.php:699
+#: app/SupsysticTables.php:691
 msgid "WHAT WE ALREADY DID"
 msgstr ""
 
-#: app/SupsysticTables.php:700
+#: app/SupsysticTables.php:692
 msgid "We automatically deactivated the plugin to stop it from running."
 msgstr ""
 
-#: app/SupsysticTables.php:701
+#: app/SupsysticTables.php:693
 msgid "WHAT YOU NEED TO DO NOW"
 msgstr ""
 
-#: app/SupsysticTables.php:702
+#: app/SupsysticTables.php:694
 msgid "Delete the plugin."
 msgstr ""
 
-#: app/SupsysticTables.php:703
+#: app/SupsysticTables.php:695
 msgid "Go to wp-admin -> Plugins and click \"Delete\" on Data Tables Generator PRO by Supsystic. This removes the entire plugin folder for you."
 msgstr ""
 
-#: app/SupsysticTables.php:704
+#: app/SupsysticTables.php:696
 msgid "Install the official version."
 msgstr ""
 
 #. translators: %s: address of the account login page
-#: app/SupsysticTables.php:706
+#: app/SupsysticTables.php:698
 #, php-format
 msgid "Log in to your account and download the current release: %s"
 msgstr ""
 
-#: app/SupsysticTables.php:707
+#: app/SupsysticTables.php:699
 msgid "Check for unauthorized admin accounts."
 msgstr ""
 
-#: app/SupsysticTables.php:708
+#: app/SupsysticTables.php:700
 msgid "wp-admin -> Users -> All Users -- look for any account you don't recognize, especially usernames starting with \"wp_\". Delete it if you didn't create it."
 msgstr ""
 
-#: app/SupsysticTables.php:709
+#: app/SupsysticTables.php:701
 msgid "Update WordPress core to the latest version."
 msgstr ""
 
-#: app/SupsysticTables.php:710
+#: app/SupsysticTables.php:702
 msgid "If you're already on the latest version, use \"Re-install Now\" on the Updates screen -- this forces WordPress to overwrite all core files, clearing out any tampering even without a version change."
 msgstr ""
 
-#: app/SupsysticTables.php:711
+#: app/SupsysticTables.php:703
 msgid "Run a malware scan."
 msgstr ""
 
-#: app/SupsysticTables.php:712
+#: app/SupsysticTables.php:704
 msgid "Use your hosting provider's built-in antivirus tool, or install the Wordfence plugin and run a scan for malicious files."
 msgstr ""
 
-#: app/SupsysticTables.php:713
+#: app/SupsysticTables.php:705
 msgid "Change your passwords."
 msgstr ""
 
-#: app/SupsysticTables.php:714
+#: app/SupsysticTables.php:706
 msgid "Update the WordPress login passwords for all admin and editor/moderator accounts on this site."
 msgstr ""
 
 #. translators: %s: address of the support page
-#: app/SupsysticTables.php:716
+#: app/SupsysticTables.php:708
 #, php-format
 msgid "If you have any additional questions, please contact our support: %s"
 msgstr ""
 
-#: app/SupsysticTables.php:717
+#: app/SupsysticTables.php:709
 msgid "Supsystic Security Team"
 msgstr ""
 
-#: app/SupsysticTables.php:736
+#: app/SupsysticTables.php:728
 msgid "Supsystic Security Alert: Unofficial Version Detected"
 msgstr ""
 
 #. translators: 1: version number, 2: link to the website
-#: app/SupsysticTables.php:736
+#: app/SupsysticTables.php:728
 #, php-format
 msgid "version %1$s does not match any release we ever officially published. We strongly recommend deleting this plugin immediately and reinstalling it from the official website: %2$s"
 msgstr ""
@@ -228,10 +229,9 @@ msgstr ""
 msgid "Charts"
 msgstr ""
 
-#: app/i18n-dynamic.php:11 src/SupsysticTables/Overview/views/partials/classic-demo.twig:9
-#: src/SupsysticTables/Pricing/views/editor.twig:14 src/SupsysticTables/Tables/views/partials/importExportUpsell.twig:47
-#: src/SupsysticTables/Tables/views/view.twig:112 src/SupsysticTables/Tables/views/view.twig:1170
-#: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:48
+#: app/i18n-dynamic.php:11 src/SupsysticTables/Pricing/views/editor.twig:14
+#: src/SupsysticTables/Tables/views/partials/importExportUpsell.twig:47 src/SupsysticTables/Tables/views/view.twig:112
+#: src/SupsysticTables/Tables/views/view.twig:1170 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:48
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1577
 msgid "Export"
 msgstr ""
@@ -245,12 +245,12 @@ msgid "People, stores or members that visitors can search."
 msgstr ""
 
 #. translators: search field placeholder
-#: app/i18n-dynamic.php:14 app/js-strings.php:225 src/SupsysticTables/Overview/views/partials/pro-offer.twig:166
+#: app/i18n-dynamic.php:14 app/js-strings.php:217 src/SupsysticTables/Overview/views/partials/pro-offer.twig:171
 #: src/SupsysticTables/Tables/views/view.twig:862 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:433
 msgid "Search"
 msgstr ""
 
-#: app/i18n-dynamic.php:15 src/SupsysticTables/Overview/views/partials/pro-offer.twig:161
+#: app/i18n-dynamic.php:15 src/SupsysticTables/Overview/views/partials/pro-offer.twig:166
 #: src/SupsysticTables/Tables/views/view.twig:711 src/SupsysticTables/Tables/views/view.twig:716
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:399
 msgid "Sorting"
@@ -1233,7 +1233,7 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#: app/i18n-dynamic.php:258 app/js-strings.php:206 src/SupsysticTables/Core/Module.php:794
+#: app/i18n-dynamic.php:258 app/js-strings.php:201 src/SupsysticTables/Core/Module.php:794
 #: src/SupsysticTables/Woocommerce/Model/Wootables.php:1366
 #: src/SupsysticTables/Tables/views/partials/aiTabContent.twig:69
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:51
@@ -1269,7 +1269,7 @@ msgstr ""
 msgid "Dish"
 msgstr ""
 
-#: app/i18n-dynamic.php:263 app/js-strings.php:105 src/SupsysticTables/Tables/views/view.twig:244
+#: app/i18n-dynamic.php:263 app/js-strings.php:103 src/SupsysticTables/Tables/views/view.twig:244
 msgid "Description"
 msgstr ""
 
@@ -1337,7 +1337,7 @@ msgstr ""
 msgid "Fri"
 msgstr ""
 
-#: app/i18n-dynamic.php:280 app/js-strings.php:133
+#: app/i18n-dynamic.php:280 app/js-strings.php:130
 msgid "Feature"
 msgstr ""
 
@@ -1446,7 +1446,7 @@ msgstr ""
 msgid "Add charts, exports and 100+ designs to this table"
 msgstr ""
 
-#: app/i18n-dynamic.php:308 app/templates/layout.twig:25
+#: app/i18n-dynamic.php:308 app/templates/layout.twig:78 src/SupsysticTables/Tables/views/index.twig:17
 msgid "Add new table"
 msgstr ""
 
@@ -1461,16 +1461,14 @@ msgid "Adding rows and settings"
 msgstr ""
 
 #. translators: rows per page option: show all rows
-#. All rows
-#: app/i18n-dynamic.php:311 app/js-strings.php:291 src/SupsysticTables/Diagram/views/partials/tabContent.twig:94
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:31
+#: app/i18n-dynamic.php:311 app/js-strings.php:281 src/SupsysticTables/Diagram/views/partials/tabContent.twig:94
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:19
 #: src/SupsysticTables/Tables/views/partials/toolbarUpsell.twig:159
 msgid "All"
 msgstr ""
 
 #: app/i18n-dynamic.php:312 src/SupsysticTables/Tables/views/partials/classicDesign.twig:25
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:11
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:10
 msgid "All collections"
 msgstr ""
 
@@ -1491,7 +1489,7 @@ msgstr ""
 msgid "Automatic"
 msgstr ""
 
-#: app/i18n-dynamic.php:317
+#: app/i18n-dynamic.php:317 app/js-strings.php:39
 msgid "Back"
 msgstr ""
 
@@ -1559,7 +1557,7 @@ msgid "Choose the layout"
 msgstr ""
 
 #: app/i18n-dynamic.php:333 src/SupsysticTables/Tables/views/partials/classicDesign.twig:27
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:13
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:12
 msgid "Collection"
 msgstr ""
 
@@ -1719,7 +1717,7 @@ msgstr ""
 msgid "How many plans?"
 msgstr ""
 
-#: app/i18n-dynamic.php:371 app/js-strings.php:154
+#: app/i18n-dynamic.php:371 app/js-strings.php:151
 msgid "Image"
 msgstr ""
 
@@ -1771,12 +1769,12 @@ msgstr ""
 msgid "Manual"
 msgstr ""
 
-#: app/i18n-dynamic.php:384 src/SupsysticTables/Pricing/Module.php:415 src/SupsysticTables/Wizard/Model/Builder.php:733
+#: app/i18n-dynamic.php:384 src/SupsysticTables/Pricing/Module.php:415 src/SupsysticTables/Wizard/Model/Builder.php:734
 #: src/SupsysticTables/Pricing/views/content.twig:2
 msgid "Monthly"
 msgstr ""
 
-#: app/i18n-dynamic.php:385 src/SupsysticTables/Wizard/Model/Builder.php:763
+#: app/i18n-dynamic.php:385 src/SupsysticTables/Wizard/Model/Builder.php:764
 msgid "Most popular"
 msgstr ""
 
@@ -1850,17 +1848,16 @@ msgstr ""
 msgid "Preview size"
 msgstr ""
 
-#: app/i18n-dynamic.php:403 app/js-strings.php:209
+#: app/i18n-dynamic.php:403 app/js-strings.php:204
 msgid "Pricing table"
 msgstr ""
 
-#: app/i18n-dynamic.php:404 src/SupsysticTables/Overview/views/partials/classic-demo.twig:9
-#: src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:36
+#: app/i18n-dynamic.php:404 src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:36
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1596
 msgid "Print"
 msgstr ""
 
-#: app/i18n-dynamic.php:405 src/SupsysticTables/Wizard/Model/Builder.php:647
+#: app/i18n-dynamic.php:405 src/SupsysticTables/Wizard/Model/Builder.php:648
 msgid "Product table"
 msgstr ""
 
@@ -1886,7 +1883,7 @@ msgstr ""
 msgid "Reviews"
 msgstr ""
 
-#: app/i18n-dynamic.php:411 src/SupsysticTables/Tables/views/index.twig:57
+#: app/i18n-dynamic.php:411 src/SupsysticTables/Tables/views/index.twig:62
 msgid "Rows"
 msgstr ""
 
@@ -1899,7 +1896,7 @@ msgstr ""
 msgid "SQL query"
 msgstr ""
 
-#: app/i18n-dynamic.php:414 app/js-strings.php:227 src/SupsysticTables/Tables/views/view.twig:1720
+#: app/i18n-dynamic.php:414 app/js-strings.php:219 src/SupsysticTables/Tables/views/view.twig:1720
 msgid "Search:"
 msgstr ""
 
@@ -1923,12 +1920,11 @@ msgstr ""
 msgid "Shopping tools"
 msgstr ""
 
-#. Before the "rows per page" select
-#: app/i18n-dynamic.php:420 src/SupsysticTables/Overview/views/partials/classic-demo.twig:31
+#: app/i18n-dynamic.php:420 src/SupsysticTables/Overview/views/index.twig:34
 msgid "Show"
 msgstr ""
 
-#: app/i18n-dynamic.php:421 src/SupsysticTables/Pricing/Module.php:412 src/SupsysticTables/Wizard/Model/Builder.php:737
+#: app/i18n-dynamic.php:421 src/SupsysticTables/Pricing/Module.php:412 src/SupsysticTables/Wizard/Model/Builder.php:738
 msgid "Show pricing table"
 msgstr ""
 
@@ -2047,7 +2043,7 @@ msgstr ""
 msgid "Writing your plans"
 msgstr ""
 
-#: app/i18n-dynamic.php:451 src/SupsysticTables/Pricing/Module.php:415 src/SupsysticTables/Wizard/Model/Builder.php:733
+#: app/i18n-dynamic.php:451 src/SupsysticTables/Pricing/Module.php:415 src/SupsysticTables/Wizard/Model/Builder.php:734
 #: src/SupsysticTables/Pricing/views/content.twig:2
 msgid "Yearly"
 msgstr ""
@@ -2477,13 +2473,13 @@ msgid "Remove row and file controls"
 msgstr ""
 
 #. translators: alignment option
-#: app/i18n-dynamic.php:561 app/js-strings.php:256 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
+#: app/i18n-dynamic.php:561 app/js-strings.php:248 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
 #: src/SupsysticTables/Tables/views/view.twig:932 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:472
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1952
 msgid "Top"
 msgstr ""
 
-#: app/i18n-dynamic.php:562 app/js-strings.php:176 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
+#: app/i18n-dynamic.php:562 app/js-strings.php:173 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1953
 msgid "Middle"
 msgstr ""
@@ -2496,7 +2492,7 @@ msgid "Bottom"
 msgstr ""
 
 #. translators: alignment option
-#: app/i18n-dynamic.php:564 app/js-strings.php:167 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
+#: app/i18n-dynamic.php:564 app/js-strings.php:164 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1935
 msgid "Left"
 msgstr ""
@@ -2507,7 +2503,7 @@ msgid "Center"
 msgstr ""
 
 #. translators: alignment option
-#: app/i18n-dynamic.php:566 app/js-strings.php:217 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
+#: app/i18n-dynamic.php:566 app/js-strings.php:212 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:36
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1937
 msgid "Right"
 msgstr ""
@@ -2690,7 +2686,7 @@ msgstr ""
 msgid "No tables from other plugins were found on this site."
 msgstr ""
 
-#: app/i18n-dynamic.php:616
+#: app/i18n-dynamic.php:616 src/SupsysticTables/Overview/views/partials/pro-offer.twig:247
 msgid "Tables are found right in your database, even when the other plugin is switched off. For now tables can be imported from Ninja Tables."
 msgstr ""
 
@@ -2899,7 +2895,7 @@ msgstr ""
 msgid "What moved"
 msgstr ""
 
-#: app/i18n-dynamic.php:670
+#: app/i18n-dynamic.php:670 src/SupsysticTables/Overview/views/index.twig:34
 msgid "Hide"
 msgstr ""
 
@@ -3060,7 +3056,7 @@ msgstr ""
 msgid "Tooltips"
 msgstr ""
 
-#: app/i18n-dynamic.php:716 app/js-strings.php:106
+#: app/i18n-dynamic.php:716 app/js-strings.php:104
 msgid "Description column"
 msgstr ""
 
@@ -3077,7 +3073,6 @@ msgid "Plans as rows: shown as plan cards"
 msgstr ""
 
 #: app/i18n-dynamic.php:720 src/SupsysticTables/Pricing/Model/Builder.php:62
-#: src/SupsysticTables/Overview/views/index.twig:176
 msgid "Pricing switcher"
 msgstr ""
 
@@ -3158,11 +3153,11 @@ msgid "PHP CURL Support"
 msgstr ""
 
 #. translators: value of a ticked checkbox in an exported file
-#: app/i18n-dynamic.php:741 app/js-strings.php:301
+#: app/i18n-dynamic.php:741 app/js-strings.php:291
 msgid "Yes"
 msgstr ""
 
-#: app/i18n-dynamic.php:742
+#: app/i18n-dynamic.php:742 app/js-strings.php:178
 msgid "No"
 msgstr ""
 
@@ -3176,6 +3171,10 @@ msgstr ""
 
 #: app/i18n-dynamic.php:746
 msgid "Every Supsystic PRO plugin in one purchase."
+msgstr ""
+
+#: app/i18n-dynamic.php:747
+msgid "CRM, Forms, Popups, Email Marketing & Automations"
 msgstr ""
 
 #: app/js-strings.php:12
@@ -3212,106 +3211,100 @@ msgstr ""
 msgid "%s design"
 msgstr ""
 
-#. translators: %s: export format (XLS, PDF, Print)
-#: app/js-strings.php:18
-#, php-format
-msgid "%s export is available in the full table. Try CSV here to download this sample."
-msgstr ""
-
 #. translators: %s: name of a feature, design or data source
-#: app/js-strings.php:19
+#: app/js-strings.php:18
 #, php-format
 msgid "%s is part of PRO"
 msgstr ""
 
 #. translators: %s: pricing table theme name
-#: app/js-strings.php:20
+#: app/js-strings.php:19
 #, php-format
 msgid "%s theme"
 msgstr ""
 
 #. translators: _MAX_: number, keep as is
 #. _MAX_: total number of rows, keep as is
-#: app/js-strings.php:21 src/SupsysticTables/Tables/views/view.twig:1710
+#: app/js-strings.php:20 src/SupsysticTables/Tables/views/view.twig:1710
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1701
 msgid "(filtered from _MAX_ total entries)"
 msgstr ""
 
-#: app/js-strings.php:22
+#: app/js-strings.php:21
 msgid "[Select all]"
 msgstr ""
 
-#: app/js-strings.php:23
+#: app/js-strings.php:22
 msgid "Accessible title"
 msgstr ""
 
-#: app/js-strings.php:24
+#: app/js-strings.php:23
 msgid "Activate WooCommerce to insert this block"
 msgstr ""
 
-#: app/js-strings.php:25
+#: app/js-strings.php:24
 msgid "Add Button"
 msgstr ""
 
 #. translators: button: product already excluded
-#: app/js-strings.php:26
+#: app/js-strings.php:25
 msgid "Added"
 msgstr ""
 
-#: app/js-strings.php:27
+#: app/js-strings.php:26
 msgid "Aligned vertically"
 msgstr ""
 
-#: app/js-strings.php:28 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:103
+#: app/js-strings.php:27 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:103
 msgid "All selected"
 msgstr ""
 
-#: app/js-strings.php:29
+#: app/js-strings.php:28
 msgid "Allow fullscreen"
 msgstr ""
 
 #. translators: dialog button
-#: app/js-strings.php:30 src/SupsysticTables/Pricing/views/editor.twig:102
+#: app/js-strings.php:29 src/SupsysticTables/Pricing/views/editor.twig:102
 #: src/SupsysticTables/Pricing/views/editor.twig:268
 msgid "Apply"
 msgstr ""
 
 #. translators: %s: HTML or CSS
-#: app/js-strings.php:31
+#: app/js-strings.php:30
 #, php-format
 msgid "Apply %s before continuing."
 msgstr ""
 
-#: app/js-strings.php:32
+#: app/js-strings.php:31
 msgid "Are you sure you want to clear all data in this table?"
 msgstr ""
 
-#: app/js-strings.php:33
+#: app/js-strings.php:32
 msgid "Are you sure you want to clear all products from this table?"
 msgstr ""
 
-#: app/js-strings.php:34
+#: app/js-strings.php:33
 msgid "Are you sure you want to clear disable sorting for all columns?"
 msgstr ""
 
-#: app/js-strings.php:35
+#: app/js-strings.php:34
 msgid "Are you sure you want to clear multiple sorting for all columns?"
 msgstr ""
 
-#: app/js-strings.php:36
+#: app/js-strings.php:35
 msgid "Are you sure you want to clear wixed width for all columns?"
 msgstr ""
 
-#: app/js-strings.php:37
+#: app/js-strings.php:36
 msgid "Are you sure you want to delete the this table?"
 msgstr ""
 
-#: app/js-strings.php:38
+#: app/js-strings.php:37
 msgid "Are you sure?"
 msgstr ""
 
 #. translators: video preload option
-#: app/js-strings.php:39
+#: app/js-strings.php:38
 msgid "Auto"
 msgstr ""
 
@@ -3407,7 +3400,7 @@ msgid "Choose a pricing JSON file under 1.2 MB"
 msgstr ""
 
 #: app/js-strings.php:63 src/SupsysticTables/Pricing/views/editor.twig:193
-#: src/SupsysticTables/Pricing/views/editor.twig:253 src/SupsysticTables/Tables/views/view.twig:2244
+#: src/SupsysticTables/Pricing/views/editor.twig:253 src/SupsysticTables/Tables/views/view.twig:2236
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1993
 msgid "Choose icon"
 msgstr ""
@@ -3545,19 +3538,15 @@ msgid "CSS applied"
 msgstr ""
 
 #: app/js-strings.php:97
-msgid "CSV sample exported with the current filters and sorting."
-msgstr ""
-
-#: app/js-strings.php:98
 msgid "data table"
 msgstr ""
 
-#: app/js-strings.php:99 src/SupsysticTables/Elementor/elementor/widget.php:23
+#: app/js-strings.php:98 src/SupsysticTables/Elementor/elementor/widget.php:23
 msgid "Data Tables"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:100 src/SupsysticTables/Core/Module.php:799 src/SupsysticTables/Tables/views/view.twig:567
+#: app/js-strings.php:99 src/SupsysticTables/Core/Module.php:799 src/SupsysticTables/Tables/views/view.twig:567
 #: src/SupsysticTables/Tables/views/view.twig:1964 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:172
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:183
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:198
@@ -3566,581 +3555,541 @@ msgid "Date"
 msgstr ""
 
 #. translators: style panel section
-#: app/js-strings.php:101
+#: app/js-strings.php:100
 msgid "Decorations"
 msgstr ""
 
-#: app/js-strings.php:102
+#: app/js-strings.php:101
 msgid "Default option"
 msgstr ""
 
-#: app/js-strings.php:103
+#: app/js-strings.php:102
 msgid "Delete this table?"
 msgstr ""
 
-#. translators: %s: page number
-#: app/js-strings.php:104
-#, php-format
-msgid "Demo page %s"
-msgstr ""
-
 #. translators: style panel section
-#: app/js-strings.php:107
+#: app/js-strings.php:105
 msgid "Dimension"
 msgstr ""
 
 #. translators: button: leave the page without saving
-#: app/js-strings.php:108
+#: app/js-strings.php:106
 msgid "Don't Save"
 msgstr ""
 
 #. translators: table has been cloned
-#: app/js-strings.php:109
+#: app/js-strings.php:107
 msgid "Done!"
 msgstr ""
 
+#: app/js-strings.php:108
+msgid "Drop a file here"
+msgstr ""
+
 #. translators: loading option
-#: app/js-strings.php:110
+#: app/js-strings.php:109
 msgid "Eager"
 msgstr ""
 
-#. translators: %s: sample project name
-#: app/js-strings.php:111
-#, php-format
-msgid "Edit project %s"
-msgstr ""
-
-#. translators: %s: sample project name
-#: app/js-strings.php:112
-#, php-format
-msgid "Edit status of %s"
-msgstr ""
-
-#: app/js-strings.php:113
+#: app/js-strings.php:110
 msgid "Edit this pricing table in Data Tables"
 msgstr ""
 
-#: app/js-strings.php:114 src/SupsysticTables/Elementor/elementor/widget.php:74
+#: app/js-strings.php:111 src/SupsysticTables/Elementor/elementor/widget.php:74
 msgid "Edit this table in Data Tables"
 msgstr ""
 
-#: app/js-strings.php:115
+#: app/js-strings.php:112
 msgid "Edit this version"
 msgstr ""
 
-#: app/js-strings.php:116
+#: app/js-strings.php:113
 msgid "Edit this WooCommerce product table in Data Tables"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:117
+#: app/js-strings.php:114
 msgid "Editable"
 msgstr ""
 
 #. translators: %s: option key
-#: app/js-strings.php:118
+#: app/js-strings.php:115
 #, php-format
 msgid "Editing pricing option: %s"
 msgstr ""
 
 #. translators: fallback name of a selected element
-#: app/js-strings.php:119
+#: app/js-strings.php:116
 msgid "Element"
 msgstr ""
 
-#: app/js-strings.php:120
+#: app/js-strings.php:117
 msgid "Element font applied"
 msgstr ""
 
-#: app/js-strings.php:121
+#: app/js-strings.php:118
 msgid "Element font reset to inherited"
 msgstr ""
 
-#: app/js-strings.php:122
+#: app/js-strings.php:119
 msgid "Embed URL"
 msgstr ""
 
 #. translators: shown instead of a refused table title
-#: app/js-strings.php:123
+#: app/js-strings.php:120
 msgid "empty name"
 msgstr ""
 
-#: app/js-strings.php:124
+#: app/js-strings.php:121
 msgid "Enter a table name."
 msgstr ""
 
-#: app/js-strings.php:125
+#: app/js-strings.php:122
 msgid "Enter URL of image file:"
 msgstr ""
 
 #. translators: button: exclude a product
-#: app/js-strings.php:126
+#: app/js-strings.php:123
 msgid "Exclude"
 msgstr ""
 
 #. translators: %s: error message
-#: app/js-strings.php:127
+#: app/js-strings.php:124
 #, php-format
 msgid "Failed to delete table: %s"
 msgstr ""
 
-#: app/js-strings.php:128
+#: app/js-strings.php:125
 msgid "Failed to load table data!"
 msgstr ""
 
 #. translators: %s: error details
-#: app/js-strings.php:129
+#: app/js-strings.php:126
 #, php-format
 msgid "Failed to load table data: %s"
 msgstr ""
 
 #. translators: %s: error message
-#: app/js-strings.php:130
+#: app/js-strings.php:127
 #, php-format
 msgid "Failed to rename table: %s"
 msgstr ""
 
-#: app/js-strings.php:131
+#: app/js-strings.php:128
 msgid "Failed to save table data: There are errors during the request"
 msgstr ""
 
-#: app/js-strings.php:132
+#: app/js-strings.php:129
 msgid "Failed to save table settings: There are errors during the request"
 msgstr ""
 
-#: app/js-strings.php:134
+#: app/js-strings.php:131
 msgid "Feature check"
 msgstr ""
 
-#: app/js-strings.php:135
+#: app/js-strings.php:132
 msgid "Feature content"
 msgstr ""
 
-#: app/js-strings.php:136
+#: app/js-strings.php:133
 msgid "Feature text"
 msgstr ""
 
 #. translators: %s: feature text
-#: app/js-strings.php:137
+#: app/js-strings.php:134
 #, php-format
 msgid "Feature: %s"
 msgstr ""
 
-#: app/js-strings.php:138 src/SupsysticTables/Pricingimport/Model/Converter.php:586
+#: app/js-strings.php:135 src/SupsysticTables/Pricingimport/Model/Converter.php:586
 #: src/SupsysticTables/Tables/views/view.twig:191 src/SupsysticTables/Tables/views/view.twig:589
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:44
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:379
 msgid "Features"
 msgstr ""
 
-#: app/js-strings.php:139
+#: app/js-strings.php:136
 msgid "First"
 msgstr ""
 
 #. translators: style panel section (CSS flexbox)
-#: app/js-strings.php:140
+#: app/js-strings.php:137
 msgid "Flex"
 msgstr ""
 
-#: app/js-strings.php:141
+#: app/js-strings.php:138
 msgid "Font size"
 msgstr ""
 
-#: app/js-strings.php:142 src/SupsysticTables/Tables/views/view.twig:332
+#: app/js-strings.php:139 src/SupsysticTables/Tables/views/view.twig:332
 msgid "Footer"
 msgstr ""
 
 #. translators: style panel section
-#: app/js-strings.php:143 src/SupsysticTables/Pricing/views/editor.twig:86
+#: app/js-strings.php:140 src/SupsysticTables/Pricing/views/editor.twig:86
 #: src/SupsysticTables/Tables/views/view.twig:593
 msgid "General"
 msgstr ""
 
-#: app/js-strings.php:144 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:2
+#: app/js-strings.php:141 src/SupsysticTables/Tables/views/partials/classicLegacyStyles.twig:2
 #: src/SupsysticTables/Tables/views/view.twig:303 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:388
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1174
 msgid "Header"
 msgstr ""
 
-#: app/js-strings.php:145 src/SupsysticTables/Pricing/views/editor.twig:60
+#: app/js-strings.php:142 src/SupsysticTables/Pricing/views/editor.twig:60
 msgid "Heading"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:146
+#: app/js-strings.php:143
 msgid "Hidden"
 msgstr ""
 
-#: app/js-strings.php:147
+#: app/js-strings.php:144
 msgid "Horizontal position"
 msgstr ""
 
 #. translators: %s: left / center / right / justify
-#: app/js-strings.php:148
+#: app/js-strings.php:145
 #, php-format
 msgid "Horizontal position: %s"
 msgstr ""
 
-#: app/js-strings.php:149
+#: app/js-strings.php:146
 msgid "HTML applied"
 msgstr ""
 
-#: app/js-strings.php:150 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1312
+#: app/js-strings.php:147 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1312
 msgid "Icon"
 msgstr ""
 
-#: app/js-strings.php:151
+#: app/js-strings.php:148
 msgid "Icon color"
 msgstr ""
 
-#: app/js-strings.php:152
+#: app/js-strings.php:149
 msgid "Icon size"
 msgstr ""
 
 #. translators: %s: scale 1-5
-#: app/js-strings.php:153
+#: app/js-strings.php:150
 #, php-format
 msgid "Icon size: ×%s"
 msgstr ""
 
-#: app/js-strings.php:155
+#: app/js-strings.php:152
 msgid "Imported. Save to publish changes."
 msgstr ""
 
-#: app/js-strings.php:157
+#: app/js-strings.php:154
 msgid "Insert one of your tables: a data table, a WooCommerce product table or a pricing table, shown here as on the page."
 msgstr ""
 
-#: app/js-strings.php:158
+#: app/js-strings.php:155
 msgid "Invalid pricing file"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:159
+#: app/js-strings.php:156
 msgid "Invisible"
 msgstr ""
 
-#: app/js-strings.php:160
+#: app/js-strings.php:157
 msgid "It appears on the published page."
 msgstr ""
 
 #. translators: fallback word in a layer name "Feature: item"
-#: app/js-strings.php:161
+#: app/js-strings.php:158
 msgid "item"
 msgstr ""
 
 #. translators: alignment option
-#: app/js-strings.php:162
+#: app/js-strings.php:159
 msgid "Justify"
 msgstr ""
 
 #. translators: alignment value in a status message
-#: app/js-strings.php:163
+#: app/js-strings.php:160
 msgid "justify"
 msgstr ""
 
-#: app/js-strings.php:164
+#: app/js-strings.php:161
 msgid "Keep at least two pricing options."
 msgstr ""
 
-#: app/js-strings.php:165
+#: app/js-strings.php:162
 msgid "Last"
 msgstr ""
 
 #. translators: loading option
-#: app/js-strings.php:166
+#: app/js-strings.php:163
 msgid "Lazy"
 msgstr ""
 
 #. translators: alignment value in a status message
-#: app/js-strings.php:168
+#: app/js-strings.php:165
 msgid "left"
 msgstr ""
 
 #. translators: fallback word in a layer name "Link: link"
-#: app/js-strings.php:169
+#: app/js-strings.php:166
 msgid "link"
 msgstr ""
 
 #. translators: %s: link text
-#: app/js-strings.php:170
+#: app/js-strings.php:167
 #, php-format
 msgid "Link: %s"
 msgstr ""
 
-#: app/js-strings.php:171
+#: app/js-strings.php:168
 msgid "Loading"
 msgstr ""
 
-#: app/js-strings.php:172
+#: app/js-strings.php:169
 msgid "Loading tables…"
 msgstr ""
 
-#: app/js-strings.php:173
+#: app/js-strings.php:170
 msgid "Loading..."
 msgstr ""
 
-#: app/js-strings.php:174
+#: app/js-strings.php:171
 msgid "Maximum table width applied"
 msgstr ""
 
-#: app/js-strings.php:175
+#: app/js-strings.php:172
 msgid "Metadata"
 msgstr ""
 
 #. translators: alignment value in a status message
-#: app/js-strings.php:177
+#: app/js-strings.php:174
 msgid "middle"
 msgstr ""
 
-#: app/js-strings.php:178
+#: app/js-strings.php:175
 msgid "Muted"
 msgstr ""
 
-#: app/js-strings.php:179
+#: app/js-strings.php:176
 msgid "New plan"
 msgstr ""
 
-#: app/js-strings.php:180 src/SupsysticTables/Promo/Module.php:63
-#: src/SupsysticTables/Diagram/views/partials/tabContent.twig:198 src/SupsysticTables/Tables/views/index.twig:52
-#: src/SupsysticTables/Tables/views/index.twig:54 src/SupsysticTables/Tables/views/partials/historyTabContent.twig:146
+#: app/js-strings.php:177 src/SupsysticTables/Diagram/views/partials/tabContent.twig:198
+#: src/SupsysticTables/Tables/views/index.twig:57 src/SupsysticTables/Tables/views/index.twig:59
+#: src/SupsysticTables/Tables/views/partials/historyTabContent.twig:146
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:187 src/SupsysticTables/Tables/views/view.twig:1728
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1723
 msgid "Next"
 msgstr ""
 
-#: app/js-strings.php:181
-msgid "Next demo page"
-msgstr ""
-
-#: app/js-strings.php:182 src/SupsysticTables/Tables/views/view.twig:1697
+#: app/js-strings.php:179 src/SupsysticTables/Tables/views/view.twig:1697
 msgid "No data available in table"
 msgstr ""
 
-#: app/js-strings.php:183
+#: app/js-strings.php:180
 msgid "No matches found"
 msgstr ""
 
-#: app/js-strings.php:184
+#: app/js-strings.php:181
 msgid "No matching products found."
 msgstr ""
 
-#: app/js-strings.php:185
-msgid "No matching projects. Try another search."
-msgstr ""
-
-#: app/js-strings.php:186
+#: app/js-strings.php:182
 msgid "No matching records found"
 msgstr ""
 
-#: app/js-strings.php:187
+#: app/js-strings.php:183
 msgid "No products found"
 msgstr ""
 
-#: app/js-strings.php:188
+#: app/js-strings.php:184
 msgid "No tables yet"
 msgstr ""
 
-#: app/js-strings.php:189
+#: app/js-strings.php:185
 msgid "No tables yet. Create one in Data Tables, then pick it here."
 msgstr ""
 
 #. translators: video preload option
-#: app/js-strings.php:190 src/SupsysticTables/Tables/views/view.twig:1569
+#: app/js-strings.php:186 src/SupsysticTables/Tables/views/view.twig:1569
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:756
 msgid "None"
 msgstr ""
 
-#: app/js-strings.php:191
+#: app/js-strings.php:187
 msgid "Not saved. Please try again."
 msgstr ""
 
 #. translators: %s: error message
-#: app/js-strings.php:192
+#: app/js-strings.php:188
 #, php-format
 msgid "Not saved: %s"
 msgstr ""
 
-#: app/js-strings.php:193
+#: app/js-strings.php:189
 msgid "Open cloned table"
 msgstr ""
 
-#: app/js-strings.php:194
+#: app/js-strings.php:190
 msgid "Option name"
 msgstr ""
 
+#: app/js-strings.php:191
+msgid "or click to choose it"
+msgstr ""
+
 #. translators: %s: page number (pagination button label)
-#: app/js-strings.php:195
+#: app/js-strings.php:192
 #, php-format
 msgid "Page %s"
 msgstr ""
 
-#: app/js-strings.php:196
+#: app/js-strings.php:193
 msgid "Pause outside viewport"
 msgstr ""
 
-#: app/js-strings.php:197
+#: app/js-strings.php:194
 msgid "Pick a table to show it here as on the page."
 msgstr ""
 
-#: app/js-strings.php:198
+#: app/js-strings.php:195
 msgid "Plan title"
 msgstr ""
 
 #. translators: %s: plan name (layer name in the editor)
-#: app/js-strings.php:199
+#: app/js-strings.php:196
 #, php-format
 msgid "Plan: %s"
 msgstr ""
 
-#: app/js-strings.php:200
+#: app/js-strings.php:197
 msgid "Play inline"
 msgstr ""
 
-#: app/js-strings.php:201
+#: app/js-strings.php:198
 msgid "Preload"
 msgstr ""
 
-#: app/js-strings.php:202 src/SupsysticTables/Promo/Module.php:148 src/SupsysticTables/Pricing/views/editor.twig:144
+#: app/js-strings.php:199 src/SupsysticTables/Pricing/views/editor.twig:144
 #: src/SupsysticTables/Tables/views/view.twig:204 src/SupsysticTables/Tables/views/view.twig:1794
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:60
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:2044
 msgid "Preview"
 msgstr ""
 
-#: app/js-strings.php:203
-msgid "Preview reset."
-msgstr ""
-
-#: app/js-strings.php:204 src/SupsysticTables/Diagram/views/partials/tabContent.twig:196
-#: src/SupsysticTables/Tables/views/index.twig:47 src/SupsysticTables/Tables/views/index.twig:49
+#: app/js-strings.php:200 src/SupsysticTables/Diagram/views/partials/tabContent.twig:196
+#: src/SupsysticTables/Tables/views/index.twig:52 src/SupsysticTables/Tables/views/index.twig:54
 #: src/SupsysticTables/Tables/views/partials/historyTabContent.twig:144
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:185 src/SupsysticTables/Tables/views/view.twig:1724
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1712
 msgid "Previous"
 msgstr ""
 
-#: app/js-strings.php:205
-msgid "Previous demo page"
-msgstr ""
-
-#: app/js-strings.php:207
+#: app/js-strings.php:202
 msgid "Price value"
 msgstr ""
 
 #. translators: block category in the editor
-#: app/js-strings.php:208
+#: app/js-strings.php:203
 msgid "Pricing"
 msgstr ""
 
-#: app/js-strings.php:210
+#: app/js-strings.php:205
 msgid "pricing table"
 msgstr ""
 
-#: app/js-strings.php:211
+#: app/js-strings.php:206
 msgid "Pricing table canvas is not available."
 msgstr ""
 
 #. translators: %s: product id
-#: app/js-strings.php:212
+#: app/js-strings.php:207
 #, php-format
 msgid "Product #%s"
 msgstr ""
 
-#: app/js-strings.php:213
+#: app/js-strings.php:208
 msgid "Quantity"
 msgstr ""
 
-#: app/js-strings.php:214 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:145
+#: app/js-strings.php:209 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:145
 msgid "Remove excluded product"
 msgstr ""
 
-#: app/js-strings.php:215
+#: app/js-strings.php:210
 msgid "Remove option"
 msgstr ""
 
-#. translators: %s: list of teams with amounts
-#: app/js-strings.php:216
-#, php-format
-msgid "Revenue: %s"
+#: app/js-strings.php:211
+msgid "Remove the file"
 msgstr ""
 
 #. translators: alignment value in a status message
-#: app/js-strings.php:218
+#: app/js-strings.php:213
 msgid "right"
 msgstr ""
 
-#: app/js-strings.php:219
-msgid "Sample imported: 8 projects. PRO supports CSV, Excel, JSON, Google Sheets and SQL sources."
-msgstr ""
-
-#: app/js-strings.php:220
-msgid "Sample row added. Edit its name or status directly in the table."
-msgstr ""
-
-#: app/js-strings.php:221
-msgid "Sample updated. Filters, totals and charts use the same data."
-msgstr ""
-
 #. translators: button
-#: app/js-strings.php:222 src/SupsysticTables/Pricing/views/editor.twig:12
+#: app/js-strings.php:214 src/SupsysticTables/Pricing/views/editor.twig:12
 #: src/SupsysticTables/Settings/views/index.twig:20 src/SupsysticTables/Tables/views/view.twig:85
 msgid "Save"
 msgstr ""
 
-#: app/js-strings.php:223 src/SupsysticTables/Tables/views/partials/toolbarUpsell.twig:204
+#: app/js-strings.php:215 src/SupsysticTables/Tables/views/partials/toolbarUpsell.twig:204
 msgid "Saved"
 msgstr ""
 
-#: app/js-strings.php:224
+#: app/js-strings.php:216
 msgid "Saving…"
 msgstr ""
 
-#: app/js-strings.php:226 src/SupsysticTables/Pricing/views/editor.twig:174
+#: app/js-strings.php:218 src/SupsysticTables/Pricing/views/editor.twig:174
 msgid "Search and select products"
 msgstr ""
 
-#: app/js-strings.php:228
+#: app/js-strings.php:220
 msgid "Select an element first."
 msgstr ""
 
-#: app/js-strings.php:229 src/SupsysticTables/Elementor/elementor/widget.php:63
+#: app/js-strings.php:221 src/SupsysticTables/Elementor/elementor/widget.php:63
 msgid "Select table"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:230
+#: app/js-strings.php:222
 msgid "Selectable"
 msgstr ""
 
-#: app/js-strings.php:231
+#: app/js-strings.php:223
 msgid "Selected: "
 msgstr ""
 
 #. _MENU_: the entries selector, keep as is
-#: app/js-strings.php:232 src/SupsysticTables/Tables/views/view.twig:1715
+#: app/js-strings.php:224 src/SupsysticTables/Tables/views/view.twig:1715
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1679
 msgid "Show _MENU_ entries"
 msgstr ""
 
-#: app/js-strings.php:233 src/SupsysticTables/Tables/views/view.twig:1706
+#: app/js-strings.php:225 src/SupsysticTables/Tables/views/view.twig:1706
 msgid "Showing 0 to 0 of 0 entries"
 msgstr ""
 
 #. translators: %1$s: rows shown, %2$s: all rows
-#: app/js-strings.php:234
+#: app/js-strings.php:226
 #, php-format
 msgid "Showing 1 to %1$s of %2$s"
 msgstr ""
 
 #. _START_, _END_, _TOTAL_: row numbers, keep as is
-#: app/js-strings.php:235 src/SupsysticTables/Tables/views/view.twig:1701
+#: app/js-strings.php:227 src/SupsysticTables/Tables/views/view.twig:1701
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1690
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr ""
 
 #. translators: font size field label
-#: app/js-strings.php:236 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1191
+#: app/js-strings.php:228 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1191
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1215
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1258
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1271
@@ -4154,204 +4103,188 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: app/js-strings.php:237
+#: app/js-strings.php:229
 msgid "Stretch"
 msgstr ""
 
 #. translators: alignment value in a status message
-#: app/js-strings.php:238
+#: app/js-strings.php:230
 msgid "stretch"
 msgstr ""
 
-#: app/js-strings.php:240
+#: app/js-strings.php:232
 msgid "table"
 msgstr ""
 
-#: app/js-strings.php:241
+#: app/js-strings.php:233
 msgid "Table font applied"
 msgstr ""
 
-#: app/js-strings.php:242
+#: app/js-strings.php:234
 msgid "Table font reset to default"
 msgstr ""
 
-#: app/js-strings.php:243
+#: app/js-strings.php:235
 msgid "Table generate in process...."
 msgstr ""
 
-#: app/js-strings.php:244
+#: app/js-strings.php:236
 msgid "Text centered"
 msgstr ""
 
-#: app/js-strings.php:245
+#: app/js-strings.php:237
 msgid "Text centered vertically"
 msgstr ""
 
-#: app/js-strings.php:246 src/SupsysticTables/Tables/views/view.twig:1897
+#: app/js-strings.php:238 src/SupsysticTables/Tables/views/view.twig:1897
 msgid "Text color"
 msgstr ""
 
-#: app/js-strings.php:247
+#: app/js-strings.php:239
 msgid "Text size"
 msgstr ""
 
-#: app/js-strings.php:248
+#: app/js-strings.php:240
 msgid "Text size unit"
 msgstr ""
 
-#: app/js-strings.php:249
+#: app/js-strings.php:241
 msgid "Text size value"
 msgstr ""
 
 #. translators: %s: size with unit, e.g. 16px
-#: app/js-strings.php:250
+#: app/js-strings.php:242
 #, php-format
 msgid "Text size: %s"
 msgstr ""
 
-#: app/js-strings.php:251
+#: app/js-strings.php:243
 msgid "The preview of this table could not be loaded. It still appears on the published page."
 msgstr ""
 
-#: app/js-strings.php:252
+#: app/js-strings.php:244
 msgid "The wizard could not be opened. Please reload the page."
 msgstr ""
 
-#: app/js-strings.php:253
+#: app/js-strings.php:245
 msgid "There're no products in the WooCommerce store"
 msgstr ""
 
-#: app/js-strings.php:254
+#: app/js-strings.php:246
 msgid "There're no selected products"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:255
+#: app/js-strings.php:247
 msgid "Tooltip"
 msgstr ""
 
 #. translators: alignment value in a status message
-#: app/js-strings.php:257
+#: app/js-strings.php:249
 msgid "top"
 msgstr ""
 
-#: app/js-strings.php:258
+#: app/js-strings.php:250
 msgid "Typography"
 msgstr ""
 
 #. translators: cell format name shown in the cell tooltip of the table editor
-#: app/js-strings.php:259
+#: app/js-strings.php:251
 msgid "UnescapeHTML"
 msgstr ""
 
 #. translators: font size unit field label
-#: app/js-strings.php:260
+#: app/js-strings.php:252
 msgid "Unit"
 msgstr ""
 
-#: app/js-strings.php:261
+#: app/js-strings.php:253
 msgid "unknown error"
 msgstr ""
 
 #. translators: dialog title
-#: app/js-strings.php:262
+#: app/js-strings.php:254
 msgid "Unsaved changes"
 msgstr ""
 
-#: app/js-strings.php:263
+#: app/js-strings.php:255
 msgid "Use image"
 msgstr ""
 
-#: app/js-strings.php:264
+#: app/js-strings.php:256
 msgid "Use video"
 msgstr ""
 
-#: app/js-strings.php:265
+#: app/js-strings.php:257
 msgid "Vertical position"
 msgstr ""
 
 #. translators: %s: top / middle / bottom / baseline / stretch
-#: app/js-strings.php:266
+#: app/js-strings.php:258
 #, php-format
 msgid "Vertical position: %s"
 msgstr ""
 
-#: app/js-strings.php:267
+#: app/js-strings.php:259
 msgid "Video"
 msgstr ""
 
-#: app/js-strings.php:268
+#: app/js-strings.php:260
 msgid "Video source applied"
 msgstr ""
 
 #. translators: empty list counter (trailing space)
-#: app/js-strings.php:269
+#: app/js-strings.php:261
 msgid "View 0 - 0 of 0 "
 msgstr ""
 
 #. translators: _START_, _END_, _TOTAL_: numbers, keep as is (trailing space)
-#: app/js-strings.php:270
+#: app/js-strings.php:262
 msgid "View _START_ - _END_ of _TOTAL_ "
 msgstr ""
 
-#: app/js-strings.php:271
+#: app/js-strings.php:263
 msgid "Woo cart"
 msgstr ""
 
-#: app/js-strings.php:272
+#: app/js-strings.php:264
 msgid "Woo cart (inactive)"
 msgstr ""
 
-#: app/js-strings.php:273
+#: app/js-strings.php:265
 msgid "WooCommerce cart button"
 msgstr ""
 
-#: app/js-strings.php:274
+#: app/js-strings.php:266
 msgid "You have unsaved changes on this page. Save them before switching to another page?"
 msgstr ""
 
-#: app/js-strings.php:275
+#: app/js-strings.php:267
 msgid "You must select a cell to insert link."
 msgstr ""
 
-#: app/js-strings.php:276
+#: app/js-strings.php:268
 msgid "You must select at least one cell in column."
 msgstr ""
 
-#: app/js-strings.php:277
+#: app/js-strings.php:269
 msgid "You must select the whole row or whole column of table."
 msgstr ""
 
-#: app/js-strings.php:278 src/SupsysticTables/Tables/Model/widget.php:76
+#: app/js-strings.php:270 src/SupsysticTables/Tables/Model/widget.php:76
 msgid "— Select a table —"
 msgstr ""
 
-#. translators: %1$s: number of projects, %2$s: first shown, %3$s: last shown
-#: app/js-strings.php:281
-#, php-format
-msgid "%2$s–%3$s of %1$s project"
-msgid_plural "%2$s–%3$s of %1$s projects"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %d: number of products
-#: app/js-strings.php:282
+#: app/js-strings.php:273
 #, php-format
 msgid "%d product found in your store."
 msgid_plural "%d products found in your store."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of projects
-#: app/js-strings.php:283
-#, php-format
-msgid "%d project"
-msgid_plural "%d projects"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %d: number of pasted rows
-#: app/js-strings.php:284
+#: app/js-strings.php:274
 #, php-format
 msgid "%d row found"
 msgid_plural "%d rows found"
@@ -4359,65 +4292,65 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of selected tables
-#: app/js-strings.php:285
+#: app/js-strings.php:275
 #, php-format
 msgid "Delete %d selected table?"
 msgid_plural "Delete %d selected tables?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/js-strings.php:288
+#: app/js-strings.php:278
 msgid "Add row after"
 msgstr ""
 
-#: app/js-strings.php:289
+#: app/js-strings.php:279
 msgid "Add row before"
 msgstr ""
 
-#: app/js-strings.php:290
+#: app/js-strings.php:280
 msgid "Adding to cart…"
 msgstr ""
 
-#: app/js-strings.php:292
+#: app/js-strings.php:282
 msgid "Could not add products"
 msgstr ""
 
 #. translators: price filter placeholder
-#: app/js-strings.php:293 src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:12
+#: app/js-strings.php:283 src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:12
 #: src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:129
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1803
 msgid "From"
 msgstr ""
 
-#: app/js-strings.php:294
+#: app/js-strings.php:284
 msgid "Not included"
 msgstr ""
 
-#: app/js-strings.php:295 src/SupsysticTables/Pricing/Module.php:374
+#: app/js-strings.php:285 src/SupsysticTables/Pricing/Module.php:374
 msgid "Offer ended"
 msgstr ""
 
 #. translators: context menu item: close the menu
-#: app/js-strings.php:296
+#: app/js-strings.php:286
 msgid "Quit"
 msgstr ""
 
-#: app/js-strings.php:297
+#: app/js-strings.php:287
 msgid "Remove row"
 msgstr ""
 
-#: app/js-strings.php:298
+#: app/js-strings.php:288
 msgid "There are errors during the request."
 msgstr ""
 
 #. translators: price filter placeholder
-#: app/js-strings.php:299 src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:13
+#: app/js-strings.php:289 src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:13
 #: src/SupsysticTables/Woocommerce/views/partials/shortcode.twig:138
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1814
 msgid "To"
 msgstr ""
 
-#: app/js-strings.php:300
+#: app/js-strings.php:290
 msgid "WooCommerce is unavailable."
 msgstr ""
 
@@ -4461,7 +4394,7 @@ msgstr ""
 msgid "Your PHP configuration has enabled \"%s\" directive. This is deprecated directive and we are can not guarantee that the plugin will work properly. To turn off this directive check the %s tutorial %s."
 msgstr ""
 
-#: src/SupsysticTables/Core/Module.php:789 src/SupsysticTables/Tables/views/index.twig:79
+#: src/SupsysticTables/Core/Module.php:789 src/SupsysticTables/Tables/views/index.twig:84
 msgid "ID"
 msgstr ""
 
@@ -4502,7 +4435,7 @@ msgid "Rows, columns and their order"
 msgstr ""
 
 #: src/SupsysticTables/Importcompetitor/Model/Importer.php:49 src/SupsysticTables/Woocommerce/Controller.php:98
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:181
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:186
 msgid "Server-side processing"
 msgstr ""
 
@@ -4608,7 +4541,7 @@ msgstr ""
 
 #: src/SupsysticTables/Importcompetitor/Model/Importer.php:103
 #: src/SupsysticTables/Importcompetitor/Model/Importer.php:105
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:140
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:145
 #: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:10
 msgid "Conditional formatting"
 msgstr ""
@@ -4651,8 +4584,8 @@ msgid "The remote file of this table could not be read."
 msgstr ""
 
 #: src/SupsysticTables/Importcompetitor/Model/Importer.php:192 src/SupsysticTables/Pricingimport/Model/Migrator.php:134
-#: src/SupsysticTables/Wizard/Model/Builder.php:93 src/SupsysticTables/Wizard/Model/Builder.php:656
-#: src/SupsysticTables/Wizard/Model/Builder.php:713
+#: src/SupsysticTables/Wizard/Model/Builder.php:93 src/SupsysticTables/Wizard/Model/Builder.php:657
+#: src/SupsysticTables/Wizard/Model/Builder.php:714
 msgid "The table could not be created."
 msgstr ""
 
@@ -4704,12 +4637,72 @@ msgstr ""
 msgid "The table ID %s not found."
 msgstr ""
 
+#. translators: %d: how many server settings need a look
 #: src/SupsysticTables/Overview/Controller.php:24
+#, php-format
+msgid "Server check: %d thing to look at"
+msgid_plural "Server check: %d things to look at"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/SupsysticTables/Overview/Controller.php:24
+msgid "Server check: all good"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:46 src/SupsysticTables/Pricing/Controller.php:39
+msgid "Not allowed."
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:50
+msgid "Unknown version."
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:103
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:158
+msgid "New"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:158
+msgid "Improved"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:158
+msgid "Fixed"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:159
+msgid "Now free"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:159
+msgid "Security"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:159
+msgid "Updated"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:219
+#, php-format
+msgid "PRO active · %d day left"
+msgid_plural "PRO active · %d days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/SupsysticTables/Overview/Controller.php:219
+msgid "PRO active"
+msgstr ""
+
+#: src/SupsysticTables/Overview/Controller.php:232
 msgid "No detected"
 msgstr ""
 
-#: src/SupsysticTables/Overview/Module.php:88 src/SupsysticTables/Overview/Module.php:89 app/templates/layout.twig:19
-#: src/SupsysticTables/Overview/views/index.twig:7
+#: src/SupsysticTables/Overview/Module.php:89 src/SupsysticTables/Overview/Module.php:90 app/templates/layout.twig:12
+#: app/templates/layout.twig:72
 msgid "Overview"
 msgstr ""
 
@@ -4779,7 +4772,7 @@ msgid "1 Year"
 msgstr ""
 
 #: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:115
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:145
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:148
 msgid "/ year"
 msgstr ""
 
@@ -4829,53 +4822,49 @@ msgstr ""
 msgid "Included PRO plugins"
 msgstr ""
 
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:137
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:140
 msgid "30-day money-back guarantee"
 msgstr ""
 
 #. translators: %s: number of sites, e.g. up to 5 sites
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:144
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:147
 #, php-format
 msgid "Bundle %s · 1 year"
 msgstr ""
 
 #. translators: %s: price
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:146
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:149
 #, php-format
 msgid "PRO features and updates for 1 year, renews at %s/year"
 msgstr ""
 
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:147
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:150
 msgid "Get the 1-year Bundle"
 msgstr ""
 
 #. translators: %s: number of sites, e.g. up to 5 sites
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:148
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:151
 #, php-format
 msgid "Bundle %s · Lifetime"
 msgstr ""
 
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:149
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:152
 msgid "one-time"
 msgstr ""
 
 #. translators: %s: price
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:150
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:153
 #, php-format
 msgid "PRO features forever · updates and support for 2 years, then %s/year for updates (optional)"
 msgstr ""
 
-#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:151
+#: src/SupsysticTables/Overview/assets/pricing-component/sup-pricing.php:154
 msgid "Get the Lifetime Bundle"
 msgstr ""
 
 #: src/SupsysticTables/Pricing/Controller.php:10 src/SupsysticTables/Pricing/Controller.php:44
 #: src/SupsysticTables/Pricing/Module.php:477
 msgid "Pricing table not found."
-msgstr ""
-
-#: src/SupsysticTables/Pricing/Controller.php:39
-msgid "Not allowed."
 msgstr ""
 
 #: src/SupsysticTables/Pricing/Controller.php:48
@@ -5020,98 +5009,6 @@ msgstr ""
 msgid "Pricing Table by Supsystic has no tables on this site."
 msgstr ""
 
-#: src/SupsysticTables/Promo/Module.php:64
-msgid "Close Tutorial"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:78
-msgid "Welcome to Data Tables plugin by Supsystic!"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:79
-msgid "Thank you for choosing our Data Tables plugin. Just click here to start using it - and we will show you it's possibilities and powerfull features."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:88
-msgid "Hello! This is the Data Tables by Supsystic"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:89
-msgid "Thank you for choosing our Data Tables plugin. Let’s make a quick tour through features and main options of the plugin. Just click “Next” button."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:98
-msgid "Create your first table"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:99
-msgid "Click on the button “Add new table” and see the first form, which you need to fill in. A very simple step!"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:108
-msgid "Enter the name and create Data Table"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:109
-msgid "Fill the table title and choose the number of columns and rows. Don’t worry, you will be able to change it (add or delete some) later!"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:118 src/SupsysticTables/Settings/Module.php:44
-#: src/SupsysticTables/Settings/Module.php:45 app/templates/layout.twig:37
-#: src/SupsysticTables/Pricing/views/editor.twig:164 src/SupsysticTables/Settings/views/index.twig:12
-#: src/SupsysticTables/Tables/views/view.twig:163
-msgid "Settings"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:121
-msgid "Main Settings of your first table. Here you can see main settings which are conected with languages, table elements, styling and other different editors settings. Generally it’s a tab where you can edit the visual part of the whole table, switch on/off the responsive mode, set pagination etc."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:133 src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:66
-#: src/SupsysticTables/Tables/views/view.twig:169
-msgid "Editor"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:136
-msgid "The most important part of settings - Editor. Here you can fill all the cells of your table, add some colors, play with fonts and sizes. This insert also allows you to change the alignment of your font, add formats (percents, currency), images and links to make your table more visual attraction."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:149
-msgid "Preview insert for your comfort. Before updating the table on your page - you can see the result of your efforts and changes, look at it and enjoy the final outcome."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:158
-msgid "CSS Editor"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:159
-msgid "In case you have special or at least, basic knowledge of CSS code - you can easily change the table here. Just make sure that you know, what you are doing and you will not destroy the table."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:168 src/SupsysticTables/Diagram/views/partials/tab.twig:4
-msgid "Diagrams"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:169
-msgid "Diagrams - this is a Pro feature of our plugin, which can help you to follow the statistics of your table. Several types for every taste and any wishes."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:178
-msgid "Import/Export"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:179
-msgid "With these two buttons in our Pro version you can Import any table of csv format and Export the whole table, which you have done."
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:188
-msgid "Well done!"
-msgstr ""
-
-#: src/SupsysticTables/Promo/Module.php:191
-msgid "<b>Upgrading</b> <br>Once you have purchased Premium version of plugin  - you’ll have to enter license key (you can find it in your personal account on our site). Go to the License tab and enter your email and license key. Once you have activated your PRO license - you can use all its advanced options. <br><br>That’s all. From this moment you can use your Data Table without any doubt. But if you still have some question - do not hesitate to contact us through our <a href=\"https://supsystic.com/contact-us/\">internal support</a> or on our <a href=\"http://supsystic.com/forum/datatable-plugin/\">Supsystic Forum.</a> Besides you can always describe your questions on <a href=\"https://wordpress.org/support/plugin/data-tables-generator-by-supsystic\">WordPress Ultimate Forum.</a> <br><br><b>Enjoy this plugin?</b> <br>It will be nice if you`ll help us and boost plugin with <a href=\"https://wordpress.org/support/plugin/data-tables-generator-by-supsystic/reviews/#new-post\">Five Stars rating on WordPress.org.</a> <br><br>We hope that you like our Data Table plugin and wish you all the best! Good luck!"
-msgstr ""
-
 #: src/SupsysticTables/Review/Controller.php:23
 msgid "Unknown answer."
 msgstr ""
@@ -5120,7 +5017,7 @@ msgstr ""
 msgid "Rate Data Tables on WordPress.org"
 msgstr ""
 
-#: src/SupsysticTables/Review/Module.php:243
+#: src/SupsysticTables/Review/Module.php:243 src/SupsysticTables/Overview/views/index.twig:209
 msgid "Rate us"
 msgstr ""
 
@@ -5155,7 +5052,7 @@ msgstr ""
 msgid "Changes in your sheet now reach the table on their own."
 msgstr ""
 
-#: src/SupsysticTables/Review/Module.php:365 src/SupsysticTables/Overview/views/partials/pro-offer.twig:347
+#: src/SupsysticTables/Review/Module.php:365 src/SupsysticTables/Overview/views/partials/pro-offer.twig:362
 msgid "Front-end editing"
 msgstr ""
 
@@ -5211,6 +5108,12 @@ msgstr ""
 msgid "We hope it saves you time every day."
 msgstr ""
 
+#: src/SupsysticTables/Settings/Module.php:44 src/SupsysticTables/Settings/Module.php:45 app/templates/layout.twig:12
+#: app/templates/layout.twig:90 src/SupsysticTables/Pricing/views/editor.twig:164
+#: src/SupsysticTables/Settings/views/index.twig:12 src/SupsysticTables/Tables/views/view.twig:163
+msgid "Settings"
+msgstr ""
+
 #: src/SupsysticTables/Tables/Controller.php:89 src/SupsysticTables/Tables/Controller.php:881
 msgid "Title can't be empty or more than 255 characters"
 msgstr ""
@@ -5258,15 +5161,17 @@ msgid "Failed to save table meta data: %s"
 msgstr ""
 
 #: src/SupsysticTables/Tables/Controller.php:1091 src/SupsysticTables/Tables/Controller.php:1132
-#: src/SupsysticTables/Wizard/Module.php:60
+#: src/SupsysticTables/Wizard/Module.php:60 app/templates/layout.twig:13 src/SupsysticTables/Overview/views/index.twig:9
 msgid "Pricing Table"
 msgstr ""
 
 #: src/SupsysticTables/Tables/Controller.php:1093 src/SupsysticTables/Tables/Controller.php:1133
+#: app/templates/layout.twig:13 src/SupsysticTables/Overview/views/index.twig:9
 msgid "WooCommerce Product Table"
 msgstr ""
 
-#: src/SupsysticTables/Tables/Controller.php:1095 src/SupsysticTables/Wizard/Module.php:48
+#: src/SupsysticTables/Tables/Controller.php:1095 src/SupsysticTables/Wizard/Module.php:48 app/templates/layout.twig:18
+#: src/SupsysticTables/Overview/views/index.twig:9
 msgid "Data Table"
 msgstr ""
 
@@ -5297,7 +5202,7 @@ msgstr ""
 msgid "Database source"
 msgstr ""
 
-#: src/SupsysticTables/Tables/Model/ProGuard.php:79
+#: src/SupsysticTables/Tables/Model/ProGuard.php:79 src/SupsysticTables/Overview/views/partials/pro-offer.twig:267
 msgid "FTP source"
 msgstr ""
 
@@ -5344,7 +5249,7 @@ msgstr ""
 msgid "Failed to set rows: %s"
 msgstr ""
 
-#: src/SupsysticTables/Tables/Model/widget.php:14 app/templates/layout.twig:8
+#: src/SupsysticTables/Tables/Model/widget.php:14 app/templates/layout.twig:22
 msgid "Data Tables by Supsystic"
 msgstr ""
 
@@ -5394,8 +5299,9 @@ msgstr ""
 msgid "Add table"
 msgstr ""
 
-#: src/SupsysticTables/Tables/Module.php:2426 src/SupsysticTables/Tables/Module.php:2428 app/templates/layout.twig:31
-#: src/SupsysticTables/Overview/views/index.twig:5
+#: src/SupsysticTables/Tables/Module.php:2426 src/SupsysticTables/Tables/Module.php:2428 app/templates/layout.twig:16
+#: app/templates/layout.twig:18 app/templates/layout.twig:20 app/templates/layout.twig:84
+#: src/SupsysticTables/Overview/views/index.twig:65
 msgid "Tables"
 msgstr ""
 
@@ -5416,7 +5322,7 @@ msgid "Value Shortcode"
 msgstr ""
 
 #: src/SupsysticTables/Tables/Module.php:2643 src/SupsysticTables/Tables/views/includes/list_rows.twig:22
-#: src/SupsysticTables/Tables/views/index.twig:91
+#: src/SupsysticTables/Tables/views/index.twig:96
 msgid "PHP code"
 msgstr ""
 
@@ -5579,11 +5485,11 @@ msgstr ""
 msgid "Preorder"
 msgstr ""
 
-#: src/SupsysticTables/Woocommerce/Module.php:1175
+#: src/SupsysticTables/Woocommerce/Module.php:1205
 msgid "full size"
 msgstr ""
 
-#: src/SupsysticTables/Woocommerce/Module.php:1176
+#: src/SupsysticTables/Woocommerce/Module.php:1206
 msgid "set size"
 msgstr ""
 
@@ -5601,24 +5507,36 @@ msgstr ""
 msgid "An error has occurred"
 msgstr ""
 
-#: app/templates/layout.twig:44
+#: app/templates/layout.twig:12 app/templates/layout.twig:97
 msgid "License"
 msgstr ""
 
-#: app/templates/layout.twig:52
+#: app/templates/layout.twig:12 app/templates/layout.twig:105
 msgid "License AI"
 msgstr ""
 
+#: app/templates/layout.twig:26
+msgid "Light look"
+msgstr ""
+
+#: app/templates/layout.twig:26
+msgid "Dark look"
+msgstr ""
+
 #. %s: the five stars link
-#: app/templates/layout.twig:72
+#: app/templates/layout.twig:129
 #, php-format
 msgid "Add your %s on wordpress.org"
 msgstr ""
 
 #. %s: version number
-#: app/templates/layout.twig:74
+#: app/templates/layout.twig:131
 #, php-format
 msgid "Data Tables by Supsystic Version: %s"
+msgstr ""
+
+#: src/SupsysticTables/Diagram/views/partials/tab.twig:4
+msgid "Diagrams"
 msgstr ""
 
 #: src/SupsysticTables/Diagram/views/partials/tabContent.twig:12
@@ -6040,6 +5958,7 @@ msgid "Picture"
 msgstr ""
 
 #: src/SupsysticTables/Importcompetitor/views/settingsCard.twig:5
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:247
 msgid "Import tables"
 msgstr ""
 
@@ -6064,790 +5983,172 @@ msgstr ""
 msgid "Import Tables from..."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:25
-msgid "Turn WordPress data into tables that work for your visitors."
+#: src/SupsysticTables/Overview/views/index.twig:33
+#, php-format
+msgid "What's new in %s"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:26
-msgid "Create responsive data grids, visual pricing offers and live WooCommerce catalogs from one familiar workspace. Import existing data, style every detail and publish anywhere with a shortcode, Gutenberg block or Elementor widget."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:28
-msgid "Create table"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:29
-msgid "View tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:31 src/SupsysticTables/Overview/views/index.twig:164
-#: src/SupsysticTables/Overview/views/index.twig:185 src/SupsysticTables/Overview/views/index.twig:206
-msgid "Unlock PRO"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:35
-msgid "No code required"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:36
-msgid "Responsive by design"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:37
-msgid "WordPress native"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:48
-msgid "toolkit active"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:50 src/SupsysticTables/Overview/views/index.twig:213
-msgid "PRO enabled"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:51
-msgid "Your complete table toolkit is active."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:52
-msgid "Advanced data sources, exports, frontend editing, charts, pricing experiences and WooCommerce catalog controls are ready to use."
+#: src/SupsysticTables/Overview/views/index.twig:42 src/SupsysticTables/Overview/views/index.twig:229
+msgid "Earlier versions"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:53
-msgid "Open your tables"
+msgid "Renew your PRO license"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/index.twig:58
+#, php-format
+msgid "Tables that make data %1$sclear%2$s."
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/index.twig:59
+msgid "Data, pricing and WooCommerce tables with ready designs, charts and a live preview."
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:61
-msgid "Three builders. One plugin."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:61
-msgid "Choose the right table for every job."
+msgid "New table"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:62
-msgid "From a small comparison to a live catalog with thousands of products."
+msgid "New pricing table"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:68
-msgid "Structured data, reports and directories"
+#: src/SupsysticTables/Overview/views/index.twig:66 src/SupsysticTables/Overview/views/partials/pro-offer.twig:285
+msgid "Pricing tables"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:71
-msgid "Spreadsheet-style visual editor"
+#: src/SupsysticTables/Overview/views/index.twig:67
+msgid "Product tables"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:72
-msgid "Search, sorting, pagination and filters"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:73
-msgid "Formulas, charts and conditional formatting"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:74
-msgid "Excel, CSV, Google Sheets, SQL and database sources"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:76
-msgid "Explore Data Tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:81 src/SupsysticTables/Overview/views/index.twig:172
-#: src/SupsysticTables/Pricing/views/editor.twig:7
-msgid "Pricing Tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:81
-msgid "Plans, packages and conversion-focused offers"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:84
-msgid "Visual drag-and-drop builder"
-msgstr ""
-
-#. %s: number of templates, e.g. 100+
-#: src/SupsysticTables/Overview/views/index.twig:85
-#, php-format
-msgid "%s polished responsive templates"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:86
-msgid "Monthly, annual and custom switchers"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:87
-msgid "AJAX loading and WooCommerce cart actions"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:89
-msgid "Explore Pricing Tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:94
-msgid "WooCommerce Tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:94
-msgid "Fast, searchable product catalogs"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:97
-msgid "Live WooCommerce product data"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:98
-msgid "Images, descriptions, prices and stock"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:99
-msgid "Categories, attributes, filters and search"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:100
-msgid "Variations, quantities and add to cart"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:102
-msgid "Explore WooCommerce"
+#: src/SupsysticTables/Overview/views/index.twig:107
+msgid "Start with a type"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:116
-msgid "Publish complex data without making it hard to use."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:116
-msgid "Build comparison tables, reports, directories, schedules, research results, inventories and public datasets in an editor that feels like a spreadsheet."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:119 src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:12
-msgid "Import and export"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:119
-msgid "Move data between WordPress and CSV, XLS, XLSX, JSON and PDF. Keep spreadsheet values, formatting, formulas and images where supported."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:120 src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:11
-msgid "Live data sources"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:120
-msgid "Connect Google Sheets, SQL queries, WordPress databases and scheduled remote imports. Refresh data automatically instead of rebuilding tables by hand."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:121
-msgid "Spreadsheet formulas"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:121
-msgid "Calculate totals, percentages, averages and business metrics directly in cells with spreadsheet-style formulas and reusable table logic."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:121 src/SupsysticTables/Overview/views/index.twig:123
-#: src/SupsysticTables/Overview/views/index.twig:126 src/SupsysticTables/Overview/views/index.twig:178
-#: src/SupsysticTables/Overview/views/index.twig:179 src/SupsysticTables/Overview/views/index.twig:196
-#: src/SupsysticTables/Overview/views/index.twig:198 src/SupsysticTables/Tables/views/partials/classicDesign.twig:20
-#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:35
-msgid "FREE"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:122
-msgid "Charts and diagrams"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:122
-msgid "Turn selected rows and columns into visual charts so trends, comparisons and changes are easier to understand at a glance."
+msgid "Search, sort and filter any data"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:123
-msgid "Find the right row fast"
+msgid "Charts and reports"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:123
-msgid "Give visitors instant search, sorting, pagination, column filters and responsive navigation even when the dataset grows large."
+msgid "Numbers that turn into charts"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:124 src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:7
-msgid "Frontend editing"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:124
-msgid "Let approved users submit or update data from the frontend. Control editable fields, user roles, row removal and change visibility."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:125
-msgid "Scheduled refresh"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:125
-msgid "Keep reports current with automatic Google Sheets, database or remote-source updates on the schedule that fits your workflow."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:126
-msgid "Responsive presentation"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:126
-msgid "Choose automatic column hiding, horizontal scroll or responsive stacking and set priorities so essential information stays visible."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:131
-msgid "AI inside · MCP"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:132
-msgid "Work with your WordPress tables in plain English."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:133
-msgid "Connect an MCP-compatible assistant such as ChatGPT, Claude, Gemini, Copilot and others. Your assistant works with the table data stored in WordPress, so you can ask for an answer instead of building another export."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:136
-msgid "INCLUDED"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:137
-msgid "Read and analyse"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:138
-msgid "List tables, summarise rows, calculate averages, find outliers and answer questions about your data with Free or PRO."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:142
-msgid "Create, edit and manage"
+#: src/SupsysticTables/Overview/views/index.twig:134
+msgid "Plans with a monthly and yearly switch"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:143
-msgid "Create tables, update rows, add formulas, change formatting, clean data and run imports or exports by conversation."
+msgid "WooCommerce table"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:147
-msgid "Connect AI via MCP"
+#: src/SupsysticTables/Overview/views/index.twig:143
+msgid "Products with Add to cart in rows"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:149
-msgid "Get AI with PRO"
+#: src/SupsysticTables/Overview/views/index.twig:148
+msgid "Continue editing"
 msgstr ""
 
-#. Author of a chat message in the AI example
-#: src/SupsysticTables/Overview/views/index.twig:155 src/SupsysticTables/Overview/views/index.twig:157
-msgid "You"
+#: src/SupsysticTables/Overview/views/index.twig:148
+msgid "All tables"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:155
-msgid "Find products below minimum stock and summarise the risk."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:156
-msgid "12 products are below minimum stock. Four may sell out this week."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:156
-msgid "Read directly from WordPress"
-msgstr ""
-
-#. %s: percentage, e.g. 20%
-#: src/SupsysticTables/Overview/views/index.twig:157
-#, php-format
-msgid "Increase their reorder quantity by %s."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:158
-msgid "12 rows updated. Reorder quantities were rounded to whole units."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:158
-msgid "Changes applied"
+#: src/SupsysticTables/Overview/views/index.twig:158 src/SupsysticTables/Tables/views/includes/list_rows.twig:27
+msgid "Edit"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:163
-msgid "Unlock the complete Data Tables toolkit"
+msgid "Your tables will show here."
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:163
-msgid "Connect live sources, automate updates, export professional files, build charts and edit data from the frontend."
+msgid "Make the first one in about a minute."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:172
-msgid "Build an offer visitors can compare and act on."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:172
-msgid "Design complete pricing experiences in a visual canvas, from a simple three-plan comparison to interactive product packages with rich content."
-msgstr ""
-
-#. %s: number of themes, e.g. 100+
-#: src/SupsysticTables/Overview/views/index.twig:175
-#, php-format
-msgid "%s themes"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:175
-msgid "Start from business, seasonal, luxury, gaming, technology and ecommerce designs, then customize colors, typography, spacing and every content block."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:176
-msgid "Present monthly, annual, quarterly or custom variants with buttons, radio controls or a select menu. Each variant keeps independent content and media."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:177
-msgid "AJAX server loading"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:177
-msgid "Load the complete pricing table only after a visitor opens it. Keep large offers out of the initial page payload and choose the call-to-action text."
+#: src/SupsysticTables/Overview/views/index.twig:171
+msgid "What you can do"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:178
-msgid "Adaptive comparison"
+msgid "Spreadsheet editor"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:178
-msgid "Plans resize and stack intelligently. Feature descriptions stay paired with their values on tablet and mobile instead of becoming detached columns."
+msgid "Formulas, formats and merged cells."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:179
-msgid "Rich content blocks"
+#: src/SupsysticTables/Overview/views/index.twig:182
+msgid "Add a column with the price in euros"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:179
-msgid "Combine headings, prices, crossed prices, badges, features, icons, images, video, countdowns, buttons and nested content in each plan."
+#: src/SupsysticTables/Overview/views/index.twig:183
+msgid "Done: 24 rows updated."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:180
-msgid "WooCommerce actions"
+#: src/SupsysticTables/Overview/views/index.twig:185 src/SupsysticTables/Tables/views/partials/aiTabContent.twig:62
+msgid "AI assistant"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:180
-msgid "Attach multiple products, quantities and an optional coupon to a plan button, show the result inline and redirect after a successful add to cart."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:184
-msgid "Turn every pricing offer into a conversion experience"
-msgstr ""
-
-#. %s: number of themes, e.g. 100+
-#: src/SupsysticTables/Overview/views/index.twig:184
-#, php-format
-msgid "Unlock %s themes, independent pricing variants, AJAX loading and advanced WooCommerce plan actions."
+#: src/SupsysticTables/Overview/views/index.twig:185
+msgid "Ask for a table in your own language."
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:193
-msgid "WooCommerce Product Tables"
+msgid "Live data"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:193
-msgid "Make a large catalog feel quick and easy to shop."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:193
-msgid "Generate a dynamic product table from WooCommerce and let shoppers compare products, filter the catalog and add the right variation without opening every product page."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:196
-msgid "Always-current product data"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:196
-msgid "Use live names, SKUs, prices, sale prices, stock, categories, descriptions, images, ratings and custom product attributes."
+msgid "Google Sheets, databases and files stay in sync."
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:197
-msgid "Catalog filters"
+msgid "100+ pricing designs"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/index.twig:197
-msgid "Help shoppers narrow results by category, tag, price and attributes such as size, color or brand, with search and column ordering built in."
+msgid "Pick one, then make it yours."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:198
-msgid "Visual product rows"
+#: src/SupsysticTables/Overview/views/index.twig:197
+msgid "3 designs are free."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:198
-msgid "Combine product thumbnails, galleries, formatted descriptions, badges and purchase controls in a dense layout that remains easy to scan."
+#: src/SupsysticTables/Overview/views/index.twig:203
+msgid "Guides"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:199
-msgid "Faster ordering"
+#: src/SupsysticTables/Overview/views/index.twig:203
+msgid "Step by step"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:199
-msgid "Expose quantity, variations and add-to-cart actions inside the table so customers can assemble an order with fewer page changes."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:200
-msgid "Large-catalog performance"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:200
-msgid "Use pagination, controlled columns and server-side catalog queries to keep browsing practical as your product range grows."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:201
-msgid "Precise merchandising"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:201
-msgid "Select products and categories, choose column order, hide fields, set responsive priorities and shape the catalog around the buying decision."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:205
-msgid "Build a faster WooCommerce buying workflow"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:205
-msgid "Unlock advanced catalog filters, variations, quantity controls, server-side performance and precise merchandising."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:213
-msgid "Built for serious data"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:214
-msgid "Everything is ready for your next table."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:214
-msgid "Go beyond a static table."
-msgstr ""
-
-#. %s: number of designs, e.g. 100+
-#: src/SupsysticTables/Overview/views/index.twig:215
-msgid "Create a table, connect its data source and publish the result from the same workflow."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:215
-#, php-format
-msgid "PRO brings your data, sales presentation and product catalog into one toolkit: automated sources, professional exports, charts, frontend workflows, %s pricing designs, interactive plan switchers and advanced WooCommerce controls."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:218
-msgid "Excel, CSV, PDF and JSON workflows"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:219
-msgid "Google Sheets, SQL and scheduled updates"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:220
-msgid "Charts and frontend data editing"
-msgstr ""
-
-#. %s: number of templates, e.g. 100+
-#: src/SupsysticTables/Overview/views/index.twig:221
-#, php-format
-msgid "%s pricing templates and switchers"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:222
-msgid "Advanced WooCommerce catalog controls"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:225 src/SupsysticTables/Overview/views/index.twig:261
-msgid "Compare FREE and PRO"
-msgstr ""
-
-#. Small label above a video
-#: src/SupsysticTables/Overview/views/index.twig:231
-msgid "Learn"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:231 src/SupsysticTables/Overview/views/index.twig:232
-msgid "Data Tables tutorial"
-msgstr ""
-
-#. Small label above a video
-#: src/SupsysticTables/Overview/views/index.twig:235
-msgid "Discover"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:235 src/SupsysticTables/Overview/views/index.twig:236
-msgid "Supsystic overview"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:241
-msgid "Diagnostics"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:241 src/SupsysticTables/Overview/views/index.twig:259
-msgid "Server settings"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:241
-msgid "Useful environment details for troubleshooting."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:252
-msgid "Resources"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:252
-msgid "Useful links"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:253
-msgid "Create a new table"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:254
-msgid "Manage tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:255
-msgid "Data Tables features"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:256
-msgid "Pricing Tables features"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:257
-msgid "WooCommerce features"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:258
-msgid "Video tutorials"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:260
-msgid "Documentation"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:265
-msgid "Popular uses"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:265
-msgid "One toolkit, many outcomes"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "Product comparisons"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "Financial and research reports"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "Directories and schedules"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "Pricing and subscription plans"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "Restaurant and service menus"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "Wholesale order forms"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:266
-msgid "WooCommerce product catalogs"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/index.twig:270 src/SupsysticTables/Overview/views/partials/pro-offer.twig:432
-#: src/SupsysticTables/Promo/views/promo.twig:24
+#: src/SupsysticTables/Overview/views/index.twig:205 src/SupsysticTables/Overview/views/index.twig:207
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:447
 msgid "Support"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:270
-msgid "Need help with a table?"
+#: src/SupsysticTables/Overview/views/index.twig:205
+msgid "Chat with our team"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:270
-msgid "Send us your question, issue or feature request. The Supsystic support team will help you choose the right setup."
+#: src/SupsysticTables/Overview/views/index.twig:207
+msgid "Forum on WordPress.org"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/index.twig:271 src/SupsysticTables/Review/views/card.twig:57
-msgid "Contact support"
+#: src/SupsysticTables/Overview/views/index.twig:209
+msgid "It helps a lot"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:2
-msgid "Classic Data Tables"
+#: src/SupsysticTables/Overview/views/index.twig:210 src/SupsysticTables/Overview/views/index.twig:221
+msgid "What's new"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:3
-msgid "INTERACTIVE PREVIEW"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:3
-msgid "Every cell. A possibility."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:3
-msgid "Preview table palette"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:3
-msgid "Ocean palette"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:3
-msgid "Midnight palette"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:3
-msgid "Paper palette"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:4
-msgid "Global page search"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:4
-msgid "Find across this page’s tables…"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:4
-msgid "Global page search in the demo"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:6
-msgid "Live data · Google Sheets / SQL"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:6
-msgid "Synced"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:8 src/SupsysticTables/Pricing/views/editor.twig:15
-#: src/SupsysticTables/Tables/views/index.twig:36 src/SupsysticTables/Tables/views/partials/importExportUpsell.twig:35
-#: src/SupsysticTables/Tables/views/view.twig:124
-msgid "Import"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:10
-msgid "Add a sample row"
-msgstr ""
-
-#. Button that adds a table row
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:10 src/SupsysticTables/Tables/views/view.twig:1568
-#: src/SupsysticTables/Tables/views/view.twig:1837 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:755
-msgid "Row"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:11
-msgid "Search table…"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:11
-msgid "Search the demo table"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:13
-msgid "Interactive Classic table, scroll for more columns"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:15
-msgid "Classic table demo. Sort columns, filter records, edit project names and statuses."
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:19
-msgid "Search project"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:19
-msgid "Search by Project column"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:20
-msgid "Filter Team column"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:20
-msgid "All teams"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:21
-msgid "Filter Status column"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:21
-msgid "All statuses"
-msgstr ""
-
-#. Short for "minimum"; %s: currency sign
-#. Short for "minimum"; %s: percent sign
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:22
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:23
+#: src/SupsysticTables/Overview/views/index.twig:210 src/SupsysticTables/Overview/views/index.twig:220
 #, php-format
-msgid "Min. %s"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:22
-msgid "Minimum revenue"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:23
-msgid "Minimum growth"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:24
-msgid "Updated on or after date"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:28
-msgid "SUM · filtered revenue"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:28
-msgid "Edit names & statuses"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:31
-msgid "Demo rows per page"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:31
-msgid "Demo pagination"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:34
-msgid "Revenue by team"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:34
-msgid "FROM THE TABLE"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:34
-msgid "Revenue by team chart"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:35
-msgid "Project mix"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:35
-msgid "LIVE CHART"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:35
-msgid "Project status distribution"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:35
-msgid "projects"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:37
-msgid "Formulas & conditional formatting"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:37
-msgid "Reset preview"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/classic-demo.twig:39
-msgid "Classic Data Tables: import, export, search, column filters, sorting, editable fields, formulas, pagination and live charts."
+msgid "Version %s"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:7
@@ -6963,13 +6264,13 @@ msgstr ""
 
 #. %1$d: capabilities in the free version, %2$d: all capabilities of the group
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:91
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:157
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:228
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:274
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:325
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:351
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:387
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:413
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:162
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:238
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:289
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:340
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:366
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:402
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:428
 #, php-format
 msgid "<b>%1$d</b> of %2$d in Free"
 msgstr ""
@@ -7020,324 +6321,350 @@ msgid "Column visibility & ordering"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:130
-msgid "Edit column headers"
+#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:13
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:4
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:16
+msgid "Style palettes"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:130
+#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:15
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:6
+msgid "One click for your table, filters and buttons. Every color stays editable."
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:135
-msgid "Custom font family"
+msgid "Edit column headers"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:140
+msgid "Custom font family"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:145
 msgid "Colour cells by value"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:145
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:150
 msgid "Table history"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:145
-msgid "Restore an earlier version of a table"
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:150
+#: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:14
+msgid "Every signed-in user can keep an own copy of the table data. All copies are on the Table History tab."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:153
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:158
 msgid "Front-end display"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:171 src/SupsysticTables/Tables/views/view.twig:765
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:176 src/SupsysticTables/Tables/views/view.twig:765
 #: src/SupsysticTables/Tables/views/view.twig:770 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:546
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:551
 msgid "Pagination"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:176
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:181
 msgid "Responsive modes"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:176
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:181
 msgid "Collapse, stack or scroll on small screens"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:181
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:186
 msgid "Loads big tables page by page"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:186
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:191
 msgid "Accessible HTML table markup"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:186
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:191
 msgid "Real <table> elements, keyboard-navigable"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:191
-msgid "Charts & graphs"
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:196 src/SupsysticTables/Tables/views/view.twig:903
+#: src/SupsysticTables/Tables/views/view.twig:908 src/SupsysticTables/Tables/views/view.twig:2030
+msgid "Column Filters"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:191
-msgid "Line, bar, pie, area, bubble — from the table data"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:196
-msgid "Lightbox for images"
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:196 src/SupsysticTables/Tables/views/view.twig:904
+#: src/SupsysticTables/Tables/views/view.twig:2030
+msgid "Choose a filter for each column: dropdown, multi-select, buttons, number range, date or time."
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:201
-msgid "Collapsible rows"
+msgid "Charts & graphs"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:201
+msgid "Line, bar, pie, area, bubble — from the table data"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:206
-msgid "Tooltips in cells"
+msgid "Lightbox for images"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:211
-msgid "Global search across tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:211
-msgid "One search box for every table on the page"
+msgid "Collapsible rows"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:216
+msgid "Tooltips in cells"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:221
+msgid "Global search across tables"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:221
+msgid "One search box for every table on the page"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:226
 msgid "Load tables by AJAX"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:224
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:234
 msgid "Data sources & import"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:232
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:242
 msgid "Manual entry & paste from spreadsheet"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:237
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:252
 msgid "Import CSV, Excel & Google Sheets"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:242
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:257
 msgid "Google Sheets auto-update"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:242
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:257
 msgid "Re-fetch on a schedule"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:247
-msgid "MySQL, PostgreSQL & SQLite source"
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:262
+#: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:33
+msgid "MySQL and PostgreSQL"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:247
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:262
 msgid "Build a table from a query"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:252
-msgid "(S)FTP scheduled sync"
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:267
+#: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:144
+msgid "FTP and FTPS, passive mode"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:257
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:272
 msgid "WooCommerce product table"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:257
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:272
 msgid "Manual product assignment, sorting, loader"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:262
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:277
 msgid "WooCommerce filters & design"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:262
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:277
 msgid "Categories, attribute filters, templates, export"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:270
-msgid "Pricing tables"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:278
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:293
 msgid "Drag-and-drop pricing table editor"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:278
-msgid "Columns, rows and cells you arrange by hand"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:283
-msgid "Head, description & footer rows and columns"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:288
-msgid "Payment buttons"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:288
-msgid "Link any plan to PayPal, Stripe, WooCommerce or your own checkout"
-msgstr ""
-
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:293
-msgid "Badges & ribbons on a plan"
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:293 src/SupsysticTables/Pricing/views/editor.twig:124
+msgid "Drag an element into the table"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:298
-msgid "Images, video, icons & tooltips in cells"
+msgid "Head, description & footer rows and columns"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:303
-msgid "Hover animation & comparison layouts"
+msgid "Payment buttons"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:303
+msgid "Link any plan to PayPal, Stripe, WooCommerce or your own checkout"
 msgstr ""
 
 #: src/SupsysticTables/Overview/views/partials/pro-offer.twig:308
+msgid "Badges & ribbons on a plan"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:313 src/SupsysticTables/Pricing/views/editor.twig:124
+msgid "Blocks"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:313
+msgid "Combine headings, prices, crossed prices, badges, features, icons, images, video, countdowns, buttons and nested content in each plan."
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:318
+msgid "Hover animation & comparison layouts"
+msgstr ""
+
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:323
 msgid "Preset templates"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:309
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:324
 msgid "Basic set"
 msgstr ""
 
 #. %s: number of templates, e.g. 40+
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:310
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:325
 #, php-format
 msgid "%s templates"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:313
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:328
 msgid "Monthly / yearly switch toggle"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:313
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:328
 msgid "Two price sets on one table, the visitor picks the period"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:321
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:336
 msgid "Export & sharing"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:329
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:344
 msgid "Export to CSV & Excel"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:334
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:349
 msgid "PDF export & print with your logo"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:339
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:354
 msgid "Export buttons for visitors"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:355
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:370
 msgid "Editable cells on the page"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:360
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:375
 msgid "Dropdown & date-picker fields"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:365
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:380
 msgid "Logged-in users or chosen roles only"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:370
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:385
 msgid "Remove rows from the front end"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:375
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:390
 msgid "Mark the last edited cell"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:383
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:398
 msgid "AI & automation"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:391
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:406
 msgid "Read & analyse tables with AI"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:391
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:406
 msgid "Any MCP assistant: ChatGPT, Claude, Gemini, Copilot and others"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:396
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:411
 msgid "Create & edit tables with AI"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:396
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:411
 msgid "Any MCP assistant creates, edits, imports and exports your tables"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:401
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:416
 msgid "REST API"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:401
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:416
 msgid "Read table data as JSON; Pro adds writing"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:409
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:424
 msgid "Publishing & admin"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:417
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:432
 msgid "Gutenberg block & shortcode"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:422
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:437
 msgid "Reuse one table on any page"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:427
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:442
 msgid "Manage which roles can use the plugin"
 msgstr ""
 
 #. Support channel
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:433
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:448
 msgid "Forum"
 msgstr ""
 
 #. Level of support
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:434
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:449
 msgid "Priority"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:437
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:452
 msgid "Updates and guarantee"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:438
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:453
 msgid "Free updates"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:439
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:454
 msgid "Pro updates + 30-day refund"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:442
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:457
 msgid "No rows match this filter."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:444
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:459
 msgid "Start free, upgrade when a Pro row is the one you need."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:447
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:462
 msgid "Get Pro"
 msgstr ""
 
 #. %s: number of capabilities, e.g. 54+
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:453
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:468
 #, php-format
 msgid "Every Pro license unlocks <b>all %s capabilities</b> — tiers differ only in how many sites they cover."
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:453
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:468
 msgid "Pro is a superset of Free: nothing you build on the free version has to be rebuilt after upgrading."
 msgstr ""
 
 #. %s: number of capabilities, e.g. 54+
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:467
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:482
 #, php-format
 msgid "Every tier unlocks the same %s capabilities"
 msgstr ""
 
-#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:468
+#: src/SupsysticTables/Overview/views/partials/pro-offer.twig:483
 msgid "Personal, Multi-site and Agency differ in one thing only: how many sites the licence covers. Nothing is held back for a higher plan — live data sources, front-end editing, import and export, charts and the WooCommerce product table are in all three. AI control of your tables over MCP is included in every tier as well."
 msgstr ""
 
@@ -7345,9 +6672,18 @@ msgstr ""
 msgid "Pricing option"
 msgstr ""
 
+#: src/SupsysticTables/Pricing/views/editor.twig:7
+msgid "Pricing Tables"
+msgstr ""
+
 #: src/SupsysticTables/Pricing/views/editor.twig:9 src/SupsysticTables/Tables/views/includes/list_rows.twig:19
-#: src/SupsysticTables/Tables/views/index.twig:90
+#: src/SupsysticTables/Tables/views/index.twig:95
 msgid "Shortcode"
+msgstr ""
+
+#: src/SupsysticTables/Pricing/views/editor.twig:15 src/SupsysticTables/Tables/views/index.twig:41
+#: src/SupsysticTables/Tables/views/partials/importExportUpsell.twig:35 src/SupsysticTables/Tables/views/view.twig:124
+msgid "Import"
 msgstr ""
 
 #: src/SupsysticTables/Pricing/views/editor.twig:26
@@ -7395,8 +6731,8 @@ msgid "Activate PRO license"
 msgstr ""
 
 #: src/SupsysticTables/Pricing/views/editor.twig:49 src/SupsysticTables/Pricing/views/editor.twig:81
-#: src/SupsysticTables/Pricing/views/editor.twig:114 src/SupsysticTables/Settings/views/index.twig:199
-#: src/SupsysticTables/Tables/views/view.twig:185 src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:24
+#: src/SupsysticTables/Pricing/views/editor.twig:114 src/SupsysticTables/Settings/views/index.twig:207
+#: src/SupsysticTables/Tables/views/view.twig:185 src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:22
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:30
 msgid "Available in PRO"
 msgstr ""
@@ -7413,7 +6749,7 @@ msgstr ""
 msgid "Enable switcher"
 msgstr ""
 
-#: src/SupsysticTables/Pricing/views/editor.twig:61 src/SupsysticTables/Tables/views/index.twig:85
+#: src/SupsysticTables/Pricing/views/editor.twig:61 src/SupsysticTables/Tables/views/index.twig:90
 msgid "Type"
 msgstr ""
 
@@ -7473,14 +6809,6 @@ msgstr ""
 #: src/SupsysticTables/Pricing/views/editor.twig:107
 #, php-format
 msgid "%1$d FREE + %2$d PRO"
-msgstr ""
-
-#: src/SupsysticTables/Pricing/views/editor.twig:124
-msgid "Blocks"
-msgstr ""
-
-#: src/SupsysticTables/Pricing/views/editor.twig:124
-msgid "Drag an element into the table"
 msgstr ""
 
 #: src/SupsysticTables/Pricing/views/editor.twig:143 src/SupsysticTables/Tables/views/view.twig:1831
@@ -7798,102 +7126,6 @@ msgstr ""
 msgid "%d of %d tables are moved"
 msgstr ""
 
-#: src/SupsysticTables/Promo/views/promo.twig:9
-msgid "Welcome to our plugin"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:9
-msgid "by Supsystic!"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:12
-msgid "We are trying to make your using of our plugin maximum comfortable and easy. So we find it like the best way to tell you about some options and features of this plugin."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:18
-msgid "A small guide for the first-time user"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:20
-msgid "Actually, Data Table plugin is very simple and has a lot of different options at the same time. That’s why when you close this article I will show you the main of them, but the very detailed one you can find on our site. I hope that you will have no questions after even this small guide. For the first time we will help you to install and create your first table, but if you need help - contact us through the internal support"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:26
-msgid "We really like what we do and feel responsibility for our “child”. Constantly we are trying to change something or update the new features, but sometimes you may have a situation when you need help or have a problem. We can offer you two kinds of help: "
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:29
-msgid "<a href=\"//supsystic.com/forum/datatable-plugin/\" target=\"_blank\"> Contact us </a> through the Forum on our site - if you have some question, offer or wish."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:30
-msgid "If, unfortunately, you have some problem - we are ready to help you in our <a href=\"//supsystic.com/contact-us/\" target=\"_blank\">internal support.</a>"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:32
-msgid "Feel free to contact us and don’t worry, everything gonna be ok!"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:37
-msgid "Video Tutorial"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:49
-msgid "Frequently Asked Questions"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:53
-msgid "Make data table responsive"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:54
-msgid "Data Tables Generator by Supsystic automatically creates responsive tables. So you don’t need to activate for this any options, it will be responsive by default. <br>Besides on Settings tab you can find “Responsive mode” option with which you are able to choose different responsive modes for your table (Standard Responsive mode, Automatic column hiding, Horizontal scroll or simply disable it)."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:58
-msgid "I need to have line breaks/spaces between the paragraphs within the cells."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:59
-msgid "On Settings tab you can find “Enable paragraph mode” option - activate it and this mode will allow you to separate the content into the paragraphs. Paragraphs will appear in the places where you put “Ctrl+Enter”. Don't forget to save the table."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:63
-msgid "How to use formulas in the table?"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:65
-msgid "Go to Editor of Data Table."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:66
-msgid "Select a cell and start typing. In a cell, type an equal sign “=” to start the formula."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:67
-msgid "Fill in the rest of the formula."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:68
-msgid "Save the changes of table."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:69
-msgid "Check the result of formula in the table on your site."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:71
-msgid "Learn more about how to do this <a href=\"//supsystic.com/how-to-use-tables/\" target=\"_blank\">here</a>."
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:76
-msgid "Check all other FAQs"
-msgstr ""
-
-#: src/SupsysticTables/Promo/views/promo.twig:82
-msgid "Let's Start!"
-msgstr ""
-
 #: src/SupsysticTables/Review/views/card.twig:1
 msgid "Rate Data Tables"
 msgstr ""
@@ -7944,6 +7176,10 @@ msgstr ""
 
 #: src/SupsysticTables/Review/views/card.twig:55
 msgid "Tell us what went wrong and our support team will help you sort it out."
+msgstr ""
+
+#: src/SupsysticTables/Review/views/card.twig:57
+msgid "Contact support"
 msgstr ""
 
 #: src/SupsysticTables/Review/views/card.twig:59
@@ -8040,61 +7276,61 @@ msgstr ""
 msgid "Save automatically, no popup"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:94
+#: src/SupsysticTables/Settings/views/index.twig:99
 msgid "What to save"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:95
+#: src/SupsysticTables/Settings/views/index.twig:103
 msgid "Save only this page - Recommended"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:96
+#: src/SupsysticTables/Settings/views/index.twig:104
 msgid "Full table resave (safe, but can take much longer for large tables)"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:102
+#: src/SupsysticTables/Settings/views/index.twig:110
 msgid "Rows Count per Request"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:103
+#: src/SupsysticTables/Settings/views/index.twig:111
 msgid "Set the count of table rows, which will be put into the one saving request. If your table has more rows - as many requests will be sent as need to completely save all table data.<br /><br /> It can be useful if you have a large table and can not improuve your server settings to save the table per single request.<br /><br /> If you do not have problems with saving of tables it is better to left the default value - 400. <a href=\"https://supsystic.com/documentation/rows-per-request-feature-solution-large-tables/\" target=\"_blank\">Read more</a>"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:116
+#: src/SupsysticTables/Settings/views/index.twig:124
 msgid "Your site"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:117
+#: src/SupsysticTables/Settings/views/index.twig:125
 msgid "How tables work on the pages of your site."
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:123
+#: src/SupsysticTables/Settings/views/index.twig:131
 msgid "Include to Global Search"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:124
+#: src/SupsysticTables/Settings/views/index.twig:132
 msgid "Enable this option if you want to include the tables data to global site search"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:132
+#: src/SupsysticTables/Settings/views/index.twig:140
 msgid "Disable WP Footer Fix"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:133
+#: src/SupsysticTables/Settings/views/index.twig:141
 #, php-format
 msgid "Standard WP theme must call the wp_footer() function in site footer (see <a href=\"%s\" target=\"_blank\">Theme Development</a>). But sometimes it is not happen in custom themes. In this case our plugin will call its function forced, because it needs it for correct work as the many other plugins. But if you have the problems in your site because of this feature - just enable this option to disable force call of wp_footer() function by our plugin."
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:141
+#: src/SupsysticTables/Settings/views/index.twig:149
 msgid "Global Page Search Form"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:142
+#: src/SupsysticTables/Settings/views/index.twig:150
 msgid "Use this form to make global search by all tables on page"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:144 src/SupsysticTables/Settings/views/index.twig:156
-#: src/SupsysticTables/Settings/views/index.twig:185 src/SupsysticTables/Tables/views/view.twig:1110
+#: src/SupsysticTables/Settings/views/index.twig:152 src/SupsysticTables/Settings/views/index.twig:164
+#: src/SupsysticTables/Settings/views/index.twig:193 src/SupsysticTables/Tables/views/view.twig:1110
 #: src/SupsysticTables/Tables/views/view.twig:1122 src/SupsysticTables/Tables/views/view.twig:1134
 #: src/SupsysticTables/Tables/views/view.twig:1146 src/SupsysticTables/Tables/views/view.twig:1158
 #: src/SupsysticTables/Tables/views/view.twig:1177 src/SupsysticTables/Tables/views/view.twig:1192
@@ -8106,40 +7342,40 @@ msgstr ""
 msgid "PRO option"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:153 src/SupsysticTables/Settings/views/index.twig:164
+#: src/SupsysticTables/Settings/views/index.twig:161 src/SupsysticTables/Settings/views/index.twig:172
 msgid "Load by AJAX enable"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:154
+#: src/SupsysticTables/Settings/views/index.twig:162
 msgid "Allow loading posts/pages with tables through AJAX. Important: the assets-shortcode must be specified in the parent page."
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:175
+#: src/SupsysticTables/Settings/views/index.twig:183
 msgid "Access"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:176
+#: src/SupsysticTables/Settings/views/index.twig:184
 msgid "Who can work with the plugin."
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:182
+#: src/SupsysticTables/Settings/views/index.twig:190
 msgid "Roles"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:183
+#: src/SupsysticTables/Settings/views/index.twig:191
 msgid "Set the users roles, to add permission to use the plugin. The Administrator role has set by default."
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:190
+#: src/SupsysticTables/Settings/views/index.twig:198
 msgid "Select avalilable roles to use tables"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:191
+#: src/SupsysticTables/Settings/views/index.twig:199
 msgid "Administrator"
 msgstr ""
 
-#: src/SupsysticTables/Settings/views/index.twig:199
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:24
+#: src/SupsysticTables/Settings/views/index.twig:207
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:22
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:30
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:153
 msgid "Unlock"
@@ -8153,10 +7389,6 @@ msgstr ""
 #: src/SupsysticTables/Tables/views/includes/list_rows.twig:10
 #, php-format
 msgid "Edit table: %s"
-msgstr ""
-
-#: src/SupsysticTables/Tables/views/includes/list_rows.twig:27
-msgid "Edit"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/includes/list_rows.twig:31
@@ -8173,43 +7405,43 @@ msgstr ""
 msgid "Try another search or create a new table."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:16
+#: src/SupsysticTables/Tables/views/index.twig:21
 msgid "Delete selected"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:20 src/SupsysticTables/Tables/views/index.twig:30
+#: src/SupsysticTables/Tables/views/index.twig:25 src/SupsysticTables/Tables/views/index.twig:35
 #: src/SupsysticTables/Tables/views/view.twig:107 src/SupsysticTables/Tables/views/view.twig:119
 msgid "Import / Export"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:26
+#: src/SupsysticTables/Tables/views/index.twig:31
 msgid "Export selected"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:40
+#: src/SupsysticTables/Tables/views/index.twig:45
 msgid "Search tables…"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:44
+#: src/SupsysticTables/Tables/views/index.twig:49
 msgid "Table list pagination"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:76
+#: src/SupsysticTables/Tables/views/index.twig:81
 msgid "Select all tables on this page"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:82 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:167
+#: src/SupsysticTables/Tables/views/index.twig:87 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:167
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:178
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:193
 #: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:204
 msgid "Title"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:88
+#: src/SupsysticTables/Tables/views/index.twig:93
 msgid "Created"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/index.twig:92
+#: src/SupsysticTables/Tables/views/index.twig:97
 msgid "Actions"
 msgstr ""
 
@@ -8416,10 +7648,6 @@ msgstr ""
 msgid "open standard"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/partials/aiTabContent.twig:62
-msgid "AI assistant"
-msgstr ""
-
 #: src/SupsysticTables/Tables/views/partials/aiTabContent.twig:65
 msgid "Create an Inventory table and add a Total Value column."
 msgstr ""
@@ -8556,17 +7784,6 @@ msgstr ""
 msgid "Your tables and their settings stay as they are. PRO lets your assistant change them when you ask."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:13
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:4
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:17
-msgid "Style palettes"
-msgstr ""
-
-#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:15
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:7
-msgid "One click for your table, filters and buttons. Every color stays editable."
-msgstr ""
-
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:16
 msgid "Browse palettes"
 msgstr ""
@@ -8578,7 +7795,7 @@ msgid "%1$s FREE · %2$s PRO"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:17
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:8
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:7
 msgid "Palette library"
 msgstr ""
 
@@ -8586,33 +7803,38 @@ msgstr ""
 msgid "Palette availability"
 msgstr ""
 
+#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:20
+#: src/SupsysticTables/Tables/views/partials/classicDesign.twig:35
+msgid "FREE"
+msgstr ""
+
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:23
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:9
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:8
 msgid "Find a palette…"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:23
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:9
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:8
 msgid "Find a palette by name, collection, light or dark"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:24
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:10
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:9
 msgid "Palette collection or mood"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:26
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:12
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:11
 msgid "Mood"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:26
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:12
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:11
 msgid "Light palettes"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:26
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:12
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:11
 msgid "Dark palettes"
 msgstr ""
 
@@ -8622,7 +7844,7 @@ msgid "palettes"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:29
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:15
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:14
 msgid "Clear filters"
 msgstr ""
 
@@ -8637,13 +7859,13 @@ msgid "Activate PRO to apply this palette"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:40
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:18
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:17
 msgid "No palettes found. Try another name or collection."
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:42
 #: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:2
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:20
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:19
 msgid "Current appearance"
 msgstr ""
 
@@ -8663,7 +7885,7 @@ msgid "Previous appearance restored"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/classicDesign.twig:42
-#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:22
+#: src/SupsysticTables/Woocommerce/views/partials/designPalettes.twig:20
 msgid "Undo preset"
 msgstr ""
 
@@ -9019,6 +8241,10 @@ msgid "Turn on PRO"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:7
+msgid "Frontend editing"
+msgstr ""
+
+#: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:7
 msgid "Visitors edit cells, add and remove rows right on the page. Allow it only for logged-in users or chosen roles."
 msgstr ""
 
@@ -9039,7 +8265,15 @@ msgid "Color cells by their values: highlight numbers, text and dates that match
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:11
+msgid "Live data sources"
+msgstr ""
+
+#: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:11
 msgid "Build the table from WordPress or external databases, SQL queries, Google Sheets or files on FTP."
+msgstr ""
+
+#: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:12
+msgid "Import and export"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:12
@@ -9057,10 +8291,6 @@ msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:14
 msgid "Personal tables"
-msgstr ""
-
-#: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:14
-msgid "Every signed-in user can keep an own copy of the table data. All copies are on the Table History tab."
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/settingsProPanel.twig:20
@@ -9106,10 +8336,6 @@ msgstr ""
 msgid "live sources"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:33
-msgid "MySQL and PostgreSQL"
-msgstr ""
-
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:34
 msgid "file formats"
 msgstr ""
@@ -9132,6 +8358,10 @@ msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:62
 msgid "Source types"
+msgstr ""
+
+#: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:66 src/SupsysticTables/Tables/views/view.twig:169
+msgid "Editor"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:66
@@ -9234,10 +8464,6 @@ msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:142
 msgid "Point the table to a CSV, XLS, XLSX or JSON file. The file is read before the table is shown, so a new export means new rows on the site."
-msgstr ""
-
-#: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:144
-msgid "FTP and FTPS, passive mode"
 msgstr ""
 
 #: src/SupsysticTables/Tables/views/partials/sourceTabContent.twig:145
@@ -10247,15 +9473,6 @@ msgstr ""
 msgid "Add search by table columns. Use a semicolon as separator for select any of the values."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:903 src/SupsysticTables/Tables/views/view.twig:908
-#: src/SupsysticTables/Tables/views/view.twig:2030
-msgid "Column Filters"
-msgstr ""
-
-#: src/SupsysticTables/Tables/views/view.twig:904 src/SupsysticTables/Tables/views/view.twig:2030
-msgid "Choose a filter for each column: dropdown, multi-select, buttons, number range, date or time."
-msgstr ""
-
 #: src/SupsysticTables/Tables/views/view.twig:908
 msgid "Set up filters"
 msgstr ""
@@ -10625,6 +9842,11 @@ msgstr ""
 msgid "Cell"
 msgstr ""
 
+#: src/SupsysticTables/Tables/views/view.twig:1568 src/SupsysticTables/Tables/views/view.twig:1837
+#: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:755
+msgid "Row"
+msgstr ""
+
 #: src/SupsysticTables/Tables/views/view.twig:1579 src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:763
 msgid "Row Striping"
 msgstr ""
@@ -10798,7 +10020,7 @@ msgstr ""
 msgid "Add column on the left"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:1863 src/SupsysticTables/Tables/views/view.twig:2182
+#: src/SupsysticTables/Tables/views/view.twig:1863 src/SupsysticTables/Tables/views/view.twig:2174
 msgid "Resize Column"
 msgstr ""
 
@@ -10971,138 +10193,134 @@ msgstr ""
 msgid "Remove the escaping of HTML in the selected cells. Can be useful for convert formula result to pure HTML. For example: =CONCATENATE(&#39;&lt;a href=&quot;&#39;;A1;&#39;&quot;&gt;';B1;&#39;&lt;/a&gt;&#39;)"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2123
-msgid "Add a button to open a page with the Contact Form by Supsystic form. You can preset form by values from table row (where the button are placed)."
-msgstr ""
-
-#: src/SupsysticTables/Tables/views/view.twig:2173
+#: src/SupsysticTables/Tables/views/view.twig:2165
 msgid "Clone Table"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2175
+#: src/SupsysticTables/Tables/views/view.twig:2167
 msgid "Name of Cloned Table"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2177
+#: src/SupsysticTables/Tables/views/view.twig:2169
 msgid "A new table with the same data and settings will be created. This table stays as it is."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2183
+#: src/SupsysticTables/Tables/views/view.twig:2175
 msgid "Set column width for selected columns in pixels or percents. Press \"Clear Fixed Width\" to clear fixed columns width for all table columns. All changes will be applied after table saving. It’s better to use values in px, if you want width to be exactly the same as you’ve established – because the percentages can be re-calculated by browser in a specific way."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2196
+#: src/SupsysticTables/Tables/views/view.twig:2188
 msgid "Fit to data"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2199
+#: src/SupsysticTables/Tables/views/view.twig:2191
 msgid "List of width sizes, set for table columns:"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2203
+#: src/SupsysticTables/Tables/views/view.twig:2195
 msgid "Multiple Columns Sorting"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2204
+#: src/SupsysticTables/Tables/views/view.twig:2196
 msgid "Set multiple column sorting for selected columns. Press \"Clear Multiple Sorting\" to clear multiple sorting for all table columns. All changes will be applied after table saving."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2205
+#: src/SupsysticTables/Tables/views/view.twig:2197
 msgid "If multiple sorting for columns is not set - the table will be sorted in the specified order by the column set in the table settings: Settings-> Features-> Sorting Order / Sorting Column. Otherwise - table will be sorted by the specified custom columns in sequense, in which they are listed."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2207
+#: src/SupsysticTables/Tables/views/view.twig:2199
 msgid "Sort order"
 msgstr ""
 
 #. ascending sort order
-#: src/SupsysticTables/Tables/views/view.twig:2210
+#: src/SupsysticTables/Tables/views/view.twig:2202
 msgid "ASC"
 msgstr ""
 
 #. descending sort order
-#: src/SupsysticTables/Tables/views/view.twig:2214
+#: src/SupsysticTables/Tables/views/view.twig:2206
 msgid "DESC"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2218
+#: src/SupsysticTables/Tables/views/view.twig:2210
 msgid "Disable Sorting"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2221
+#: src/SupsysticTables/Tables/views/view.twig:2213
 msgid "List of columns for multiple sorting"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2223
+#: src/SupsysticTables/Tables/views/view.twig:2215
 msgid "List of columns, disabled from manual sorting"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2227
+#: src/SupsysticTables/Tables/views/view.twig:2219
 msgid "Insert Link"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2229
+#: src/SupsysticTables/Tables/views/view.twig:2221
 msgid "Url"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2233
+#: src/SupsysticTables/Tables/views/view.twig:2225
 msgid "Link Text"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2239
+#: src/SupsysticTables/Tables/views/view.twig:2231
 msgid "Open in new tab"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2297
+#: src/SupsysticTables/Tables/views/view.twig:2289
 msgid "Contact Form by Supsystic Button"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2299
+#: src/SupsysticTables/Tables/views/view.twig:2291
 #, php-format
 msgid "You need to install <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Contact Form by Supsystic</a> to use this feature."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2304
+#: src/SupsysticTables/Tables/views/view.twig:2296
 msgid "This form helps to generate the link to redirect to page with contact form, which will be prefill from table data. At first, please, select the post / page, which contains the shortcode of contact form. Then choose this contact form in selectbox below and you will see the list of form fields. Choose the column name for fields, that should be prefill from table data. The row number will be set automatically by row, where the button is placed. Also you can set the button text and other params. Press 'Add Button' to paste button to table content."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2304
+#: src/SupsysticTables/Tables/views/view.twig:2296
 msgid "You need to be careful choosing the names for form fields. They will be added button link as GET parameters and some of them can be interpreted by wordpress by its own way."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2310
+#: src/SupsysticTables/Tables/views/view.twig:2302
 msgid "Contact Form"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2313
+#: src/SupsysticTables/Tables/views/view.twig:2305
 msgid "Please, select a form..."
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2321
+#: src/SupsysticTables/Tables/views/view.twig:2313
 msgid "Post / Page"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2332
+#: src/SupsysticTables/Tables/views/view.twig:2324
 msgid "Button Text"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2335
+#: src/SupsysticTables/Tables/views/view.twig:2327
 msgid "Button Classes"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2338
+#: src/SupsysticTables/Tables/views/view.twig:2330
 msgid "Button Styles"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2345
+#: src/SupsysticTables/Tables/views/view.twig:2337
 msgid "Open in the new window"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2362
+#: src/SupsysticTables/Tables/views/view.twig:2354
 msgid "Contact Form Fields List"
 msgstr ""
 
-#: src/SupsysticTables/Tables/views/view.twig:2367
+#: src/SupsysticTables/Tables/views/view.twig:2359
 #, php-format
 msgid "You need to install <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">create</a> at least one contact form."
 msgstr ""
@@ -11450,11 +10668,11 @@ msgstr ""
 msgid "Enable custom design"
 msgstr ""
 
-#: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1137
+#: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1134
 msgid "Apply custom WooCommerce product table colors without affecting standard data tables. Works on the frontend only."
 msgstr ""
 
-#: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1148
+#: src/SupsysticTables/Woocommerce/views/partials/tabContent.twig:1145
 msgid "Style Preset"
 msgstr ""
 

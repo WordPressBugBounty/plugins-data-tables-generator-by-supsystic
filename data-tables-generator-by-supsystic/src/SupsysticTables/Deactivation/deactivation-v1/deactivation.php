@@ -122,7 +122,7 @@ if (!class_exists('Supsystic_Deactivation_V1', false)) {
         return;
       }
       $url = plugins_url('', self::$dir . '/deactivation.php');
-      $version = '1.0.' . (int) @filemtime(self::$dir . '/deactivation.js');
+      $version = '1.0.' . (int) @filemtime(self::$dir . '/deactivation.js') . '-gl1';
       wp_enqueue_style(self::HANDLE, $url . '/deactivation.css', [], $version);
       wp_enqueue_script(self::HANDLE, $url . '/deactivation.js', [], $version, true);
       wp_add_inline_script(self::HANDLE, 'window.supsysticDeactivationV1 = ' . wp_json_encode([

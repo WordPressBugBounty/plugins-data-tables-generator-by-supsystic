@@ -264,7 +264,7 @@
   stroke-width: 8;
   stroke-linecap: round;
   stroke-dasharray: 251.33;
-  stroke-dashoffset: 153.25; 
+  stroke-dashoffset: 119.05; 
   transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dtgs-pro-offer .dtMtxPlanPro .dtMtxRingFill {
@@ -274,7 +274,7 @@
   stroke-dashoffset: 251.33;
 }
 .dtgs-pro-offer .dtMtxAnimReady .dtMtxPlan.dtIsIn .dtMtxRingFill {
-  stroke-dashoffset: 153.25;
+  stroke-dashoffset: 119.05;
 }
 .dtgs-pro-offer .dtMtxAnimReady .dtMtxPlanPro.dtIsIn .dtMtxRingFill {
   stroke-dashoffset: 0;
@@ -881,7 +881,7 @@
 }
 .dtgs-pro-offer .dtMtxRingFill,
 .dtgs-pro-offer .dtMtxAnimReady .dtMtxPlan.dtIsIn .dtMtxRingFill {
-  stroke-dashoffset: 121.01;
+  stroke-dashoffset: 119.05;
 }
 .dtgs-pro-offer .dtMtxPlanPro .dtMtxRingFill,
 .dtgs-pro-offer .dtMtxAnimReady .dtMtxPlanPro.dtIsIn .dtMtxRingFill {
@@ -891,7 +891,7 @@
   stroke-dashoffset: 251.33;
 }
 .dtgs-pro-offer .dtMtxAnimReady .dtMtxPlan.dtIsIn .dtMtxRingFill {
-  stroke-dashoffset: 121.01;
+  stroke-dashoffset: 119.05;
 }
 .dtgs-pro-offer .dtMtxAnimReady .dtMtxPlanPro.dtIsIn .dtMtxRingFill {
   stroke-dashoffset: 0;

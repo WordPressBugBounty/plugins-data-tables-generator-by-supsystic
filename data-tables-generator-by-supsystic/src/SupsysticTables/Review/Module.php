@@ -173,7 +173,7 @@ class SupsysticTables_Review_Module extends SupsysticTables_Core_BaseModule
       return;
     }
     $url = $this->getLocationUrl() . '/assets';
-    $version = $this->getEnvironment()->getConfig()->get('plugin_version') . '-review-3';
+    $version = $this->getEnvironment()->getConfig()->get('plugin_version') . '-review-3-gl1';
 
     wp_enqueue_style('supsystic-tables-review', $url . '/css/review.css', [], $version);
     wp_enqueue_script('supsystic-tables-review', $url . '/js/review.js', [], $version, true);

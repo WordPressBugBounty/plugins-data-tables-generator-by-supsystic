@@ -11,6 +11,8 @@
     data-woo-columns-config="{{ table.woo_settings.woocommerce.order|default('')|e('html_attr') }}"
     data-price-from-placeholder="{{ user_text(wooTranslations.price_from, 'From')|default(environment.translate('From')) }}"
     data-price-to-placeholder="{{ user_text(wooTranslations.price_to, 'To')|default(environment.translate('To')) }}"
+    data-label-close="{{ environment.translate('Close') }}"
+    data-label-zoom="{{ environment.translate('full size') }}"
     {% if table.woo_settings.woocommerce.view_cart_hide =='on' %}
         data-view-cart-hide="on"
     {% endif %}

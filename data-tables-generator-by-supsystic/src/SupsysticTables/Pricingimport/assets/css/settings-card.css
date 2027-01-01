@@ -1,4 +1,4 @@
-/* The card of Pricing Table on the Settings page */
+/* The card of Pricing Table on the Settings page: the colors are the tokens of the plugin (light and dark look) */
 .supsystic-plugin .stb-gs-card-pricing-import .stb-gs-row {
   align-items: center;
 }
@@ -9,11 +9,11 @@
   height: 34px;
   margin: 0;
   padding: 0 14px !important;
-  border: 1px solid #0e8a93 !important;
+  border: 1px solid var(--dtgs-ui-line, #e2e8f0) !important;
   border-radius: 9px !important;
-  background: #0e8a93 !important;
+  background: var(--dtgs-ui-card, #fff) !important;
   box-shadow: none !important;
-  color: #fff !important;
+  color: var(--dtgs-ui-text, #334155) !important;
   font-size: 13px !important;
   font-weight: 600;
   line-height: 1 !important;
@@ -22,11 +22,11 @@
 }
 .supsystic-plugin .stb-gs-card-pricing-import .button.stb-pti-open:hover,
 .supsystic-plugin .stb-gs-card-pricing-import .button.stb-pti-open:focus {
-  border-color: #0b747c !important;
-  background: #0b747c !important;
-  color: #fff !important;
+  border-color: var(--dtgs-ui-accent, #0e8a93) !important;
+  background: var(--dtgs-ui-card, #fff) !important;
+  color: var(--dtgs-ui-accent, #0e8a93) !important;
 }
 .supsystic-plugin .stb-gs-card-pricing-import .stb-gs-card-icon {
-  background: linear-gradient(145deg, rgba(74, 232, 234, 0.22), rgba(14, 138, 147, 0.16));
-  color: #0e8a93;
+  background: var(--dtgs-ui-accent-soft, #e6f6f7);
+  color: var(--dtgs-ui-accent, #0e8a93);
 }

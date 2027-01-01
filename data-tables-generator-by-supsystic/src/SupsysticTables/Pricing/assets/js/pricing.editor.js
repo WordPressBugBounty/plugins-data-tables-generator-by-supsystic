@@ -109,6 +109,10 @@
       style: normalizePricingCss(toggleVariantStyles[activeToggleKey] || builder.css),
       storageManager: { type: null },
       canvas: { styles: JSON.parse($('#st-pricing-canvas-css').text()) },
+      // GrapesJS's own canvas rules, plus the sans-serif text of a site theme: without a theme the canvas showed every
+      // template that keeps the theme font in the browser's serif default
+      protectedCss:
+        '* { box-sizing: border-box; } body {margin: 0; height: 100%; background-color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; color: #1f2937} html {height: 100%;} #wrapper {min-height: 100%; overflow: auto; overflow-x: hidden;} * ::-webkit-scrollbar-track {background: rgba(0, 0, 0, 0.1)} * ::-webkit-scrollbar-thumb {background: rgba(255, 255, 255, 0.2)} * ::-webkit-scrollbar {width: 10px}',
       colorPicker: { appendTo: 'body' },
       assetManager: { upload: false, assets: [] },
       avoidInlineStyle: 1,

@@ -1988,7 +1988,8 @@ var g_stbServerSideProcessingIsActive = false;
             module: 'tables',
             nonce: nonce,
           },
-          headerRowsCount = $table.data('head') == 'on' ? $table.data('head-rows-count') : 0,
+          // As the page without server-side processing: a header without its own count has one row
+          headerRowsCount = $table.data('head') == 'on' ? parseInt($table.data('head-rows-count'), 10) || 1 : 0,
           footerRowsCount = $table.data('foot') == 'on' ? $table.data('foot-custom-rows-count') : 0;
         ajaxSource = {
           processing: true,
@@ -2475,11 +2476,11 @@ var g_stbServerSideProcessingIsActive = false;
 
       // Show comments on tap
       if ('ontouchstart' in window || navigator.msMaxTouchPoints) {
-        $table.parents('.supsystic-tables-wrap:first').find('td, th').on('click', self.applyMobileTableComments);
+        self.getOwnTableWrapper($table).find('td, th').on('click', self.applyMobileTableComments);
       }
 
       // Prepare Contact Form by Supsystic buttons
-      $table.parents('.supsystic-tables-wrap:first').find('th, td').each(self._contactFormBtnCellClb);
+      self.getOwnTableWrapper($table).find('th, td').each(self._contactFormBtnCellClb);
 
       // Page change callback
       $table.on('page.dt', function () {
@@ -2709,7 +2710,7 @@ var g_stbServerSideProcessingIsActive = false;
 
     vendor[appName].pageEvent = function (tableSelector) {
       var table = jQuery(tableSelector),
-        tableWrapper = table.parents('.supsystic-tables-wrap:first');
+        tableWrapper = this.getOwnTableWrapper(table);
 
       this.getRuleJSInstance(table).init();
       this.formatDataAtTable(table, true);
@@ -2770,37 +2771,57 @@ var g_stbServerSideProcessingIsActive = false;
       }
     };
 
+    // The box the plugin printed around the table: its unique id, and only while the table stands in it.
+    // Page content can have its own element with the class supsystic-tables-wrap around the table.
+    vendor[appName].getOwnTableWrapper = function ($table) {
+      $table = $table instanceof jQuery ? $table : jQuery($table);
+      var table = $table.get(0),
+        viewId = $table.attr('data-view-id'),
+        wrap = viewId ? document.getElementById('supsystic-table-' + viewId) : null,
+        container = null;
+      if (table && wrap && wrap !== table && jQuery.contains(wrap, table)) {
+        return jQuery(wrap);
+      }
+      try {
+        if (table && jQuery.fn.dataTable && jQuery.fn.dataTable.isDataTable(table)) {
+          container = jQuery(table).DataTable().table().container();
+        }
+      } catch (err) {}
+      return container ? jQuery(container) : $table;
+    };
+
     vendor[appName]._contactFormBtnCellClb = function (e) {
+      // Only the href of real links changes: the HTML of the cell is never read or written as text
       var cell = jQuery(this),
         y = cell.data('y'),
-        pair,
-        valueCell;
-      if (cell.html().indexOf('cfsPreFill') != -1) {
-        var cellHtml = cell.html().replace(/href=["|']([^"]*?)["|']/g, function (a, b) {
-          if (b.indexOf('cfsPreFill') != -1) {
-            var newB = b.split('&amp;');
-            if (newB.length) {
-              for (var i = 0; i < newB.length; i++) {
-                pair = newB[i].split('=');
-                if (pair.length && pair[1].match(/[A-Za-z]/)) {
-                  valueCell = cell.parents('tr:first').find('[data-cell-id="' + pair[1] + y + '"]');
-                  if (valueCell.length) {
-                    // The text goes into an attribute
-                    pair[1] = jQuery.trim(valueCell.html()).replace(/"/g, '&quot;');
-                  }
-                }
-                newB[i] = pair.join('=');
-              }
-              newB = newB.join('&amp;');
-              a = a.replace(b, function () {
-                return newB;
-              });
-            }
-            return a;
+        row = null;
+      cell.find('a[href*="cfsPreFill"]').each(function () {
+        var link = jQuery(this),
+          href = link.attr('data-stb-cfs-href');
+        // Keep the link as the editor made it, so that a new page of the table fills it again
+        if (typeof href !== 'string') {
+          href = link.attr('href') || '';
+          link.attr('data-stb-cfs-href', href);
+        }
+        var parts = href.split('&');
+        for (var i = 0; i < parts.length; i++) {
+          var eq = parts[i].indexOf('='),
+            column = eq === -1 ? '' : parts[i].slice(eq + 1);
+          // cfs_field=A: the value of column A in the same row
+          if (!/^[A-Za-z]+$/.test(column)) {
+            continue;
           }
-        });
-        cell.html(cellHtml);
-      }
+          row = row || cell.closest('tr');
+          var cellId = column + y,
+            valueCell = row.find('[data-cell-id]').filter(function () {
+              return this.getAttribute('data-cell-id') === cellId;
+            });
+          if (valueCell.length) {
+            parts[i] = parts[i].slice(0, eq + 1) + encodeURIComponent(jQuery.trim(valueCell.first().text()));
+          }
+        }
+        link.attr('href', parts.join('&'));
+      });
     };
 
     vendor[appName].setColumnSearch = function (table) {

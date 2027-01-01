@@ -1,4 +1,212 @@
 (function ($, app) {
+  // Product photos of the table: a click opens the photo large. The x, Esc or a click beside the photo closes it; a photo
+  // larger than the screen gets a zoom (a click on it or the button), then it is moved by scrolling or dragging.
+  (function () {
+    var box = null,
+      lastFocus = null,
+      drag = null;
+
+    function svg(paths) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + paths + '</svg>';
+    }
+
+    function stage() {
+      return box ? box.querySelector('.stbWooLb-stage') : null;
+    }
+
+    function image() {
+      return box ? box.querySelector('.stbWooLb-img') : null;
+    }
+
+    // The photo fits the screen as it is: no zoom needed
+    function measure() {
+      var img = image(),
+        st = stage();
+      if (!img || !st || !img.naturalWidth) {
+        return;
+      }
+      var fits = img.naturalWidth <= st.clientWidth - 48 && img.naturalHeight <= st.clientHeight - 120;
+      box.classList.toggle('is-fit', fits);
+      if (fits) {
+        box.classList.remove('is-zoomed');
+        img.style.width = '';
+      }
+    }
+
+    function zoom(on, clientX, clientY) {
+      var img = image(),
+        st = stage();
+      if (!img || !st || box.classList.contains('is-fit')) {
+        return;
+      }
+      var rect = img.getBoundingClientRect(),
+        rx = rect.width ? Math.min(1, Math.max(0, ((clientX === undefined ? rect.left + rect.width / 2 : clientX) - rect.left) / rect.width)) : 0.5,
+        ry = rect.height ? Math.min(1, Math.max(0, ((clientY === undefined ? rect.top + rect.height / 2 : clientY) - rect.top) / rect.height)) : 0.5;
+      // Sharp on every screen: the real pixels of the photo (fewer CSS pixels on phones), never above its own size
+      var width = Math.round(Math.max(img.naturalWidth / (window.devicePixelRatio || 1), Math.min(img.naturalWidth, rect.width * 2))),
+        height = Math.round((width * img.naturalHeight) / img.naturalWidth);
+      box.classList.toggle('is-zoomed', on);
+      img.style.width = on ? width + 'px' : '';
+      if (on) {
+        st.scrollLeft = Math.max(0, rx * width - st.clientWidth / 2);
+        st.scrollTop = Math.max(0, ry * height - st.clientHeight / 2);
+      }
+    }
+
+    function close() {
+      if (!box) {
+        return;
+      }
+      var old = box;
+      box = null;
+      old.classList.remove('is-open');
+      document.documentElement.classList.remove('stbWooLb-lock');
+      document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('resize', measure);
+      setTimeout(function () {
+        if (old.parentNode) {
+          old.parentNode.removeChild(old);
+        }
+      }, 200);
+      if (lastFocus && lastFocus.focus) {
+        lastFocus.focus();
+      }
+    }
+
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'Tab' && box) {
+        // Keep the focus on the two buttons of the viewer
+        var buttons = Array.prototype.filter.call(box.querySelectorAll('button'), function (b) {
+            return b.offsetParent !== null;
+          }),
+          i = buttons.indexOf(document.activeElement);
+        if (buttons.length) {
+          e.preventDefault();
+          buttons[(i + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length].focus();
+        }
+      }
+    }
+
+    function open(thumb) {
+      var full = thumb.getAttribute('data-full'),
+        small = thumb.querySelector('img'),
+        wrap = thumb.closest('.supsystic-tables-wrap'),
+        addon = wrap ? wrap.querySelector('.supsystic-tables-addon') : null,
+        title = thumb.getAttribute('data-title') || (small ? small.getAttribute('alt') : '') || '',
+        closeLabel = (addon && addon.getAttribute('data-label-close')) || 'Close',
+        zoomLabel = (addon && addon.getAttribute('data-label-zoom')) || 'full size';
+      if (!full) {
+        return;
+      }
+      close();
+      lastFocus = thumb;
+      box = document.createElement('div');
+      box.className = 'stbWooLb is-fit';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', title || closeLabel);
+      box.innerHTML =
+        '<div class="stbWooLb-stage"><img class="stbWooLb-img" alt="" draggable="false"></div>' +
+        '<div class="stbWooLb-tools">' +
+        '<button type="button" class="stbWooLb-btn stbWooLb-zoom">' + svg('<g class="stbWooLb-in"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-4-4"/></g><g class="stbWooLb-out"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></g>') + '</button>' +
+        '<button type="button" class="stbWooLb-btn stbWooLb-close">' + svg('<path d="M6 6l12 12M18 6L6 18"/>') + '</button>' +
+        '</div>' +
+        '<div class="stbWooLb-title"></div>';
+      box.querySelector('.stbWooLb-zoom').setAttribute('aria-label', zoomLabel);
+      box.querySelector('.stbWooLb-zoom').setAttribute('title', zoomLabel);
+      box.querySelector('.stbWooLb-close').setAttribute('aria-label', closeLabel);
+      box.querySelector('.stbWooLb-close').setAttribute('title', closeLabel);
+      box.querySelector('.stbWooLb-title').textContent = title;
+      var img = image();
+      img.setAttribute('alt', title);
+      // The small photo shows at once, the full one replaces it when it is loaded
+      if (small && (small.currentSrc || small.src)) {
+        img.src = small.currentSrc || small.src;
+      }
+      var loader = new Image();
+      loader.onload = function () {
+        if (box && image() === img) {
+          img.src = full;
+          measure();
+        }
+      };
+      loader.src = full;
+      document.body.appendChild(box);
+      document.documentElement.classList.add('stbWooLb-lock');
+      document.addEventListener('keydown', onKey, true);
+      window.addEventListener('resize', measure);
+      box.offsetWidth;
+      box.classList.add('is-open');
+      box.querySelector('.stbWooLb-close').focus();
+
+      box.addEventListener('click', function (e) {
+        if (drag && drag.moved) {
+          return;
+        }
+        if (e.target.closest('.stbWooLb-close')) {
+          close();
+        } else if (e.target.closest('.stbWooLb-zoom')) {
+          zoom(!box.classList.contains('is-zoomed'));
+        } else if (e.target === img) {
+          zoom(!box.classList.contains('is-zoomed'), e.clientX, e.clientY);
+        } else if (!box.classList.contains('is-zoomed')) {
+          close();
+        }
+      });
+      // Drag a zoomed photo with the mouse (fingers scroll it)
+      stage().addEventListener('mousedown', function (e) {
+        if (!box.classList.contains('is-zoomed') || e.button !== 0) {
+          return;
+        }
+        e.preventDefault();
+        drag = { x: e.clientX, y: e.clientY, left: stage().scrollLeft, top: stage().scrollTop, moved: false };
+      });
+      box.addEventListener('mousemove', function (e) {
+        if (!drag || !box) {
+          return;
+        }
+        var dx = e.clientX - drag.x,
+          dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) {
+          drag.moved = true;
+        }
+        stage().scrollLeft = drag.left - dx;
+        stage().scrollTop = drag.top - dy;
+      });
+    }
+
+    window.addEventListener('mouseup', function () {
+      if (drag) {
+        setTimeout(function () {
+          drag = null;
+        }, 0);
+      }
+    });
+
+    // Capture phase: the click opening a photo is not also a click on the row (responsive details, sorting)
+    document.addEventListener(
+      'click',
+      function (e) {
+        var thumb = e.target.closest ? e.target.closest('.supsystic-tables-wrap .stbWooThumb[data-full], #row-tab-woocommerce .stbWooThumb[data-full]') : null;
+        if (thumb) {
+          e.preventDefault();
+          e.stopPropagation();
+          open(thumb);
+        }
+      },
+      true
+    );
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('stbWooThumb') && e.target.hasAttribute('data-full')) {
+        e.preventDefault();
+        open(e.target);
+      }
+    });
+  })();
+
   $(document).ready(function () {
     app.WooPro = function () {
       app.WooProFrontendEvents();

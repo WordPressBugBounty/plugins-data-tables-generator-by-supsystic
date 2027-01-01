@@ -618,6 +618,7 @@
 
       function addCard(palette) {
         var design = WOO_DESIGN_PRESETS[palette.key],
+          locked = !advancedAllowed && palette.pro !== false,
           card = $('<button type="button" class="stb-design-card" aria-pressed="false"></button>');
 
         card
@@ -625,14 +626,14 @@
             'data-palette': palette.key,
             'data-collection': palette.collection,
             'data-tone': palette.tone,
-            'data-locked': advancedAllowed ? '0' : '1',
+            'data-locked': locked ? '1' : '0',
             title: palette.description || palette.name,
           })
           .append(miniTable)
           .append($('<span class="stb-design-card-label"></span>').text(palette.name))
           .append($('<span class="stb-design-card-collection"></span>').text(palette.collection));
 
-        if (!advancedAllowed) {
+        if (locked) {
           card.addClass('stb-design-locked').attr('title', panel.attr('data-label-locked'));
           card.find('.stb-design-card-label').append($('<small></small>').text(panel.attr('data-label-pro')));
         }
@@ -653,6 +654,7 @@
           }
         );
 
+        palette.locked = locked;
         palette.card = card;
         gallery.append(card);
       }
@@ -668,7 +670,8 @@
         $.each(palettes, function (index, palette) {
           var same = true;
 
-          $.each(WOO_DESIGN_PRESETS[palette.key], function (key, value) {
+          // A classic palette is compared by its own colors: tables made by the wizard keep the defaults for the rest
+          $.each(palette.design || WOO_DESIGN_PRESETS[palette.key], function (key, value) {
             if (typeof values[key] !== 'undefined' && String(values[key]).toLowerCase() !== String(value).toLowerCase()) {
               same = false;
               return false;
@@ -686,6 +689,11 @@
 
       function syncSelection() {
         var current = matchingPalette();
+
+        // The free version sends the design fields only for a free palette (disabled fields are not sent)
+        if (!advancedAllowed) {
+          wooForm.find('[data-design-key]').prop('disabled', !(current && !current.locked));
+        }
 
         gallery.find('.stb-design-card').attr('aria-pressed', 'false');
         if (current) {
@@ -730,8 +738,18 @@
         var presetKey = 'classic_' + key;
 
         WOO_DESIGN_PRESETS[presetKey] = buildWooDesignPreset(palette.design);
-        palettes.push({ key: presetKey, name: palette.name, collection: palette.collection, tone: palette.tone, description: palette.description });
+        palettes.push({ key: presetKey, name: palette.name, collection: palette.collection, tone: palette.tone, description: palette.description, pro: palette.pro !== false, design: palette.design });
       });
+      // The free version shows its free palettes first
+      if (!advancedAllowed) {
+        palettes = $.grep(palettes, function (palette) {
+          return palette.pro === false;
+        }).concat(
+          $.grep(palettes, function (palette) {
+            return palette.pro !== false;
+          })
+        );
+      }
       $.each(palettes, function (index, palette) {
         addCard(palette);
         if ($.inArray(palette.collection, collections) === -1) {
@@ -780,9 +798,17 @@
         }
       });
       enabledInput.on('change ifChanged', function () {
-        if (!applying) {
-          syncSelection();
+        if (applying) {
+          return;
         }
+        // Free version: turning the design on takes the first free palette
+        var current = matchingPalette(),
+          firstFree = gallery.find('.stb-design-card[data-locked="0"]').first();
+        if (!advancedAllowed && enabledInput.is(':checked') && !(current && !current.locked) && firstFree.length) {
+          firstFree.trigger('click');
+          return;
+        }
+        syncSelection();
       });
 
       search.on('input search', filterCards).on('keydown', function (e) {
@@ -1290,6 +1316,8 @@
         columnNameHtml = wrapper.find('.content'),
         columnSlug = wrapper.attr('data-slug') || '',
         isPriceColumn = columnSlug === 'price',
+        isThumbnailColumn = columnSlug === 'thumbnail',
+        currentImageSize = $.trim(wrapper.attr('data-image-size') || ''),
         showColumn = wrapper.attr('data-nice-name-display') === '1' ? true : false,
         originalName = wrapper.attr('data-name'),
         currentDisplayName = $.trim(wrapper.attr('data-nice-name') || ''),
@@ -1313,7 +1341,9 @@
         dialogDisableSorting = dialogHtml.find('.stColumnDisableSortingInput'),
         dialogHideSearchInputLabel = dialogHtml.find('.stPropertiesHideSearchInputLabel'),
         dialogShowPriceSearchInputs = dialogHtml.find('.stColumnShowPriceSearchInputsInput'),
-        dialogShowPriceSearchInputsLabel = dialogHtml.find('.stPropertiesPriceSearchInputsLabel');
+        dialogShowPriceSearchInputsLabel = dialogHtml.find('.stPropertiesPriceSearchInputsLabel'),
+        dialogImageSize = dialogHtml.find('.stColumnImageSizeInput'),
+        dialogImageSizeLabel = dialogHtml.find('.stPropertiesImageSizeLabel');
 
       dialogInput.attr('placeholder', originalName);
       dialogInput.val(currentDisplayName !== '' ? currentDisplayName : showColumn ? $.trim(columnNameHtml.text()) : '');
@@ -1331,6 +1361,8 @@
       syncDialogCheckbox(dialogShowPriceSearchInputs, showPriceSearchInputs, !advancedAllowed || !isPriceColumn);
       toggleDialogOption(dialogHideSearchInputLabel, dialogHideSearchInput, !isPriceColumn);
       toggleDialogOption(dialogShowPriceSearchInputsLabel, dialogShowPriceSearchInputs, isPriceColumn);
+      dialogImageSize.val($.inArray(currentImageSize, ['small', 'large']) !== -1 ? currentImageSize : '');
+      toggleDialogOption(dialogImageSizeLabel, dialogImageSize, isThumbnailColumn);
 
       var $dialog = dialogHtml.dialog({
         width: 460,
@@ -1352,6 +1384,7 @@
               hideSearchInputChecked = dialogHideSearchInput.is(':checked'),
               disableSortingChecked = dialogDisableSorting.is(':checked'),
               showPriceSearchInputsChecked = dialogShowPriceSearchInputs.is(':checked'),
+              imageSize = isThumbnailColumn ? $.trim(dialogImageSize.val()) : '',
               textAlign = advancedAllowed ? $.trim(dialogTextAlign.val()) : '',
               verticalAlign = advancedAllowed ? $.trim(dialogVerticalAlign.val()) : '',
               maxWidthInput = $.trim(dialogMaxWidth.val()),
@@ -1375,6 +1408,7 @@
             wrapper.attr('data-text-align', advancedAllowed && $.inArray(textAlign, ['left', 'center', 'right']) !== -1 ? textAlign : '');
             wrapper.attr('data-vertical-align', advancedAllowed && $.inArray(verticalAlign, ['top', 'middle', 'bottom']) !== -1 ? verticalAlign : '');
             wrapper.attr('data-show-price-search-inputs', advancedAllowed && isPriceColumn && showPriceSearchInputsChecked ? '1' : '0');
+            wrapper.attr('data-image-size', $.inArray(imageSize, ['small', 'large']) !== -1 ? imageSize : '');
 
             _thisObj.saveProperties();
 
@@ -1418,6 +1452,7 @@
         template.attr('data-text-align', '');
         template.attr('data-vertical-align', '');
         template.attr('data-show-price-search-inputs', '0');
+        template.attr('data-image-size', '');
         template.attr('data-slug', slug);
         template.find('.content').text(name);
         propertiesWrapp.append(template);
@@ -1442,6 +1477,7 @@
       var textAlignAttr = $.trim(el.attr('data-text-align') || '');
       var verticalAlignAttr = $.trim(el.attr('data-vertical-align') || '');
       var showPriceSearchInputsAttr = el.attr('data-show-price-search-inputs');
+      var imageSizeAttr = $.trim(el.attr('data-image-size') || '');
       var valueToPush = {};
       valueToPush['id'] = el.attr('data-id');
       valueToPush['display_name'] = el.attr('data-nice-name');
@@ -1455,6 +1491,7 @@
       valueToPush['text_align'] = advancedAllowed && $.inArray(textAlignAttr, ['left', 'center', 'right']) !== -1 ? textAlignAttr : '';
       valueToPush['vertical_align'] = advancedAllowed && $.inArray(verticalAlignAttr, ['top', 'middle', 'bottom']) !== -1 ? verticalAlignAttr : '';
       valueToPush['show_price_search_inputs'] = advancedAllowed && slug === 'price' && showPriceSearchInputsAttr === '1' ? 1 : 0;
+      valueToPush['image_size'] = slug === 'thumbnail' && $.inArray(imageSizeAttr, ['small', 'large']) !== -1 ? imageSizeAttr : '';
       valueToPush['slug'] = slug;
       optArr.push(valueToPush);
 

@@ -6,7 +6,7 @@
       <div class="dtMtxSectionInner">
         <div class="dtSectionLabel">{{ translate('Free vs Pro') }}</div>
         <h2 class="dtMtxSectionTitle">{{ translate('Everything in the Box — and Exactly What Pro Adds') }}</h2>
-        <div class="dtMtxSectionSubtitle">{# translators: %s: number of capabilities, e.g. 54+ #}{{ translate('%s capabilities, compared line by line and checked against the plugin itself.')|format('54+') }}</div>
+        <div class="dtMtxSectionSubtitle">{# translators: %s: number of capabilities, e.g. 54+ #}{{ translate('%s capabilities, compared line by line and checked against the plugin itself.')|format('57+') }}</div>
         <div class="dtMtxScore">
           <div class="dtMtxPlan">
             <div class="dtMtxPlanTop">
@@ -17,8 +17,8 @@
                   <circle class="dtMtxRingFill" cx="46" cy="46" r="40"></circle>
                 </svg>
                 <div class="dtMtxRingLabel">
-                  <span class="dtMtxRingNum" data-count="28">28</span>
-                  <span class="dtMtxRingOf">{# translators: %d: number of capabilities #}{{ translate('of %d')|format(54) }}</span>
+                  <span class="dtMtxRingNum" data-count="30">30</span>
+                  <span class="dtMtxRingOf">{# translators: %d: number of capabilities #}{{ translate('of %d')|format(57) }}</span>
                 </div>
               </div>
               <div>
@@ -37,8 +37,8 @@
                   <circle class="dtMtxRingFill" cx="46" cy="46" r="40"></circle>
                 </svg>
                 <div class="dtMtxRingLabel">
-                  <span class="dtMtxRingNum" data-count="54">54</span>
-                  <span class="dtMtxRingOf">{# translators: %d: number of capabilities #}{{ translate('of %d')|format(54) }}</span>
+                  <span class="dtMtxRingNum" data-count="57">57</span>
+                  <span class="dtMtxRingOf">{# translators: %d: number of capabilities #}{{ translate('of %d')|format(57) }}</span>
                 </div>
               </div>
               <div>
@@ -62,9 +62,9 @@
           <div class="dtMtxControls">
             <div class="dtMtxControlsTitle">{{ translate('Full feature comparison') }}</div>
             <div class="dtMtxFilters" role="group" aria-label="{{ translate('Filter the comparison') }}">
-              <button type="button" class="dtMtxFilter dtMtxFilterActive" data-dt-tier-filter="all">{# translators: %d: number of capabilities #}{{ translate('All %d')|format(54) }}</button>
-              <button type="button" class="dtMtxFilter" data-dt-tier-filter="free">{# translators: %d: number of capabilities #}{{ translate('In Free (%d)')|format(28) }}</button>
-              <button type="button" class="dtMtxFilter" data-dt-tier-filter="pro">{# translators: %d: number of capabilities #}{{ translate('Pro only (%d)')|format(26) }}</button>
+              <button type="button" class="dtMtxFilter dtMtxFilterActive" data-dt-tier-filter="all">{# translators: %d: number of capabilities #}{{ translate('All %d')|format(57) }}</button>
+              <button type="button" class="dtMtxFilter" data-dt-tier-filter="free">{# translators: %d: number of capabilities #}{{ translate('In Free (%d)')|format(30) }}</button>
+              <button type="button" class="dtMtxFilter" data-dt-tier-filter="pro">{# translators: %d: number of capabilities #}{{ translate('Pro only (%d)')|format(27) }}</button>
             </div>
           </div>
           <div class="dtMtxTable">
@@ -87,8 +87,8 @@
                 &#32;{{ translate('Tables & editing') }}
               </div>
               <div class="dtMtxGroupMeter">
-                <span class="dtMtxGroupBar"><span class="dtMtxGroupBarFill" style="width:64%"></span></span>
-                <span class="dtMtxGroupCount">{# translators: %1$d: capabilities in the free version, %2$d: all capabilities of the group #}{{ translate('<b>%1$d</b> of %2$d in Free')|format(7, 11)|raw }}</span>
+                <span class="dtMtxGroupBar"><span class="dtMtxGroupBarFill" style="width:67%"></span></span>
+                <span class="dtMtxGroupCount">{# translators: %1$d: capabilities in the free version, %2$d: all capabilities of the group #}{{ translate('<b>%1$d</b> of %2$d in Free')|format(8, 12)|raw }}</span>
               </div>
             </div>
             <div class="dtMtxRow" data-dt-tier="free">
@@ -126,6 +126,11 @@
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
+            <div class="dtMtxRow" data-dt-tier="free">
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Style palettes') }}<span class="dtMtxHint">{{ translate('One click for your table, filters and buttons. Every color stays editable.') }}</span></div>
+              <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxVal">5</span></div>
+              <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxVal">110</span></div>
+            </div>
             <div class="dtMtxRow" data-dt-tier="pro">
               <div class="dtMtxCell dtMtxCellFeature">{{ translate('Edit column headers') }}</div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxNo"><svg><use href="#dtIconNo"/></svg></span></div>
@@ -142,7 +147,7 @@
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
             <div class="dtMtxRow" data-dt-tier="pro">
-              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Table history') }}<span class="dtMtxHint">{{ translate('Restore an earlier version of a table') }}</span></div>
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Table history') }}<span class="dtMtxHint">{{ translate('Every signed-in user can keep an own copy of the table data. All copies are on the Table History tab.') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxNo"><svg><use href="#dtIconNo"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
@@ -153,8 +158,8 @@
                 &#32;{{ translate('Front-end display') }}
               </div>
               <div class="dtMtxGroupMeter">
-                <span class="dtMtxGroupBar"><span class="dtMtxGroupBarFill" style="width:50%"></span></span>
-                <span class="dtMtxGroupCount">{# translators: %1$d: capabilities in the free version, %2$d: all capabilities of the group #}{{ translate('<b>%1$d</b> of %2$d in Free')|format(6, 12)|raw }}</span>
+                <span class="dtMtxGroupBar"><span class="dtMtxGroupBarFill" style="width:46%"></span></span>
+                <span class="dtMtxGroupCount">{# translators: %1$d: capabilities in the free version, %2$d: all capabilities of the group #}{{ translate('<b>%1$d</b> of %2$d in Free')|format(6, 13)|raw }}</span>
               </div>
             </div>
             <div class="dtMtxRow" data-dt-tier="free">
@@ -185,6 +190,11 @@
             <div class="dtMtxRow" data-dt-tier="free">
               <div class="dtMtxCell dtMtxCellFeature">{{ translate('Accessible HTML table markup') }}<span class="dtMtxHint">{{ translate('Real <table> elements, keyboard-navigable') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
+              <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
+            </div>
+            <div class="dtMtxRow" data-dt-tier="pro">
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Column Filters') }}<span class="dtMtxHint">{{ translate('Choose a filter for each column: dropdown, multi-select, buttons, number range, date or time.') }}</span></div>
+              <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxNo"><svg><use href="#dtIconNo"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
             <div class="dtMtxRow" data-dt-tier="pro">
@@ -224,12 +234,17 @@
                 &#32;{{ translate('Data sources & import') }}
               </div>
               <div class="dtMtxGroupMeter">
-                <span class="dtMtxGroupBar"><span class="dtMtxGroupBarFill" style="width:29%"></span></span>
-                <span class="dtMtxGroupCount">{# translators: %1$d: capabilities in the free version, %2$d: all capabilities of the group #}{{ translate('<b>%1$d</b> of %2$d in Free')|format(2, 7)|raw }}</span>
+                <span class="dtMtxGroupBar"><span class="dtMtxGroupBarFill" style="width:38%"></span></span>
+                <span class="dtMtxGroupCount">{# translators: %1$d: capabilities in the free version, %2$d: all capabilities of the group #}{{ translate('<b>%1$d</b> of %2$d in Free')|format(3, 8)|raw }}</span>
               </div>
             </div>
             <div class="dtMtxRow" data-dt-tier="free">
               <div class="dtMtxCell dtMtxCellFeature">{{ translate('Manual entry & paste from spreadsheet') }}</div>
+              <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
+              <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
+            </div>
+            <div class="dtMtxRow" data-dt-tier="free">
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Import tables') }}<span class="dtMtxHint">{{ translate('Tables are found right in your database, even when the other plugin is switched off. For now tables can be imported from Ninja Tables.') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
@@ -244,12 +259,12 @@
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
             <div class="dtMtxRow" data-dt-tier="pro">
-              <div class="dtMtxCell dtMtxCellFeature"><a href="https://supsystic.com/feature/database-source/" target="_blank" rel="noopener">{{ translate('MySQL, PostgreSQL & SQLite source') }}</a><span class="dtMtxHint">{{ translate('Build a table from a query') }}</span></div>
+              <div class="dtMtxCell dtMtxCellFeature"><a href="https://supsystic.com/feature/database-source/" target="_blank" rel="noopener">{{ translate('MySQL and PostgreSQL') }}</a><span class="dtMtxHint">{{ translate('Build a table from a query') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxNo"><svg><use href="#dtIconNo"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
             <div class="dtMtxRow" data-dt-tier="pro">
-              <div class="dtMtxCell dtMtxCellFeature">{{ translate('(S)FTP scheduled sync') }}</div>
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('FTP source') }}<span class="dtMtxHint">{{ translate('FTP and FTPS, passive mode') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxNo"><svg><use href="#dtIconNo"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
@@ -275,7 +290,7 @@
               </div>
             </div>
             <div class="dtMtxRow" data-dt-tier="free">
-              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Drag-and-drop pricing table editor') }}<span class="dtMtxHint">{{ translate('Columns, rows and cells you arrange by hand') }}</span></div>
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Drag-and-drop pricing table editor') }}<span class="dtMtxHint">{{ translate('Drag an element into the table') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
@@ -295,7 +310,7 @@
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
             <div class="dtMtxRow" data-dt-tier="free">
-              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Images, video, icons & tooltips in cells') }}</div>
+              <div class="dtMtxCell dtMtxCellFeature">{{ translate('Blocks') }}<span class="dtMtxHint">{{ translate('Combine headings, prices, crossed prices, badges, features, icons, images, video, countdowns, buttons and nested content in each plan.') }}</span></div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
               <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxYes"><svg><use href="#dtIconYes"/></svg></span></div>
             </div>
@@ -307,7 +322,7 @@
             <div class="dtMtxRow" data-dt-tier="free">
               <div class="dtMtxCell dtMtxCellFeature">{{ translate('Preset templates') }}</div>
               <div class="dtMtxCell dtMtxCellFree"><span class="dtMtxVal">{{ translate('Basic set') }}</span></div>
-              <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxVal">{# translators: %s: number of templates, e.g. 40+ #}{{ translate('%s templates')|format('40+') }}</span></div>
+              <div class="dtMtxCell dtMtxCellPro"><span class="dtMtxVal">{# translators: %s: number of templates, e.g. 40+ #}{{ translate('%s templates')|format('100+') }}</span></div>
             </div>
             <div class="dtMtxRow" data-dt-tier="pro">
               <div class="dtMtxCell dtMtxCellFeature">{{ translate('Monthly / yearly switch toggle') }}<span class="dtMtxHint">{{ translate('Two price sets on one table, the visitor picks the period') }}</span></div>
@@ -450,7 +465,7 @@
           </div>
         </div>
         <div class="dtMtxNote">
-          {# translators: %s: number of capabilities, e.g. 54+ #}{{ translate('Every Pro license unlocks <b>all %s capabilities</b> — tiers differ only in how many sites they cover.')|format('54+')|raw }}<br>{{ translate('Pro is a superset of Free: nothing you build on the free version has to be rebuilt after upgrading.') }}
+          {# translators: %s: number of capabilities, e.g. 54+ #}{{ translate('Every Pro license unlocks <b>all %s capabilities</b> — tiers differ only in how many sites they cover.')|format('57+')|raw }}<br>{{ translate('Pro is a superset of Free: nothing you build on the free version has to be rebuilt after upgrading.') }}
         </div>
       </div>
     </div>
@@ -464,7 +479,7 @@
       <div class="dtPrsIncluded">
         <div class="dtPrsIncludedIcon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></div>
         <div>
-          <div class="dtPrsIncludedTitle">{# translators: %s: number of capabilities, e.g. 54+ #}{{ translate('Every tier unlocks the same %s capabilities')|format('54+') }}</div>
+          <div class="dtPrsIncludedTitle">{# translators: %s: number of capabilities, e.g. 54+ #}{{ translate('Every tier unlocks the same %s capabilities')|format('57+') }}</div>
           <div class="dtPrsIncludedText">{{ translate('Personal, Multi-site and Agency differ in one thing only: how many sites the licence covers. Nothing is held back for a higher plan — live data sources, front-end editing, import and export, charts and the WooCommerce product table are in all three. AI control of your tables over MCP is included in every tier as well.') }}</div>
         </div>
       </div>

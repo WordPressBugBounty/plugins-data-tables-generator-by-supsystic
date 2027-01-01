@@ -99,9 +99,10 @@
       var pages = totalPages(),
         from = state.recordsTotal ? (state.page - 1) * state.perPage + 1 : 0,
         to = Math.min(state.page * state.perPage, state.recordsTotal),
-        $numbers = $('#dtgs-page-numbers').empty();
+        // The same pagination above and below the list
+        $numbers = $section.find('.dtgs-page-numbers').empty();
 
-      $('#dtgs-pagination-info').text(from + '–' + to + ' / ' + state.recordsTotal);
+      $section.find('.dtgs-pagination-info').text(from + '–' + to + ' / ' + state.recordsTotal);
 
       $.each(getPageItems(pages, state.page), function (_, item) {
         if (typeof item === 'string') {
@@ -122,7 +123,7 @@
 
       $section.find('.dtgs-page-btn[data-page-action="prev"]').prop('disabled', state.page <= 1);
       $section.find('.dtgs-page-btn[data-page-action="next"]').prop('disabled', state.page >= pages);
-      $('#dtgs-per-page').val(String(state.perPage));
+      $section.find('.dtgs-per-page').val(String(state.perPage));
     }
 
     function selectedIds() {
@@ -163,7 +164,7 @@
 
       if (!loading) {
         $('#ddtTableTblSearchTxt').prop('disabled', false);
-        $('#dtgs-per-page').prop('disabled', false);
+        $section.find('.dtgs-per-page').prop('disabled', false);
         $('#import-group').prop('disabled', false);
         updateSelection();
         updatePagination();
@@ -255,8 +256,20 @@
       }
     });
 
+    // A page picked below the list shows the new page from its top
+    function toListTop(element) {
+      if (!$(element).closest('.dtgs-pagination-bottom').length) {
+        return;
+      }
+      var top = $section.offset().top - ($('#wpadminbar').outerHeight() || 0) - 70;
+      if ($(window).scrollTop() > top) {
+        $('html, body').animate({ scrollTop: Math.max(0, top) }, 200);
+      }
+    }
+
     $section.on('click', '.dtgs-page-btn', function () {
       var action = $(this).attr('data-page-action');
+      toListTop(this);
 
       if (action === 'prev' && state.page > 1) {
         state.page -= 1;
@@ -270,12 +283,13 @@
     $section.on('click', '.dtgs-page-number', function () {
       var page = parseInt($(this).attr('data-page'), 10);
       if (page && page !== state.page) {
+        toListTop(this);
         state.page = page;
         fetchAndRender();
       }
     });
 
-    $('#dtgs-per-page').on('change', function () {
+    $section.on('change', '.dtgs-per-page', function () {
       state.perPage = parseInt($(this).val(), 10) || 20;
       state.page = 1;
       fetchAndRender();
@@ -338,9 +352,44 @@
       removeTables([parseInt($(this).attr('data-table-id'), 10)], $(this));
     });
 
+    // A click on a code selects it and copies it; the button next to it copies it too
+    function copyCode(input, $button) {
+      var done = function () {
+        if (!$button || !$button.length) {
+          return;
+        }
+        if (!$button.data('dtgsTitle')) {
+          $button.data('dtgsTitle', $button.attr('title'));
+        }
+        clearTimeout($button.data('dtgsTimer'));
+        $button.addClass('is-copied').attr('title', $button.attr('data-copied'));
+        $button.data(
+          'dtgsTimer',
+          setTimeout(function () {
+            $button.removeClass('is-copied').attr('title', $button.data('dtgsTitle'));
+          }, 1600)
+        );
+      };
+
+      input.focus();
+      input.select();
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(input.value).then(done, function () {
+          if (document.execCommand('copy')) {
+            done();
+          }
+        });
+      } else if (document.execCommand('copy')) {
+        done();
+      }
+    }
+
     $tbody.on('click', '.dtgs-copy-code', function () {
-      this.focus();
-      this.select();
+      copyCode(this, $(this).siblings('.dtgs-code-copy'));
+    });
+
+    $tbody.on('click', '.dtgs-code-copy', function () {
+      copyCode($(this).siblings('.dtgs-copy-code')[0], $(this));
     });
 
     $('.pro-notify[data-dialog]').each(function () {

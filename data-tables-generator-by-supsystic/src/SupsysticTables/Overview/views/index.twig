@@ -1,276 +1,248 @@
 {% extends 'layout.twig' %}
-
-{% block header %}
-    <nav id="supsystic-breadcrumbs" class="supsystic-breadcrumbs">
-        <a href="{{ environment.generateUrl('tables') }}">{{ translate('Tables') }}</a>
-        <i class="fa fa-angle-right"></i>
-        <a href="{{ environment.generateUrl('overview') }}">{{ translate('Overview') }}</a>
-    </nav>
-{% endblock %}
+{# Overview: what to make, what was made last, what the plugin can do; little text. The same page as the Overview of
+   Photo Gallery by Supsystic. Free keeps the Free vs PRO matrix and the plans (partials/pro-offer.twig). The light or
+   dark look is the one of the plugin (data-dtgs-theme of .supsystic-plugin). The moving pictures: assets/js/overview.js. #}
 
 {% block content %}
     {% set isPro = environment.isPro() %}
-    {% set proUrl = build_pro_url({ 'utm_medium': 'overview', 'utm_campaign': 'tables' }) %}
-    {% set dataProUrl = build_pro_url({ 'utm_medium': 'overview', 'utm_campaign': 'unlock_pro', 'utm_content': 'data_tables_suite' }) %}
-    {% set pricingProUrl = build_pro_url({ 'utm_medium': 'overview', 'utm_campaign': 'unlock_pro', 'utm_content': 'pricing_tables_suite' }) %}
-    {% set wooProUrl = build_pro_url({ 'utm_medium': 'overview', 'utm_campaign': 'unlock_pro', 'utm_content': 'woocommerce_tables_suite' }) %}
+    {% set listUrl = environment.generateUrl('tables') %}
+    {% set kinds = {'data': translate('Data Table'), 'pricing': translate('Pricing Table'), 'woo': translate('WooCommerce Product Table')} %}
+    {% set icons = {'data': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.75h18M9 9.5V20"/>', 'pricing': '<rect x="3" y="6" width="5.5" height="12" rx="1.5"/><rect x="9.25" y="3.5" width="5.5" height="17" rx="1.5"/><rect x="15.5" y="6" width="5.5" height="12" rx="1.5"/>', 'woo': '<path d="M6 7h13l-1.4 7.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.6 4H3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>'} %}
+    {# small product pictures of the drawn shop tables: flat glyphs on a tinted tile (no photos) #}
+    {% set prod = {
+        'shirt': '<path d="M8.6 3.5 4 5.8l1.9 4 1.8-.8V20.5h8.6V9l1.8.8 1.9-4-4.6-2.3c-.5 1.3-1.8 2.2-3.4 2.2s-2.9-.9-3.4-2.2z"/><path class="s" d="M12 5.7v14.8"/>',
+        'bag': '<path class="s" d="M9 9.5V7.2a3 3 0 0 1 6 0v2.3"/><path d="M5.2 9h13.6l-1.1 11.5H6.3z"/>',
+        'cap': '<circle cx="12" cy="4.6" r="2.1"/><path d="M4.5 16a7.5 7.5 0 0 1 15 0z"/><rect x="3.6" y="15.6" width="16.8" height="4" rx="1.4"/>',
+        'pack': '<path d="M7 5.5h10l1.2 15H5.8z"/><path class="s" d="M7 5.5 8.6 3h6.8L17 5.5M9.5 11.5h5"/>',
+        'leaf': '<path d="M4.5 19.5C4.5 10.6 10.1 5 19.5 4.5c0 9.4-5.6 15-15 15z"/><path class="s" d="M5.5 18.5 15 9"/>',
+        'bean': '<ellipse cx="12" cy="12" rx="6.2" ry="8.2" transform="rotate(35 12 12)"/><path class="s" d="M9.2 17.2c2.6-1.6 1.6-5.4 2.8-7.2s3-2.4 3.6-4"/>',
+        'cup': '<path d="M4.5 9.5h11.5v4.8a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-5-5z"/><path class="s" d="M16 11h1.6a2.3 2.3 0 0 1 0 4.6H16M8 3.5c-.8 1 .8 1.8 0 3M11.5 3.5c-.8 1 .8 1.8 0 3"/>'
+    } %}
+    {% set arrow %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{% endset %}
 
-    <div class="dtgs-overview">
-        <section class="dtgs-overview-hero">
-            <div class="dtgs-overview-hero-copy">
-                <div class="dtgs-overview-kicker">
-                    <img src="{{ DTGS_PLUGIN_URL }}/src/SupsysticTables/Overview/assets/img/plugin-icon.png" alt="">
-                    <span>{{ isPro ? 'Data Tables PRO by Supsystic' : 'Data Tables by Supsystic' }}</span>
-                </div>
-                <h1>{{ translate('Turn WordPress data into tables that work for your visitors.') }}</h1>
-                <p>{{ translate('Create responsive data grids, visual pricing offers and live WooCommerce catalogs from one familiar workspace. Import existing data, style every detail and publish anywhere with a shortcode, Gutenberg block or Elementor widget.') }}</p>
-                <div class="dtgs-overview-actions">
-                    <a class="button button-primary button-hero dtgs-overview-create-table" href="#add"><i class="fa fa-plus"></i> &#32;{{ translate('Create table') }}</a>
-                    <a class="button button-secondary button-hero" href="{{ environment.generateUrl('tables') }}"><i class="fa fa-table"></i> &#32;{{ translate('View tables') }}</a>
-                    {% if not isPro %}
-                        <a class="button button-secondary button-hero dtgs-overview-pro-button" href="{{ proUrl }}" target="_blank" rel="noopener"><i class="fa fa-star"></i> &#32;{{ translate('Unlock PRO') }}</a>
-                    {% endif %}
-                </div>
-                <div class="dtgs-overview-trust">
-                    <span><i class="fa fa-check"></i> &#32;{{ translate('No code required') }}</span>
-                    <span><i class="fa fa-check"></i> &#32;{{ translate('Responsive by design') }}</span>
-                    <span><i class="fa fa-check"></i> &#32;{{ translate('WordPress native') }}</span>
-                </div>
-            </div>
+    <div class="dtgs-ov" data-dtgs-ov>
 
-            <div class="dtgs-overview-hero-media">
-                {% include '@overview/partials/classic-demo.twig' %}
-            </div>
-        </section>
-
-        {% if isPro %}
-            <section class="dtgs-overview-license-banner">
-                <div class="dtgs-overview-license-banner-aside" aria-hidden="true"><i class="fa fa-check-circle"></i><strong>PRO</strong><span>{{ translate('toolkit active') }}</span></div>
-                <div class="dtgs-overview-license-banner-content">
-                    <span class="dtgs-overview-pill">{{ translate('PRO enabled') }}</span>
-                    <h2>{{ translate('Your complete table toolkit is active.') }}</h2>
-                    <p>{{ translate('Advanced data sources, exports, frontend editing, charts, pricing experiences and WooCommerce catalog controls are ready to use.') }}</p>
-                    <a class="button button-primary" href="{{ environment.generateUrl('tables') }}"><i class="fa fa-arrow-right"></i> &#32;{{ translate('Open your tables') }}</a>
+        {# ---------------------------------------------------------------- What's new in the latest version (readme.txt) #}
+        {% if changelog and not newsClosed %}
+            {% set news = changelog|first %}
+            <section class="dtgs-ov-wn" data-dtgs-ov-wn data-version="{{ news.version|e('html_attr') }}" data-ajax-url="{{ ajaxUrl|e('html_attr') }}" data-nonce="{{ nonce|e('html_attr') }}">
+                <div class="dtgs-ov-wn-bar">
+                    <span class="dtgs-ov-wn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span>
+                    <button type="button" class="dtgs-ov-wn-tg" data-dtgs-ov-wn-toggle aria-expanded="false" aria-controls="dtgs-ov-wn-body">
+                        {# translators: %s: version number #}
+                        <span class="dtgs-ov-wn-t"><b>{{ translate("What's new in %s")|format(news.version) }}</b>{% if news.summary %}<span>{{ news.summary }}</span>{% endif %}</span>
+                        <span class="dtgs-ov-wn-more"><i class="is-show">{{ translate('Show') }}</i><i class="is-hide">{{ translate('Hide') }}</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <button type="button" class="dtgs-ov-wn-x" data-dtgs-ov-wn-close aria-label="{{ translate('Close')|e('html_attr') }}" title="{{ translate('Close')|e('html_attr') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                </div>
+                <div class="dtgs-ov-wn-body" id="dtgs-ov-wn-body" hidden>
+                    <ul class="dtgs-ov-news-list">
+                        {% for item in news.items %}<li>{% if item.tag %}<i class="is-{{ item.key }}">{{ item.tag }}</i>{% endif %}<span>{{ item.text }}</span></li>{% endfor %}
+                    </ul>
+                    {% if changelog|length > 1 %}<button type="button" class="dtgs-ov-wn-all" data-dtgs-ov-news>{{ translate('Earlier versions') }} →</button>{% endif %}
                 </div>
             </section>
         {% endif %}
 
-        {# The sidebar starts after the plans: what comes before it uses the whole width #}
-        <section class="dtgs-overview-wide">
-            <div class="dtgs-overview-section-heading">
-                <div><span class="dtgs-overview-pill">{{ translate('Three builders. One plugin.') }}</span><h2>{{ translate('Choose the right table for every job.') }}</h2></div>
-                <p>{{ translate('From a small comparison to a live catalog with thousands of products.') }}</p>
+        {# ---------------------------------------------------------------- the top #}
+        <section class="dtgs-ov-hero">
+            <div class="dtgs-ov-hero-text">
+                {% if isPro and license and license.state == 'active' %}
+                    <a class="dtgs-ov-chip is-pro" href="{{ license.url|e('html_attr') }}"><span class="dtgs-ov-dot"></span>{{ license.text }}</a>
+                {% elseif isPro and license and license.state in ['grace', 'expired'] %}
+                    <a class="dtgs-ov-chip is-warn" href="{{ license.url|e('html_attr') }}"><span class="dtgs-ov-dot"></span>{{ translate('Renew your PRO license') }}</a>
+                {% else %}
+                    <span class="dtgs-ov-chip"><span class="dtgs-ov-dot"></span>Data Tables by Supsystic</span>
+                {% endif %}
+                {# translators: %1$s and %2$s wrap the word that is drawn in color #}
+                <h1>{{ translate('Tables that make data %1$sclear%2$s.')|e|format('<em>', '</em>')|raw }}</h1>
+                <p>{{ translate('Data, pricing and WooCommerce tables with ready designs, charts and a live preview.') }}</p>
+                <div class="dtgs-ov-acts">
+                    <a class="dtgs-ov-btn is-main create-table" href="#add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ translate('New table') }}</a>
+                    <a class="dtgs-ov-btn" href="#add-pricing">{{ translate('New pricing table') }}</a>
+                </div>
+                <div class="dtgs-ov-meta">
+                    <a href="{{ listUrl|e('html_attr') }}"><b>{{ counts.all|number_format }}</b>{{ translate('Tables') }}</a>
+                    <a href="{{ listUrl|e('html_attr') }}"><b>{{ counts.pricing|number_format }}</b>{{ translate('Pricing tables') }}</a>
+                    <a href="{{ listUrl|e('html_attr') }}"><b>{{ counts.woo|number_format }}</b>{{ translate('Product tables') }}</a>
+                </div>
             </div>
-
-            <div class="dtgs-overview-product-grid">
-                <article class="dtgs-overview-product-card is-data">
-                    <div class="dtgs-overview-product-icon"><i class="fa fa-table"></i></div>
-                    <div class="dtgs-overview-product-title"><span>Data Tables</span><small>{{ translate('Structured data, reports and directories') }}</small></div>
-                    <div class="dtgs-overview-product-preview is-table"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                    <ul>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Spreadsheet-style visual editor') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Search, sorting, pagination and filters') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Formulas, charts and conditional formatting') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Excel, CSV, Google Sheets, SQL and database sources') }}</li>
-                    </ul>
-                    <a href="#dtgs-data-suite">{{ translate('Explore Data Tables') }} <i class="fa fa-arrow-down"></i></a>
-                </article>
-
-                <article class="dtgs-overview-product-card is-pricing">
-                    <div class="dtgs-overview-product-icon"><i class="fa fa-columns"></i></div>
-                    <div class="dtgs-overview-product-title"><span>{{ translate('Pricing Tables') }}</span><small>{{ translate('Plans, packages and conversion-focused offers') }}</small></div>
-                    <div class="dtgs-overview-product-preview is-pricing"><span><b>$19</b></span><span class="is-featured"><b>$49</b></span><span><b>$99</b></span></div>
-                    <ul>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Visual drag-and-drop builder') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{# translators: %s: number of templates, e.g. 100+ #}{{ translate('%s polished responsive templates')|format('100+') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Monthly, annual and custom switchers') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('AJAX loading and WooCommerce cart actions') }}</li>
-                    </ul>
-                    <a href="#dtgs-pricing-suite">{{ translate('Explore Pricing Tables') }} <i class="fa fa-arrow-down"></i></a>
-                </article>
-
-                <article class="dtgs-overview-product-card is-woo">
-                    <div class="dtgs-overview-product-icon"><i class="fa fa-shopping-cart"></i></div>
-                    <div class="dtgs-overview-product-title"><span>{{ translate('WooCommerce Tables') }}</span><small>{{ translate('Fast, searchable product catalogs') }}</small></div>
-                    <div class="dtgs-overview-product-preview is-products"><span><i></i><b>Classic Tee</b><em>$24</em></span><span><i></i><b>Runner Pro</b><em>$89</em></span></div>
-                    <ul>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Live WooCommerce product data') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Images, descriptions, prices and stock') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Categories, attributes, filters and search') }}</li>
-                        <li><i class="fa fa-check"></i> &#32;{{ translate('Variations, quantities and add to cart') }}</li>
-                    </ul>
-                    <a href="#dtgs-woo-suite">{{ translate('Explore WooCommerce') }} <i class="fa fa-arrow-down"></i></a>
-                </article>
+            {# five tables of the plugin that turn, drawn in the page (no pictures) #}
+            <div class="dtgs-ov-flow" data-dtgs-ov-flow aria-hidden="true">
+                <div class="dtgs-ov-sc is-grid">
+                    <b class="dtgs-ov-sc-t">Project performance</b>
+                    <span class="dtgs-ov-sc-h"><i>Project</i><i>Status</i><i>Revenue</i><i>Growth</i></span>
+                    {% for r in [['Atlas CRM', 'Active', '$24,000', '+24%'], ['Brand system', 'Review', '$18,250', '+12%'], ['Launch site', 'Active', '$15,400', '+32%'], ['Client portal', 'Paused', '$12,750', '-4%'], ['Studio app', 'Active', '$9,600', '+18%']] %}
+                        <span class="dtgs-ov-sc-r"><i>{{ r[0] }}</i><i><u class="is-{{ r[1]|lower }}">{{ r[1] }}</u></i><i>{{ r[2] }}</i><i class="{{ r[3] starts with '-' ? 'is-down' : 'is-up' }}">{{ r[3] }}</i></span>
+                    {% endfor %}
+                </div>
+                <div class="dtgs-ov-sc is-plans">
+                    {% for p in [['Basic', '$9', ''], ['Pro', '$29', 'is-top'], ['Team', '$79', '']] %}
+                        <span class="dtgs-ov-sc-plan{{ p[2] ? ' ' ~ p[2] : '' }}">{% if p[2] %}<em>Most popular</em>{% endif %}<b>{{ p[0] }}</b><strong>{{ p[1] }}<small>/mo</small></strong><i></i><i></i><i></i><u>Choose</u></span>
+                    {% endfor %}
+                </div>
+                <div class="dtgs-ov-sc is-shop">
+                    <b class="dtgs-ov-sc-t">Coffee &amp; tea</b>
+                    {% for p in [['Morning blend', '$14.00', 'pack'], ['Green sencha', '$11.50', 'leaf'], ['Dark roast', '$16.00', 'bean'], ['Chai spice', '$12.00', 'cup']] %}
+                        <span class="dtgs-ov-sc-p"><i class="dtgs-ov-sc-img is-{{ p[2] }}"><svg viewBox="0 0 24 24">{{ prod[p[2]]|raw }}</svg></i><span>{{ p[0] }}<small>In stock</small></span><b>{{ p[1] }}</b><u>Add to cart</u></span>
+                    {% endfor %}
+                </div>
+                <div class="dtgs-ov-sc is-chart">
+                    <b class="dtgs-ov-sc-t">Sales by month</b>
+                    <span class="dtgs-ov-sc-bars">{% for h in [42, 58, 50, 72, 64, 88, 80, 94] %}<i style="height:{{ h }}%"></i>{% endfor %}</span>
+                    <span class="dtgs-ov-sc-axis"><i>Jan</i><i>Mar</i><i>May</i><i>Jul</i></span>
+                </div>
+                <div class="dtgs-ov-sc is-grid is-warm">
+                    <b class="dtgs-ov-sc-t">Weekly classes</b>
+                    <span class="dtgs-ov-sc-h"><i>Class</i><i>Day</i><i>Time</i><i>Seats</i></span>
+                    {% for r in [['Yoga flow', 'Mon', '08:00', '12'], ['Pilates', 'Tue', '18:30', '8'], ['Spin', 'Wed', '07:00', '20'], ['Boxing', 'Thu', '19:00', '10'], ['Stretch', 'Sat', '10:00', '15']] %}
+                        <span class="dtgs-ov-sc-r"><i>{{ r[0] }}</i><i>{{ r[1] }}</i><i>{{ r[2] }}</i><i>{{ r[3] }}</i></span>
+                    {% endfor %}
+                </div>
+                <i class="dtgs-ov-floor"></i>
             </div>
-
-            {% if showProOffer %}
-                {% include '@overview/partials/pro-offer.twig' %}
-            {% endif %}
         </section>
 
-        <section class="dtgs-overview-layout">
-            <div class="dtgs-overview-main">
-                <section id="dtgs-data-suite" class="dtgs-overview-suite is-data-suite">
-                    <div class="dtgs-overview-suite-head">
-                        <div class="dtgs-overview-suite-icon"><i class="fa fa-database"></i></div>
-                        <div><span class="dtgs-overview-pill">Data Tables</span><h2>{{ translate('Publish complex data without making it hard to use.') }}</h2><p>{{ translate('Build comparison tables, reports, directories, schedules, research results, inventories and public datasets in an editor that feels like a spreadsheet.') }}</p></div>
-                    </div>
-                    <div class="dtgs-overview-capability-grid">
-                        <article><i class="fa fa-file-excel-o"></i><h3>{{ translate('Import and export') }}</h3><p>{{ translate('Move data between WordPress and CSV, XLS, XLSX, JSON and PDF. Keep spreadsheet values, formatting, formulas and images where supported.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-cloud-download"></i><h3>{{ translate('Live data sources') }}</h3><p>{{ translate('Connect Google Sheets, SQL queries, WordPress databases and scheduled remote imports. Refresh data automatically instead of rebuilding tables by hand.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-calculator"></i><h3>{{ translate('Spreadsheet formulas') }}</h3><p>{{ translate('Calculate totals, percentages, averages and business metrics directly in cells with spreadsheet-style formulas and reusable table logic.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                        <article><i class="fa fa-bar-chart"></i><h3>{{ translate('Charts and diagrams') }}</h3><p>{{ translate('Turn selected rows and columns into visual charts so trends, comparisons and changes are easier to understand at a glance.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-search"></i><h3>{{ translate('Find the right row fast') }}</h3><p>{{ translate('Give visitors instant search, sorting, pagination, column filters and responsive navigation even when the dataset grows large.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                        <article><i class="fa fa-edit"></i><h3>{{ translate('Frontend editing') }}</h3><p>{{ translate('Let approved users submit or update data from the frontend. Control editable fields, user roles, row removal and change visibility.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-clock-o"></i><h3>{{ translate('Scheduled refresh') }}</h3><p>{{ translate('Keep reports current with automatic Google Sheets, database or remote-source updates on the schedule that fits your workflow.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-mobile"></i><h3>{{ translate('Responsive presentation') }}</h3><p>{{ translate('Choose automatic column hiding, horizontal scroll or responsive stacking and set priorities so essential information stays visible.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                    </div>
-
-                    <div class="dtgs-overview-ai-promo">
-                        <div class="dtgs-overview-ai-copy">
-                            <div class="dtgs-overview-ai-label"><i class="fa fa-bolt"></i> &#32;{{ translate('AI inside · MCP') }}</div>
-                            <h3>{{ translate('Work with your WordPress tables in plain English.') }}</h3>
-                            <p>{{ translate('Connect an MCP-compatible assistant such as ChatGPT, Claude, Gemini, Copilot and others. Your assistant works with the table data stored in WordPress, so you can ask for an answer instead of building another export.') }}</p>
-                            <div class="dtgs-overview-ai-levels">
-                                <div>
-                                    <span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('INCLUDED') }}</span>
-                                    <strong>{{ translate('Read and analyse') }}</strong>
-                                    <small>{{ translate('List tables, summarise rows, calculate averages, find outliers and answer questions about your data with Free or PRO.') }}</small>
-                                </div>
-                                <div>
-                                    <span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span>
-                                    <strong>{{ translate('Create, edit and manage') }}</strong>
-                                    <small>{{ translate('Create tables, update rows, add formulas, change formatting, clean data and run imports or exports by conversation.') }}</small>
-                                </div>
-                            </div>
-                            <div class="dtgs-overview-ai-actions">
-                                <a class="button button-primary" href="https://supsystic.com/documentation/data-table-ai-setup-guide/?utm_source=plugin&amp;utm_medium=overview&amp;utm_campaign=tables_ai" target="_blank" rel="noopener"><i class="fa fa-plug"></i> &#32;{{ translate('Connect AI via MCP') }}</a>
-                                {% if not isPro %}
-                                    <a class="button button-secondary" href="{{ build_pro_url({ 'utm_medium': 'overview', 'utm_campaign': 'tables_ai' }) }}" target="_blank" rel="noopener"><i class="fa fa-magic"></i> &#32;{{ translate('Get AI with PRO') }}</a>
-                                {% endif %}
-                            </div>
-                        </div>
-                        <div class="dtgs-overview-ai-console" aria-hidden="true">
-                            <div class="dtgs-overview-ai-console-head"><span></span><span></span><span></span><b>Data Tables AI</b></div>
-                            <div class="dtgs-overview-ai-message is-user"><small>{# translators: Author of a chat message in the AI example #}{{ translate('You') }}</small><p>{{ translate('Find products below minimum stock and summarise the risk.') }}</p></div>
-                            <div class="dtgs-overview-ai-message is-assistant"><small><i class="fa fa-magic"></i> AI</small><p>{{ translate('12 products are below minimum stock. Four may sell out this week.') }}</p><em><i class="fa fa-check"></i> &#32;{{ translate('Read directly from WordPress') }}</em></div>
-                            <div class="dtgs-overview-ai-message is-user"><small>{# translators: Author of a chat message in the AI example #}{{ translate('You') }}</small><p>{# translators: %s: percentage, e.g. 20% #}{{ translate('Increase their reorder quantity by %s.')|format('20%') }}</p></div>
-                            <div class="dtgs-overview-ai-message is-addon"><small>AI · PRO</small><p>{{ translate('12 rows updated. Reorder quantities were rounded to whole units.') }}</p><em><i class="fa fa-check"></i> &#32;{{ translate('Changes applied') }}</em></div>
-                        </div>
-                    </div>
-                    {% if not isPro %}
-                        <div class="dtgs-overview-suite-upgrade">
-                            <div><strong>{{ translate('Unlock the complete Data Tables toolkit') }}</strong><span>{{ translate('Connect live sources, automate updates, export professional files, build charts and edit data from the frontend.') }}</span></div>
-                            <a class="button dtgs-overview-suite-upgrade-button" href="{{ dataProUrl }}" target="_blank" rel="noopener"><i class="fa fa-star"></i> &#32;{{ translate('Unlock PRO') }}</a>
-                        </div>
-                    {% endif %}
-                </section>
-
-                <section id="dtgs-pricing-suite" class="dtgs-overview-suite is-pricing-suite">
-                    <div class="dtgs-overview-suite-head">
-                        <div class="dtgs-overview-suite-icon"><i class="fa fa-magic"></i></div>
-                        <div><span class="dtgs-overview-pill">{{ translate('Pricing Tables') }}</span><h2>{{ translate('Build an offer visitors can compare and act on.') }}</h2><p>{{ translate('Design complete pricing experiences in a visual canvas, from a simple three-plan comparison to interactive product packages with rich content.') }}</p></div>
-                    </div>
-                    <div class="dtgs-overview-capability-grid">
-                        <article><i class="fa fa-paint-brush"></i><h3>{# translators: %s: number of themes, e.g. 100+ #}{{ translate('%s themes')|format('100+') }}</h3><p>{{ translate('Start from business, seasonal, luxury, gaming, technology and ecommerce designs, then customize colors, typography, spacing and every content block.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-toggle-on"></i><h3>{{ translate('Pricing switcher') }}</h3><p>{{ translate('Present monthly, annual, quarterly or custom variants with buttons, radio controls or a select menu. Each variant keeps independent content and media.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-bolt"></i><h3>{{ translate('AJAX server loading') }}</h3><p>{{ translate('Load the complete pricing table only after a visitor opens it. Keep large offers out of the initial page payload and choose the call-to-action text.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-arrows-alt"></i><h3>{{ translate('Adaptive comparison') }}</h3><p>{{ translate('Plans resize and stack intelligently. Feature descriptions stay paired with their values on tablet and mobile instead of becoming detached columns.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                        <article><i class="fa fa-cubes"></i><h3>{{ translate('Rich content blocks') }}</h3><p>{{ translate('Combine headings, prices, crossed prices, badges, features, icons, images, video, countdowns, buttons and nested content in each plan.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                        <article><i class="fa fa-shopping-basket"></i><h3>{{ translate('WooCommerce actions') }}</h3><p>{{ translate('Attach multiple products, quantities and an optional coupon to a plan button, show the result inline and redirect after a successful add to cart.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                    </div>
-                    {% if not isPro %}
-                        <div class="dtgs-overview-suite-upgrade">
-                            <div><strong>{{ translate('Turn every pricing offer into a conversion experience') }}</strong><span>{# translators: %s: number of themes, e.g. 100+ #}{{ translate('Unlock %s themes, independent pricing variants, AJAX loading and advanced WooCommerce plan actions.')|format('100+') }}</span></div>
-                            <a class="button dtgs-overview-suite-upgrade-button" href="{{ pricingProUrl }}" target="_blank" rel="noopener"><i class="fa fa-star"></i> &#32;{{ translate('Unlock PRO') }}</a>
-                        </div>
-                    {% endif %}
-                </section>
-
-                <section id="dtgs-woo-suite" class="dtgs-overview-suite is-woo-suite">
-                    <div class="dtgs-overview-suite-head">
-                        <div class="dtgs-overview-suite-icon"><i class="fa fa-shopping-bag"></i></div>
-                        <div><span class="dtgs-overview-pill">{{ translate('WooCommerce Product Tables') }}</span><h2>{{ translate('Make a large catalog feel quick and easy to shop.') }}</h2><p>{{ translate('Generate a dynamic product table from WooCommerce and let shoppers compare products, filter the catalog and add the right variation without opening every product page.') }}</p></div>
-                    </div>
-                    <div class="dtgs-overview-capability-grid">
-                        <article><i class="fa fa-refresh"></i><h3>{{ translate('Always-current product data') }}</h3><p>{{ translate('Use live names, SKUs, prices, sale prices, stock, categories, descriptions, images, ratings and custom product attributes.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                        <article><i class="fa fa-filter"></i><h3>{{ translate('Catalog filters') }}</h3><p>{{ translate('Help shoppers narrow results by category, tag, price and attributes such as size, color or brand, with search and column ordering built in.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-picture-o"></i><h3>{{ translate('Visual product rows') }}</h3><p>{{ translate('Combine product thumbnails, galleries, formatted descriptions, badges and purchase controls in a dense layout that remains easy to scan.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-free">{{ translate('FREE') }}</span></article>
-                        <article><i class="fa fa-cart-plus"></i><h3>{{ translate('Faster ordering') }}</h3><p>{{ translate('Expose quantity, variations and add-to-cart actions inside the table so customers can assemble an order with fewer page changes.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-tachometer"></i><h3>{{ translate('Large-catalog performance') }}</h3><p>{{ translate('Use pagination, controlled columns and server-side catalog queries to keep browsing practical as your product range grows.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                        <article><i class="fa fa-sliders"></i><h3>{{ translate('Precise merchandising') }}</h3><p>{{ translate('Select products and categories, choose column order, hide fields, set responsive priorities and shape the catalog around the buying decision.') }}</p><span class="dtgs-overview-tag dtgs-overview-tag-pro">PRO</span></article>
-                    </div>
-                    {% if not isPro %}
-                        <div class="dtgs-overview-suite-upgrade">
-                            <div><strong>{{ translate('Build a faster WooCommerce buying workflow') }}</strong><span>{{ translate('Unlock advanced catalog filters, variations, quantity controls, server-side performance and precise merchandising.') }}</span></div>
-                            <a class="button dtgs-overview-suite-upgrade-button" href="{{ wooProUrl }}" target="_blank" rel="noopener"><i class="fa fa-star"></i> &#32;{{ translate('Unlock PRO') }}</a>
-                        </div>
-                    {% endif %}
-                </section>
-
-                <section class="dtgs-overview-pro-panel">
-                    <div>
-                        <span class="dtgs-overview-pill">{{ isPro ? translate('PRO enabled') : translate('Built for serious data') }}</span>
-                        <h2>{{ isPro ? translate('Everything is ready for your next table.') : translate('Go beyond a static table.') }}</h2>
-                        <p>{# translators: %s: number of designs, e.g. 100+ #}{{ isPro ? translate('Create a table, connect its data source and publish the result from the same workflow.') : translate('PRO brings your data, sales presentation and product catalog into one toolkit: automated sources, professional exports, charts, frontend workflows, %s pricing designs, interactive plan switchers and advanced WooCommerce controls.')|format('100+') }}</p>
-                    </div>
-                    <div class="dtgs-overview-pro-list">
-                        <span><i class="fa fa-check"></i> &#32;{{ translate('Excel, CSV, PDF and JSON workflows') }}</span>
-                        <span><i class="fa fa-check"></i> &#32;{{ translate('Google Sheets, SQL and scheduled updates') }}</span>
-                        <span><i class="fa fa-check"></i> &#32;{{ translate('Charts and frontend data editing') }}</span>
-                        <span><i class="fa fa-check"></i> &#32;{# translators: %s: number of templates, e.g. 100+ #}{{ translate('%s pricing templates and switchers')|format('100+') }}</span>
-                        <span><i class="fa fa-check"></i> &#32;{{ translate('Advanced WooCommerce catalog controls') }}</span>
-                    </div>
-                    {% if not isPro %}
-                        <a class="button button-primary button-hero dtgs-overview-upgrade-cta" href="{{ proUrl }}" target="_blank" rel="noopener"><i class="fa fa-star"></i> &#32;{{ translate('Compare FREE and PRO') }}</a>
-                    {% endif %}
-                </section>
-
-                <section id="dtgs-overview-videos" class="dtgs-overview-video-grid">
-                    <article class="dtgs-overview-card">
-                        <div class="dtgs-overview-card-head"><div><span class="dtgs-overview-pill">{# translators: Small label above a video #}{{ translate('Learn') }}</span><h2>{{ translate('Data Tables tutorial') }}</h2></div></div>
-                        <div class="dtgs-overview-video-frame"><iframe title="{{ translate('Data Tables tutorial') }}" src="https://www.youtube.com/embed/Fa3EI7-oBfc" frameborder="0" allowfullscreen loading="lazy"></iframe></div>
-                    </article>
-                    <article class="dtgs-overview-card">
-                        <div class="dtgs-overview-card-head"><div><span class="dtgs-overview-pill">{# translators: Small label above a video #}{{ translate('Discover') }}</span><h2>{{ translate('Supsystic overview') }}</h2></div></div>
-                        <div class="dtgs-overview-video-frame"><iframe title="{{ translate('Supsystic overview') }}" src="https://www.youtube.com/embed/dKd_9g6JzfU" frameborder="0" allowfullscreen loading="lazy"></iframe></div>
-                    </article>
-                </section>
-
-                <section id="dtgs-overview-server" class="dtgs-overview-card">
-                    <div class="dtgs-overview-card-head"><div><span class="dtgs-overview-pill">{{ translate('Diagnostics') }}</span><h2>{{ translate('Server settings') }}</h2></div><p>{{ translate('Useful environment details for troubleshooting.') }}</p></div>
-                    <div class="dtgs-overview-server-grid">
-                        {% for title, element in serverSettings %}
-                            <div class="dtgs-overview-server-item {{ element.error|default(false) ? 'is-error' : '' }}"><span>{{ translate(title|trim) }}</span><strong>{{ element.value|trim in ['Yes', 'No'] ? translate(element.value|trim) : element.value|trim }}</strong></div>
+        {# ---------------------------------------------------------------- what to make #}
+        <div class="dtgs-ov-h2"><h2>{{ translate('Start with a type') }}</h2></div>
+        <div class="dtgs-ov-types">
+            <a class="dtgs-ov-card dtgs-ov-type" href="#add-directory">
+                <span class="dtgs-ov-pv is-sort" data-dtgs-ov-sort aria-hidden="true">
+                    <span class="dtgs-ov-mt-h"><i>Name</i><i>City</i><i>Score <svg viewBox="0 0 24 24"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg></i></span>
+                    {% for r in [['Ava', 'Lisbon', 92], ['Noah', 'Oslo', 67], ['Mia', 'Rome', 84], ['Leo', 'Kyoto', 73], ['Zoe', 'Lima', 58]] %}
+                        <span class="dtgs-ov-mt-r" data-v="{{ r[2] }}"><i>{{ r[0] }}</i><i>{{ r[1] }}</i><i><b style="width:{{ r[2] }}%"></b>{{ r[2] }}</i></span>
+                    {% endfor %}
+                </span>
+                <h3>{{ kinds.data }}</h3><p>{{ translate('Search, sort and filter any data') }}</p><span class="dtgs-ov-go">{{ arrow }}</span>
+            </a>
+            <a class="dtgs-ov-card dtgs-ov-type" href="#add-report">
+                <span class="dtgs-ov-pv is-report" aria-hidden="true">
+                    <span class="dtgs-ov-rp-bars">{% for h in [38, 62, 48, 80, 66, 92] %}<i style="--h:{{ h }}%"></i>{% endfor %}</span>
+                    <span class="dtgs-ov-rp-line"><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 32 L20 26 L40 29 L60 16 L80 20 L100 8 L120 11"/></svg></span>
+                </span>
+                <h3>{{ translate('Charts and reports') }}</h3><p>{{ translate('Numbers that turn into charts') }}</p><span class="dtgs-ov-go">{{ arrow }}</span>
+            </a>
+            <a class="dtgs-ov-card dtgs-ov-type" href="#add-pricing">
+                <span class="dtgs-ov-pv is-price" data-dtgs-ov-price aria-hidden="true">
+                    <span class="dtgs-ov-pr-sw"><i class="is-on">Monthly</i><i>Yearly</i></span>
+                    <span class="dtgs-ov-pr-cards">
+                        {% for p in [['Basic', 9, 90], ['Pro', 29, 290], ['Team', 79, 790]] %}
+                            <span class="{{ loop.index == 2 ? 'is-top' : '' }}"><b>{{ p[0] }}</b><strong data-m="${{ p[1] }}" data-y="${{ p[2] }}">${{ p[1] }}</strong><i></i><i></i><u></u></span>
                         {% endfor %}
-                    </div>
-                </section>
+                    </span>
+                </span>
+                <h3>{{ kinds.pricing }}</h3><p>{{ translate('Plans with a monthly and yearly switch') }}</p><span class="dtgs-ov-go">{{ arrow }}</span>
+            </a>
+            <a class="dtgs-ov-card dtgs-ov-type" href="#add-woo">
+                <span class="dtgs-ov-pv is-woo" data-dtgs-ov-woo aria-hidden="true">
+                    <span class="dtgs-ov-wo-top"><b>Shop</b><span class="dtgs-ov-wo-cart"><svg viewBox="0 0 24 24"><path d="M6 7h13l-1.4 7.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></svg><b>0</b></span></span>
+                    {% for p in [['Linen shirt', '$39', 'shirt'], ['Canvas bag', '$24', 'bag'], ['Wool cap', '$19', 'cap']] %}
+                        <span class="dtgs-ov-wo-r"><i class="dtgs-ov-sc-img is-{{ p[2] }}"><svg viewBox="0 0 24 24">{{ prod[p[2]]|raw }}</svg></i><span>{{ p[0] }}<small>{{ p[1] }}</small></span><u><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></u></span>
+                    {% endfor %}
+                </span>
+                <h3>{{ translate('WooCommerce table') }}</h3><p>{{ translate('Products with Add to cart in rows') }}</p><span class="dtgs-ov-go">{{ arrow }}</span>
+            </a>
+        </div>
+
+        {# ---------------------------------------------------------------- what was made last #}
+        <div class="dtgs-ov-h2"><h2>{{ translate('Continue editing') }}</h2>{% if recent %}<a href="{{ listUrl|e('html_attr') }}">{{ translate('All tables') }} →</a>{% endif %}</div>
+        {% if recent %}
+            <div class="dtgs-ov-recent">
+                {% for r in recent %}
+                    <a class="dtgs-ov-card dtgs-ov-rc" href="{{ r.edit|e('html_attr') }}">
+                        {% if r.cells %}
+                            <span class="dtgs-ov-th is-cells" aria-hidden="true">{% for line in r.cells %}<span class="{{ loop.first ? 'is-head' : '' }}">{% for c in line %}<i>{{ c }}</i>{% endfor %}</span>{% endfor %}</span>
+                        {% else %}
+                            <span class="dtgs-ov-th is-{{ r.kind }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ icons[r.kind]|raw }}</svg></span>
+                        {% endif %}
+                        <span class="dtgs-ov-rb"><span><b>{{ r.title }}</b><small>{{ kinds[r.kind] }}{{ r.when ? ' · ' ~ r.when : '' }}</small></span><span class="dtgs-ov-ed">{{ translate('Edit') }}</span></span>
+                    </a>
+                {% endfor %}
             </div>
+        {% else %}
+            <a class="dtgs-ov-card dtgs-ov-empty create-table" href="#add"><b>{{ translate('Your tables will show here.') }}</b><span>{{ translate('Make the first one in about a minute.') }}</span></a>
+        {% endif %}
 
-            <aside class="dtgs-overview-sidebar">
-                <section class="dtgs-overview-card dtgs-overview-resource-card">
-                    <span class="dtgs-overview-pill">{{ translate('Resources') }}</span><h2>{{ translate('Useful links') }}</h2>
-                    <a class="dtgs-overview-resource-link dtgs-overview-create-table" href="#add"><i class="fa fa-plus-circle"></i> &#32;{{ translate('Create a new table') }}</a>
-                    <a class="dtgs-overview-resource-link" href="{{ environment.generateUrl('tables') }}"><i class="fa fa-table"></i> &#32;{{ translate('Manage tables') }}</a>
-                    <a class="dtgs-overview-resource-link" href="#dtgs-data-suite"><i class="fa fa-database"></i> &#32;{{ translate('Data Tables features') }}</a>
-                    <a class="dtgs-overview-resource-link" href="#dtgs-pricing-suite"><i class="fa fa-columns"></i> &#32;{{ translate('Pricing Tables features') }}</a>
-                    <a class="dtgs-overview-resource-link" href="#dtgs-woo-suite"><i class="fa fa-shopping-cart"></i> &#32;{{ translate('WooCommerce features') }}</a>
-                    <a class="dtgs-overview-resource-link" href="#dtgs-overview-videos"><i class="fa fa-play"></i> &#32;{{ translate('Video tutorials') }}</a>
-                    <a class="dtgs-overview-resource-link" href="#dtgs-overview-server"><i class="fa fa-cog"></i> &#32;{{ translate('Server settings') }}</a>
-                    <a class="dtgs-overview-resource-link" href="https://supsystic.com/docs/data-tables/" target="_blank" rel="noopener"><i class="fa fa-book"></i> &#32;{{ translate('Documentation') }}</a>
-                    <a class="dtgs-overview-resource-link" href="{{ proUrl }}" target="_blank" rel="noopener"><i class="fa fa-balance-scale"></i> &#32;{{ translate('Compare FREE and PRO') }}</a>
-                </section>
+        {% if showProOffer %}
+            {% include '@overview/partials/pro-offer.twig' %}
+        {% endif %}
 
-                <section class="dtgs-overview-card dtgs-overview-outcome-card">
-                    <span class="dtgs-overview-pill">{{ translate('Popular uses') }}</span><h2>{{ translate('One toolkit, many outcomes') }}</h2>
-                    <ul><li>{{ translate('Product comparisons') }}</li><li>{{ translate('Financial and research reports') }}</li><li>{{ translate('Directories and schedules') }}</li><li>{{ translate('Pricing and subscription plans') }}</li><li>{{ translate('Restaurant and service menus') }}</li><li>{{ translate('Wholesale order forms') }}</li><li>{{ translate('WooCommerce product catalogs') }}</li></ul>
-                </section>
+        {# ---------------------------------------------------------------- what it can do #}
+        <div class="dtgs-ov-h2"><h2>{{ translate('What you can do') }}</h2></div>
+        <div class="dtgs-ov-hl">
+            <a class="dtgs-ov-card" href="{{ listUrl|e('html_attr') }}">
+                <span class="dtgs-ov-im is-sheet" aria-hidden="true">
+                    <span class="dtgs-ov-fx"><b>fx</b><code>=SUM(C2:C5)</code></span>
+                    <span class="dtgs-ov-sh">{% for r in [['', 'A', 'B', 'C'], ['1', 'Item', 'Qty', 'Total'], ['2', 'Paper', '12', '$36'], ['3', 'Ink', '4', '$52'], ['4', 'Pens', '30', '$45'], ['5', '', 'Sum', '$133']] %}<span class="{{ loop.first ? 'is-cols' : '' }}{{ loop.last ? ' is-sum' : '' }}">{% for c in r %}<i>{{ c }}</i>{% endfor %}</span>{% endfor %}</span>
+                </span>
+                <span class="dtgs-ov-hb"><h3>{{ translate('Spreadsheet editor') }}</h3><p>{{ translate('Formulas, formats and merged cells.') }}</p></span>
+            </a>
+            <a class="dtgs-ov-card" href="{{ listUrl|e('html_attr') }}">
+                <span class="dtgs-ov-im is-ai" aria-hidden="true">
+                    <span class="dtgs-ov-ai-q">{{ translate('Add a column with the price in euros') }}</span>
+                    <span class="dtgs-ov-ai-a"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg>{{ translate('Done: 24 rows updated.') }}</span>
+                </span>
+                <span class="dtgs-ov-hb"><h3>{{ translate('AI assistant') }}</h3><p>{{ translate('Ask for a table in your own language.') }}</p></span>
+            </a>
+            <a class="dtgs-ov-card" href="#add-own">
+                <span class="dtgs-ov-im is-sync" aria-hidden="true">
+                    <span class="dtgs-ov-sy-src"><i></i><i></i><i></i></span>
+                    <span class="dtgs-ov-sy-ic"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></span>
+                    <span class="dtgs-ov-sy-dst"><i></i><i></i><i></i></span>
+                </span>
+                <span class="dtgs-ov-hb"><h3>{{ translate('Live data') }}{% if not isPro %} <span class="dtgs-ov-pro">PRO</span>{% endif %}</h3><p>{{ translate('Google Sheets, databases and files stay in sync.') }}</p></span>
+            </a>
+            <a class="dtgs-ov-card" href="#add-pricing">
+                <span class="dtgs-ov-im is-themes" aria-hidden="true">{% for t in ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] %}<i class="is-{{ t }}"><b></b><s></s><u></u></i>{% endfor %}</span>
+                <span class="dtgs-ov-hb"><h3>{{ translate('100+ pricing designs') }}{% if not isPro %} <span class="dtgs-ov-pro">PRO</span>{% endif %}</h3><p>{{ isPro ? translate('Pick one, then make it yours.') : translate('3 designs are free.') }}</p></span>
+            </a>
+        </div>
 
-                <section id="dtgs-overview-support" class="dtgs-overview-card dtgs-overview-support-card">
-                    <span class="dtgs-overview-pill">{{ translate('Support') }}</span><h2>{{ translate('Need help with a table?') }}</h2><p>{{ translate('Send us your question, issue or feature request. The Supsystic support team will help you choose the right setup.') }}</p>
-                    <a class="button button-primary" href="https://supsystic.com/contact-us/" target="_blank" rel="noopener"><i class="fa fa-life-ring"></i> &#32;{{ translate('Contact support') }}</a>
-                </section>
-            </aside>
-        </section>
+        {# ---------------------------------------------------------------- help #}
+        <div class="dtgs-ov-help">
+            <a class="dtgs-ov-card" href="https://supsystic.com/docs/data-tables/?utm_source=plugin&amp;utm_medium=overview&amp;utm_campaign=tables" target="_blank" rel="noopener"><span class="dtgs-ov-ic"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg></span><span><b>{{ translate('Guides') }}</b><small>{{ translate('Step by step') }}</small></span></a>
+            {% if isPro %}
+                <a class="dtgs-ov-card" href="https://supsystic.com/contact-us/?utm_source=plugin&amp;utm_medium=overview&amp;utm_campaign=tables" target="_blank" rel="noopener"><span class="dtgs-ov-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><span><b>{{ translate('Support') }}</b><small>{{ translate('Chat with our team') }}</small></span></a>
+            {% else %}
+                <a class="dtgs-ov-card" href="https://wordpress.org/support/plugin/data-tables-generator-by-supsystic/" target="_blank" rel="noopener"><span class="dtgs-ov-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><span><b>{{ translate('Support') }}</b><small>{{ translate('Forum on WordPress.org') }}</small></span></a>
+            {% endif %}
+            <a class="dtgs-ov-card" href="https://wordpress.org/support/plugin/data-tables-generator-by-supsystic/reviews/#new-post" target="_blank" rel="noopener"><span class="dtgs-ov-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.3l5.9-.9z"/></svg></span><span><b>{{ translate('Rate us') }}</b><small>{{ translate('It helps a lot') }}</small></span></a>
+            <button type="button" class="dtgs-ov-card dtgs-ov-newsbtn" data-dtgs-ov-news aria-haspopup="dialog"><span class="dtgs-ov-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span><b>{{ translate("What's new") }}</b>{# translators: %s: version number #}<small>{{ translate('Version %s')|format(environment.config.get('plugin_version')) }}</small></span></button>
+            <button type="button" class="dtgs-ov-card dtgs-ov-sys{{ serverIssues ? ' is-warn' : '' }}" data-dtgs-ov-sys aria-expanded="false" aria-controls="dtgs-ov-server">
+                <span class="dtgs-ov-ok">{{ serverIssues ? '!' : '✓' }}</span>{{ serverText }}
+            </button>
+        </div>
+        {# What's new: the Changelog of readme.txt, the newest version open, the earlier ones under it #}
+        {% if changelog %}
+            {% set latest = changelog|first %}
+            <dialog class="dtgs-ov-news" data-dtgs-ov-news-box aria-labelledby="dtgs-ov-news-title">
+                <div class="dtgs-ov-news-head">
+                    <span class="dtgs-ov-chip is-pro"><span class="dtgs-ov-dot"></span>{{ translate('Version %s')|format(latest.version) }}{{ latest.date ? ' · ' ~ latest.date : '' }}</span>
+                    <h2 id="dtgs-ov-news-title" tabindex="-1" autofocus>{{ translate("What's new") }}</h2>
+                    <button type="button" class="dtgs-ov-news-x" data-dtgs-ov-news-close aria-label="{{ translate('Close')|e('html_attr') }}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                </div>
+                <div class="dtgs-ov-news-body">
+                    <ul class="dtgs-ov-news-list">
+                        {% for item in latest.items %}<li>{% if item.tag %}<i class="is-{{ item.key }}">{{ item.tag }}</i>{% endif %}<span>{{ item.text }}</span></li>{% endfor %}
+                    </ul>
+                    {% if changelog|length > 1 %}
+                        <h3>{{ translate('Earlier versions') }}</h3>
+                        {% for v in changelog|slice(1, 12) %}
+                            <details class="dtgs-ov-news-old">
+                                <summary><b>{{ v.version }}</b><small>{{ v.date }}</small></summary>
+                                <ul class="dtgs-ov-news-list">
+                                    {% for item in v.items %}<li>{% if item.tag %}<i class="is-{{ item.key }}">{{ item.tag }}</i>{% endif %}<span>{{ item.text }}</span></li>{% endfor %}
+                                </ul>
+                            </details>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </dialog>
+        {% endif %}
+        <div class="dtgs-ov-card dtgs-ov-server" id="dtgs-ov-server" hidden>
+            {% for title, element in serverSettings %}
+                <div class="{{ element.error|default(false) ? 'is-error' : '' }}"><span>{{ title|trim }}</span><b>{{ element.value|trim }}</b></div>
+            {% endfor %}
+        </div>
     </div>
 {% endblock %}

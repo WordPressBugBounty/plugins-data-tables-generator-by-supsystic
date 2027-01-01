@@ -92,6 +92,9 @@
 .sup-pr .sup-pr-bndl-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #52bac5); box-shadow: 0 0 0 3px rgba(255, 255, 255, .06); }
 .sup-pr .sup-pr-bndl-chip.is-current { background: rgba(255, 190, 43, .14); border-color: rgba(255, 190, 43, .65); color: #fff; }
 .sup-pr .sup-pr-bndl-chip.is-current::after { content: "this plugin"; margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 190, 43, .22); color: #ffd36b; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; }
+.sup-pr .sup-pr-bndl-chip.is-wide { flex: 1 1 100%; align-items: flex-start; white-space: normal; line-height: 1.35; }
+.sup-pr .sup-pr-bndl-chip.is-wide::before { flex: none; margin-top: 4px; }
+.sup-pr .sup-pr-bndl-chip.is-wide b { color: #ffbe2b; font-weight: 800; }
 .sup-pr .sup-pr-bndl-safe { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 12.5px; line-height: 1.3; color: #8fa3b8; }
 .sup-pr .sup-pr-bndl-safe svg { flex: 0 0 16px; width: 16px; height: 16px; color: #52bac5; }
 .sup-pr .sup-pr-bndl-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }

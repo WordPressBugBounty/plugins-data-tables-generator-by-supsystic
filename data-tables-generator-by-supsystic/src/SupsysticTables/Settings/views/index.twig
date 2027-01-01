@@ -72,7 +72,7 @@
 								<input type="checkbox" id="stb-gs-editor-pagination" name="settings[editor_pagination]" {% if settings.editor_pagination == 'on' %} checked {% endif %}>
 							</div>
 						</div>
-						<div class="stb-gs-row stb-gs-sub stb-gs-pagination-dependent table-option">
+						<div class="stb-gs-row stb-gs-pagination-dependent stb-gs-rows-per-page table-option">
 							<div class="setting-description">
 								<label for="settings_editor_pagination_rows">{{ environment.translate('rows per page') }}</label>
 							</div>
@@ -80,7 +80,7 @@
 								<input type="text" class="stb-gs-number" name="settings[editor_pagination_rows]" id="settings_editor_pagination_rows" value="{{ settings.editor_pagination_rows | default('500') }}" />
 							</div>
 						</div>
-						<div class="stb-gs-row stb-gs-stacked stb-gs-pagination-dependent table-pagination-save-option table-option">
+						<div class="stb-gs-row stb-gs-pagination-dependent table-pagination-save-option table-option">
 							<div class="setting-description">
 								<label for="stb-gs-save-mode">{{ environment.translate('Save on Page Switch (Editor Pagination)') }}</label>
 								{{ tooltip.icon(environment.translate('When Pagination in Editor is on and you switch to another page of rows, decide what should happen to your unsaved changes on the page you are leaving.'), 'top', true) }}
@@ -91,7 +91,15 @@
 									<option value="confirm" {% if settings.editor_pagination_save_mode == 'confirm' %} selected {% endif %}>{{ environment.translate('Ask before switching pages (popup)') }}</option>
 									<option value="autosave" {% if settings.editor_pagination_save_mode == 'autosave' %} selected {% endif %}>{{ environment.translate('Save automatically, no popup') }}</option>
 								</select>
-								<select name="settings[editor_pagination_save_algorithm]" aria-label="{{ environment.translate('What to save') }}">
+							</div>
+						</div>
+						{# What to save on a page switch: a row of its own, as every other option #}
+						<div class="stb-gs-row stb-gs-pagination-dependent table-pagination-save-option table-option">
+							<div class="setting-description">
+								<label for="stb-gs-save-algorithm">{{ environment.translate('What to save') }}</label>
+							</div>
+							<div class="setting-control">
+								<select id="stb-gs-save-algorithm" name="settings[editor_pagination_save_algorithm]">
 									<option value="partial" {% if settings.editor_pagination_save_algorithm == 'partial' %} selected {% endif %}>{{ environment.translate('Save only this page - Recommended') }}</option>
 									<option value="full" {% if (settings.editor_pagination_save_algorithm | default('full')) == 'full' %} selected {% endif %}>{{ environment.translate('Full table resave (safe, but can take much longer for large tables)') }}</option>
 								</select>

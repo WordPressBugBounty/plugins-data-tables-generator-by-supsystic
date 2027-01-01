@@ -27,7 +27,7 @@ class SupsysticTables
 
     $menuSlug = 'supsystic-tables';
     $pluginPath = dirname(dirname(__FILE__));
-    $environment = new RscDtgs_Environment('st', '1.18.3', $pluginPath);
+    $environment = new RscDtgs_Environment('st', '1.19.0', $pluginPath);
 
     /* Configure */
     $environment->configure([
@@ -61,12 +61,8 @@ class SupsysticTables
       'plugin_db_update' => true,
       'revision_key' => '_supsystic_tables_rev',
       'revision' => 65,
-      // The old Promo "welcome aboard" interstitial (vendor/Rsc/Mvc/Module::handle())
-      // is retired; forcing this true keeps that interception permanently
-      // disabled. resolveDefaultModule() below is what shows new users an
-      // Overview landing now.
+      // No welcome interstitial: vendor/Rsc/Mvc/Module::handle() shows the module itself
       'welcome_page_was_showed' => 1,
-      'promo_controller' => 'SupsysticTables_Promo_Controller',
     ]);
 
     $this->environment = $environment;
@@ -76,12 +72,12 @@ class SupsysticTables
   /**
    * Decides which module renders when the plugin's own menu link is opened
    * with no ?module= in the URL. On a brand new install this shows the
-   * Overview page exactly once (welcome aboard); every visit after that
+   * Overview page exactly once; every visit after that
    * lands straight on the Tables list. SupsysticTables_Core_Module::update()
    * marks 'supsystic_tbl_default_page_visited' for us whenever it detects
    * this is an existing site upgrading rather than a genuinely fresh
    * install, so reaching this point with the option still unset means:
-   * show the welcome once.
+   * show the Overview once.
    *
    * @return string
    */
@@ -94,10 +90,6 @@ class SupsysticTables
     }
 
     update_option('supsystic_tbl_default_page_visited', 1);
-    // The welcome page opens the table wizard (see SupsysticTables_Wizard_Module)
-    if (!defined('SUPSYSTIC_TBL_WELCOME_LANDING')) {
-      define('SUPSYSTIC_TBL_WELCOME_LANDING', true);
-    }
 
     return 'overview';
   }
@@ -434,7 +426,7 @@ class SupsysticTables
       } while (count($siteIds) === 100);
     } else {
       $this->createSchema();
-      // First activation on this site: the next admin page takes people to the table wizard
+      // First activation on this site: the next admin page takes people to the Overview page
       if (!get_option('supsystic_tbl_default_page_visited', false)) {
         update_option('supsystic_tbl_wizard_welcome', 1);
       }

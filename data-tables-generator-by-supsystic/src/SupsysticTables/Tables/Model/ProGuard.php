@@ -142,7 +142,7 @@ class SupsysticTables_Tables_Model_ProGuard extends SupsysticTables_Core_BaseMod
     $location = untrailingslashit(plugin_dir_url(dirname(__FILE__))) . '/assets';
     $version = $this->environment->getConfig()->get('plugin_version') . '-guard-2';
 
-    wp_enqueue_style('supsystic-tables-pro-guard-css', $location . '/css/tables.pro-guard.css', [], $version);
+    wp_enqueue_style('supsystic-tables-pro-guard-css', $location . '/css/tables.pro-guard.css', [], $version . '-gl1');
     wp_enqueue_script('supsystic-tables-pro-guard-js', $location . '/js/tables.pro-guard.js', ['jquery'], $version, true);
   }
 }

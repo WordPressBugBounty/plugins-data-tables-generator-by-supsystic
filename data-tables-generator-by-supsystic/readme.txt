@@ -4,7 +4,7 @@ Tags: table, datatable, table builder, spreadsheet, product table
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.3
+Stable tag: 1.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,8 +69,8 @@ Paste data straight from any spreadsheet in the free plugin. Pro brings data in 
 
 * Import from CSV, Excel (XLSX and XLS), JSON and Google Sheets
 * Auto-update from Google Sheets on a schedule
-* Scheduled imports from FTP and SFTP servers
-* Tables built from MySQL, PostgreSQL and SQLite queries
+* Scheduled imports from FTP and FTPS servers
+* Tables built from MySQL and PostgreSQL databases and SQL queries
 * Export to CSV, Excel (XLS and XLSX), JSON and PDF, or print with your logo
 * Export buttons for your visitors on the front end
 
@@ -92,11 +92,11 @@ With Pro, logged-in users or selected roles can update a table right on the page
 
 = Charts and graphs =
 
-With Pro, turn table rows into any of 29 chart types that update when the data changes: bars, lines, pies, radar, bubbles, gauges, waterfalls, geo maps, 3D charts and more.
+With Pro, turn table rows into any of 25+ chart types that update when the data changes: bars, lines, pies, radar, bubbles, gauges, waterfalls, geo maps, 3D charts and more.
 
 = WooCommerce product tables =
 
-When WooCommerce is active, the table wizard offers a dedicated WooCommerce Product Table. Assign your products, sort the columns and choose a loader to turn the catalogue into a searchable product list.
+When WooCommerce is active, the table wizard offers a dedicated WooCommerce Product Table. Assign your products, sort the columns and choose a loader to turn the catalogue into a searchable product list. Five ready designs are free: Paper, Ocean, Botanical, Sandstone and Graphite.
 
 = Pricing tables =
 
@@ -142,7 +142,7 @@ Besides import, export, auto-update, front-end editing and charts, Pro adds:
 * Conditional formatting that colours cells by value
 * Collapsible rows, tooltips and an image lightbox
 * Table history to restore an earlier version
-* WooCommerce product table filters, categories, design templates and export
+* WooCommerce product table filters, categories, 110+ more designs and export
 * Monthly and yearly price switch for pricing tables
 * Control over which user roles can manage tables
 * Create and edit tables with AI assistants
@@ -206,7 +206,7 @@ Yes. There is a native Elementor widget, and the shortcode works in Divi, WPBake
 
 = Can I build a WooCommerce product table? =
 
-Yes. When WooCommerce is active, choose WooCommerce Product Table in the table wizard and assign your products. Pro adds category and attribute filters, design templates and export.
+Yes. When WooCommerce is active, choose WooCommerce Product Table in the table wizard and assign your products. Five designs are free. Pro adds category and attribute filters, 110+ more designs and export.
 
 = Can I create a pricing table? =
 
@@ -222,7 +222,7 @@ Yes, with Pro: front-end editing for logged-in users or chosen roles, and export
 
 = Can a table update itself automatically? =
 
-Yes, with Pro. Connect a Google Sheet, an FTP or SFTP file, or a MySQL, PostgreSQL or SQLite query, and the table refreshes on a schedule instead of being imported again by hand.
+Yes, with Pro. Connect a Google Sheet, a file on an FTP or FTPS server, or a MySQL or PostgreSQL database, and the table refreshes on a schedule instead of being imported again by hand.
 
 = Which file formats can I import and export? =
 
@@ -241,23 +241,40 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 1. Table Wizard: answer a few questions and get a finished table with sample data, a design and the right settings in about a minute.
 2. A data table on your site and on a phone: search, sorting, column filters, photos and totals.
 3. Smart column filters: dropdowns, multi-select, buttons, number ranges and date pickers, set up in one click.
-4. The spreadsheet editor: paste from Excel or Google Sheets, then add formulas, colors, merged cells and images.
-5. 110 ready-made table designs.
-6. 29 chart and diagram types built from your table data.
-7. The chart window: select your cells, pick a type and see a live preview.
-8. WooCommerce product table with add to cart, quantities and buying several products at once.
-9. 120 WooCommerce table designs with a live preview on desktop, tablet and phone.
-10. A pricing table that loads on click and switches between monthly and yearly prices.
-11. 105 pricing table themes.
-12. The visual pricing table builder with drag-and-drop blocks.
-13. The Source tab keeps a table in sync with Google Sheets, a database or an FTP file.
-14. Table History: every signed-in user gets a personal copy of the table.
-15. The AI tab connects ChatGPT, Claude, Gemini, Copilot and other assistants to your tables.
-16. Settings with clear tabs, quick search and a live preview.
+4. Server-side processing: a table of 50,000 rows pages, searches and sorts as fast as a small one.
+5. The spreadsheet editor: formulas, merged cells, fonts, colors, number formats and comments. Paste from Excel or Google Sheets.
+6. Conditional formatting: rules color cells by their value or text.
+7. 110+ ready-made table designs with striped rows, hover and borders.
+8. 25+ chart types from Google Charts and Chart.js, built from your table data.
+9. Pricing tables in 100+ themes with a monthly / yearly switch.
+10. The visual pricing table builder with drag-and-drop blocks.
+11. WooCommerce product table: photos that open large, quantities, Add to cart and buying several products at once.
+12. 120+ WooCommerce table designs with a live preview.
+13. Live data: keep a table in sync with Google Sheets, a database or an FTP file, and connect AI assistants.
+14. The AI tab connects ChatGPT, Claude, Gemini, Copilot and other assistants to your tables.
+15. A light or dark workspace: the Overview, the table wizard and the editor.
+16. Tables, pricing tables and product tables on phones.
 
 == Changelog ==
 
 = 2026 =
+
+= 1.19.0 — December 30, 2026 =
+
+* New: a redesigned admin: a clean top bar with the table shortcode, a side menu and a light or dark look. Your tables and settings stay as they are.
+* New: the Overview page: what's new, your tables at a glance, the tables you edited last and a quick start for every table type.
+* New: five WooCommerce product table designs are free: Paper, Ocean, Botanical, Sandstone and Graphite.
+* New: product photos in WooCommerce product tables open large on a click, with zoom, on computers and phones. The Thumbnail column gets an Image size (Small or Large) and follows the column alignment.
+* Improved: after activation the plugin opens the Overview page, with no welcome screen or guided tour.
+* Improved: WooCommerce product table buttons (View Checkout, Add selected to cart, Add to cart) are one height with centered text, and the rows-per-page arrow no longer covers the number.
+* Improved: the table editor: the shortcode in the top bar, a tidy icon toolbar and compact font lists.
+* Improved: copy a table's shortcode or PHP code from the table list in one click.
+* Improved: drag and drop a file into the import windows.
+* Improved: the table editor settings show one option per row.
+* Fixed: a backslash (\) in a cell no longer empties its row when the table is saved, and a quote in a conditional formatting rule no longer stops the save: table rows, columns, history and rules are saved with proper escaping.
+* Fixed: the guided wizard reads pasted data with double quotes, backslashes or line breaks (it said "The answers of the wizard could not be read").
+* Removed: the Contact Form button of the table editor toolbar. Buttons already in your tables keep working.
+* Security: safer preparation of Contact Form buttons in table cells on the site.
 
 = 1.18.3 — December 25, 2026 =
 

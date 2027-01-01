@@ -30,7 +30,7 @@ class SupsysticTables_Importcompetitor_Module extends SupsysticTables_Core_BaseM
       return;
     }
     $url = untrailingslashit(plugin_dir_url(__FILE__)) . '/assets';
-    $version = $this->getEnvironment()->getConfig()->get('plugin_version') . '-import-3';
+    $version = $this->getEnvironment()->getConfig()->get('plugin_version') . '-import-3-gl1';
     wp_enqueue_style('supsystic-tables-import-competitor-css', $url . '/css/importcompetitor.css', [], $version);
     wp_enqueue_script('supsystic-tables-import-competitor-js', $url . '/js/importcompetitor.js', ['jquery', 'tables-core'], $version, true);
 
@@ -42,13 +42,13 @@ class SupsysticTables_Importcompetitor_Module extends SupsysticTables_Core_BaseM
   }
 
   /**
-   * The offer does not get in the way of work on a table or of the welcome wizard.
+   * The offer does not get in the way of work on a table.
    */
   private function isOfferPage()
   {
     $action = isset($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
 
-    return $action !== 'view' && !isset($_GET['welcome']);
+    return $action !== 'view';
   }
 
   private function getManager()

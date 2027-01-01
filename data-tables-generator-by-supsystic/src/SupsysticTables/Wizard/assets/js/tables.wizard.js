@@ -8,8 +8,7 @@
     hover = {},
     previousFocus = null,
     loading = false,
-    renderedStep = null,
-    isWelcome = !!(window.STB_WIZARD && window.STB_WIZARD.welcome);
+    renderedStep = null;
 
   /* ---- Helpers ---- */
 
@@ -743,8 +742,7 @@
       return renderPricingCards();
     }
     if (kind === 'woo') {
-      var wooPalette = cfg.isPro || state.step === 'design' ? activePalette() : cfg.palettes.paper;
-      return renderWooTable(wooPalette);
+      return renderWooTable(activePalette());
     }
     var content = hover.dataset ? getContent(hover.dataset) : getContent(),
       palette = activePalette();
@@ -814,9 +812,7 @@
   }
 
   function stepGoal() {
-    var html = isWelcome && !state.goal
-      ? '<header class="stbw-heading stbw-welcome"><span class="stbw-kicker"><i class="fa fa-hand-peace-o" aria-hidden="true"></i> ' + esc(t('Welcome aboard!')) + '</span><h2 tabindex="-1">' + esc(t('Let\'s build your first table')) + '</h2><p>' + esc(t('Pick what you need. We prepare the data, the design and the settings, and you can change all of it later.')) + '</p></header>'
-      : heading(t('What do you want to build?'), t('Pick what you need. We prepare the data, the design and the settings, and you can change all of it later.'));
+    var html = heading(t('What do you want to build?'), t('Pick what you need. We prepare the data, the design and the settings, and you can change all of it later.'));
 
     html += '<div class="stbw-grid stbw-goals">';
     keys(cfg.goals).forEach(function (key) {
@@ -900,7 +896,7 @@
     var palette = cfg.palettes[key],
       selected = state.palette === key,
       trying = state.tryPalette === key,
-      locked = isLocked(palette) || (goalKind() === 'woo' && !cfg.isPro);
+      locked = isLocked(palette);
     return '<button type="button" class="stbw-swatch' + (selected ? ' is-selected' : '') + (trying ? ' is-trying' : '') + '" data-act="palette" data-key="' + esc(key) + '" data-hover="palette" aria-pressed="' + (selected ? 'true' : 'false') + '" style="' + paletteVars(palette) + '">' +
       '<span class="stbw-swatch-art"><i class="h"></i><i class="r"></i><i class="r s"></i><i class="r"></i><b></b></span><span class="stbw-swatch-name">' + esc(palette.name) + '</span>' + (locked ? '<span class="stbw-lock" aria-label="PRO"><i class="fa fa-lock" aria-hidden="true"></i></span>' : '') + '<span class="stbw-tick" aria-hidden="true"><i class="fa fa-check"></i></span></button>';
   }
@@ -920,8 +916,7 @@
         }
         return (!state.paletteTone || palette.tone === state.paletteTone) && (!state.paletteCollection || palette.collection === state.paletteCollection);
       }),
-      isWoo = goalKind() === 'woo',
-      html = heading(t('Pick the look'), isWoo && !cfg.isPro ? t('Custom designs of product tables are part of PRO. Hover a palette to try it on your products.') : t('Move over a palette to try it on your table. One click applies it.'));
+      html = heading(t('Pick the look'), t('Move over a palette to try it on your table. One click applies it.'));
 
     html += '<div class="stbw-filters"><div class="stbw-chips" role="group">';
     [['', t('All')], ['light', t('Light')], ['dark', t('Dark')]].forEach(function (tone) {
@@ -1215,7 +1210,7 @@
       return '<span></span><button type="button" class="stbw-btn stbw-btn-primary" data-act="mode-create"><span>' + esc(t('Create and open the editor')) + '</span><i class="fa fa-arrow-right" aria-hidden="true"></i></button>';
     }
     if (state.step === 'goal') {
-      html += isWelcome ? '<button type="button" class="stbw-btn stbw-btn-ghost" data-act="close">' + esc(t('Skip for now')) + '</button>' : '<span></span>';
+      html += '<span></span>';
       html += state.goal ? '<button type="button" class="stbw-btn stbw-btn-primary" data-act="next"><span>' + esc(t('Continue')) + '</span><i class="fa fa-arrow-right" aria-hidden="true"></i></button>' : '<span class="stbw-foot-hint">' + esc(t('It takes about a minute')) + '</span>';
       return html;
     }
@@ -1614,7 +1609,7 @@
     },
     palette: function (key) {
       var palette = cfg.palettes[key],
-        locked = isLocked(palette) || (goalKind() === 'woo' && !cfg.isPro);
+        locked = isLocked(palette);
       if (locked) {
         state.tryPalette = key;
         state.notice = dtgsTf('%s is part of PRO', palette.name);
@@ -1867,7 +1862,7 @@
 
   function buildRoot() {
     $root = $(
-      '<div class="stbw" id="stb-wizard" role="dialog" aria-modal="true" aria-label="' + esc(t('Add new table')) + '">' +
+      '<div class="stbw dtgs-ui" id="stb-wizard" role="dialog" aria-modal="true" aria-label="' + esc(t('Add new table')) + '">' +
         '<div class="stbw-shell">' +
           '<aside class="stbw-rail"><div class="stbw-brand"><span class="stbw-logo"><i class="fa fa-table" aria-hidden="true"></i></span><div><strong>' + esc(t('Table Wizard')) + '</strong><small>Data Tables by Supsystic</small></div></div><div class="stbw-rail-body"></div></aside>' +
           '<main class="stbw-main"><header class="stbw-top"><div class="stbw-modes" role="group" aria-label="' + esc(t('How do you want to start?')) + '">' +
@@ -1978,10 +1973,6 @@
       })
       .trigger('hashchange');
 
-    // The first visit to the welcome page opens the wizard by itself
-    if (isWelcome && !/^#add(-[a-z]+)?$/.test(window.location.hash)) {
-      open();
-    }
     openRequestedTab();
   });
 })(window.jQuery, window, document);

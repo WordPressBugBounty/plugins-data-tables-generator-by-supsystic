@@ -36,14 +36,14 @@ class SupsysticTables_Pricingimport_Module extends SupsysticTables_Core_BaseModu
   {
     $url = untrailingslashit(plugin_dir_url(__FILE__)) . '/assets';
     $version = $this->getEnvironment()->getConfig()->get('plugin_version') . '-pti-4';
-    wp_enqueue_style('supsystic-tables-pricing-import', $url . '/css/pricingimport.css', [], $version);
+    wp_enqueue_style('supsystic-tables-pricing-import', $url . '/css/pricingimport.css', [], $version . '-gl1');
     wp_enqueue_script('supsystic-tables-pricing-import', $url . '/js/pricingimport.js', ['jquery', 'tables-core'], $version, true);
   }
 
   public function addSettingsAssets()
   {
     $url = untrailingslashit(plugin_dir_url(__FILE__)) . '/assets';
-    wp_enqueue_style('supsystic-tables-pricing-import-card', $url . '/css/settings-card.css', [], $this->getEnvironment()->getConfig()->get('plugin_version') . '-pti-1');
+    wp_enqueue_style('supsystic-tables-pricing-import-card', $url . '/css/settings-card.css', [], $this->getEnvironment()->getConfig()->get('plugin_version') . '-pti-1-gl1');
   }
 
   /**

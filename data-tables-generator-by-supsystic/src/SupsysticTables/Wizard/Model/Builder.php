@@ -602,11 +602,12 @@ class SupsysticTables_Wizard_Model_Builder extends SupsysticTables_Core_BaseMode
       $settings['_filter_price_show_slider_present'] = '1';
       $settings['filter_price_show_inputs'] = !empty($tools['filterPrice']) ? 'on' : '';
       $settings['filter_price_show_slider'] = !empty($tools['filterPrice']) ? 'on' : '';
-      $palettes = $module->getWooClassicPalettes();
-      $paletteKey = isset($answers['palette']) ? (string) $answers['palette'] : '';
-      if (isset($palettes[$paletteKey])) {
-        $settings['design'] = array_merge($palettes[$paletteKey]['design'], ['enabled' => 'on']);
-      }
+    }
+    // The free version applies the free palettes only
+    $palettes = $module->getWooClassicPalettes();
+    $paletteKey = isset($answers['palette']) ? (string) $answers['palette'] : '';
+    if (isset($palettes[$paletteKey]) && ($isPro || empty($palettes[$paletteKey]['pro']))) {
+      $settings['design'] = $module->getWooPaletteDesign($paletteKey);
     }
     $wooSettings = $module->getController()->sanitizeWizardSettings($settings);
 

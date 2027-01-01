@@ -1,10 +1,10 @@
 /* Review request card at the top of the plugin pages */
 .dtgs-review {
-  --dtgs-review-navy: #263546;
-  --dtgs-review-teal: #149b93;
-  --dtgs-review-cyan: #4ae8ea;
-  --dtgs-review-text: #52627a;
-  --dtgs-review-line: #e2e8f0;
+  --dtgs-review-navy: var(--dtgs-ui-ink, #13202e);
+  --dtgs-review-teal: var(--dtgs-ui-accent, #0e8a93);
+  --dtgs-review-cyan: #2bc4c6;
+  --dtgs-review-text: var(--dtgs-ui-text, #334155);
+  --dtgs-review-line: var(--dtgs-ui-line, #e2e8f0);
   --dtgs-review-star: #ffb900;
   position: relative;
   display: flex;
@@ -15,10 +15,10 @@
   padding: 22px 56px 22px 22px;
   overflow: hidden;
   box-sizing: border-box;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   border: 1px solid var(--dtgs-review-line);
   border-radius: 14px;
-  box-shadow: 0 14px 34px -24px rgba(38, 53, 70, .55), 0 1px 2px rgba(38, 53, 70, .06);
+  box-shadow: 0 14px 34px -24px rgba(15, 23, 42, .55), 0 1px 2px rgba(15, 23, 42, .06);
   font-size: 14px;
   line-height: 1.5;
   color: var(--dtgs-review-navy);
@@ -40,7 +40,7 @@
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(74, 232, 234, .16) 0%, rgba(74, 232, 234, 0) 68%);
+  background: radial-gradient(circle, rgba(43, 196, 198, .14) 0%, rgba(43, 196, 198, 0) 68%);
   pointer-events: none;
 }
 
@@ -51,7 +51,7 @@
   top: 0;
   bottom: 0;
   width: 4px;
-  background: linear-gradient(180deg, var(--dtgs-review-cyan), var(--dtgs-review-teal));
+  background: linear-gradient(180deg, #2bc4c6, #0b7f88);
 }
 
 .dtgs-review *,
@@ -79,8 +79,8 @@
   height: 72px;
   margin-left: 4px;
   border-radius: 20px;
-  background: linear-gradient(140deg, var(--dtgs-review-cyan) 0%, var(--dtgs-review-teal) 62%, #0f7f79 100%);
-  box-shadow: 0 10px 22px -12px rgba(20, 155, 147, .9);
+  background: var(--dtgs-ui-gear, linear-gradient(135deg, #2bc4c6 0%, #0b7f88 100%));
+  box-shadow: 0 10px 22px -12px rgba(11, 127, 136, .8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,8 +97,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--dtgs-review-navy);
-  border: 3px solid #fff;
+  background: var(--dtgs-ui-accent, #0e8a93);
+  border: 3px solid var(--dtgs-ui-card, #fff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -183,7 +183,7 @@
 
 .dtgs-review .dtgs-review-inline-link:hover,
 .dtgs-review .dtgs-review-inline-link:focus {
-  color: #0f7f79;
+  color: var(--dtgs-ui-accent-ink, #0b6e75);
   text-decoration: underline;
 }
 
@@ -210,9 +210,9 @@
   min-height: 38px;
   margin: 0;
   padding: 8px 18px;
-  border: 1px solid #cdd6e1;
+  border: 1px solid var(--dtgs-review-line);
   border-radius: 9px;
-  background: #fff;
+  background: var(--dtgs-ui-card, #fff);
   box-shadow: none;
   font: inherit;
   font-size: 14px;
@@ -225,24 +225,24 @@
 }
 
 .dtgs-review .dtgs-review-btn:hover {
-  border-color: #aebbc9;
-  background: #f6f8fb;
-  color: var(--dtgs-review-navy);
+  border-color: var(--dtgs-review-teal);
+  background: var(--dtgs-ui-surface, #f8fafc);
+  color: var(--dtgs-review-teal);
   transform: translateY(-1px);
 }
 
 .dtgs-review .dtgs-review-btn.is-primary {
-  border-color: var(--dtgs-review-navy);
-  background: var(--dtgs-review-navy);
+  border-color: var(--dtgs-ui-main, #0b7f88);
+  background: var(--dtgs-ui-main, #0b7f88);
   color: #fff;
-  box-shadow: 0 8px 18px -10px rgba(38, 53, 70, .9);
+  box-shadow: 0 8px 18px -10px rgba(11, 127, 136, .7);
 }
 
 .dtgs-review .dtgs-review-btn.is-primary:hover {
-  border-color: #17222e;
-  background: #17222e;
+  border-color: var(--dtgs-ui-main-hover, #0b6b73);
+  background: var(--dtgs-ui-main-hover, #0b6b73);
   color: #fff;
-  box-shadow: 0 10px 20px -10px rgba(38, 53, 70, .95);
+  box-shadow: 0 10px 20px -10px rgba(11, 127, 136, .8);
 }
 
 .dtgs-review .dtgs-review-link {
@@ -286,7 +286,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #8a97a8;
+  color: var(--dtgs-ui-faint, #94a3b8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -295,7 +295,7 @@
 }
 
 .dtgs-review .dtgs-review-close:hover {
-  background: #f1f4f8;
+  background: var(--dtgs-ui-surface-2, #f1f5f9);
   color: var(--dtgs-review-navy);
 }
 
@@ -418,4 +418,22 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- The dark look: the tokens do the rest; the text rules of the dark pages must not take the teal of the
+   eyebrow and the white of the main button ---------- */
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] .supsystic-container .dtgs-review p.dtgs-review-eyebrow {
+  color: var(--dtgs-review-teal);
+}
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] .supsystic-container .dtgs-review a.dtgs-review-btn.is-primary {
+  color: #fff;
+}
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] .supsystic-container .dtgs-review a.dtgs-review-link {
+  color: var(--dtgs-review-text);
+}
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] .supsystic-container .dtgs-review a.dtgs-review-link:hover {
+  color: var(--dtgs-review-navy);
+}
+#wpbody .supsystic-plugin[data-dtgs-theme='dark'] .dtgs-review {
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, .7);
 }

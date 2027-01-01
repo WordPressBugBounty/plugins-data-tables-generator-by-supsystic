@@ -25,6 +25,20 @@
   padding:calc(var(--stb-cellPadding) * .65);
 }
 
+/* Phones (one column with labels): the label on the line of the value, with the cell padding of the design */
+.stb-classic-design table.oneColumnWithLabels tr:not(.haveMergedCell) td:before {
+  top:var(--stb-cellPadding);
+  left:var(--stb-cellPadding);
+  line-height:var(--stb-lineHeight);
+  color:var(--stb-labelColor);
+  font-weight:var(--stb-headerWeight);
+}
+
+.stb-classic-design table.supsystic-table.compact.oneColumnWithLabels tr:not(.haveMergedCell) td:before {
+  top:calc(var(--stb-cellPadding) * .65);
+  left:calc(var(--stb-cellPadding) * .65);
+}
+
 .stb-classic-design table.supsystic-table thead th,.stb-classic-design table.supsystic-table tfoot th,table.stb-classic-table th {
   font-weight:var(--stb-headerWeight);
 }
@@ -135,6 +149,13 @@
 .stb-classic-design .dataTables_length select {
   margin:0 6px;
   min-width:64px;
+}
+
+/* Themes that make every select a block (Hello Elementor and others) put "Show", the list and "entries" on three lines.
+   Only the select changes: the label stays as it was, so on other themes the row looks exactly as before. */
+.stb-classic-design .dataTables_length select {
+  display:inline-block;
+  width:auto;
 }
 
 .stb-classic-design .dataTables_filter,.stb-classic-design .dataTables_length {

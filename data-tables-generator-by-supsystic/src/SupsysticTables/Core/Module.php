@@ -147,7 +147,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     $ui->add($ui->createStyle('jquery-contextmenu')->setHookName($dynamicHookName)->setModuleSource($this, 'css/lib/jquery.contextMenu.min.css')->setVersion('2.6.4'));
 
     /* Core script with common functions in supsystic.Tables namespace */
-    $ui->add($ui->createScript('tables-core')->setHookName($dynamicHookName)->setModuleSource($this, 'js/core.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-layout-3-cf6-i18n'));
+    $ui->add($ui->createScript('tables-core')->setHookName($dynamicHookName)->setModuleSource($this, 'js/core.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-layout-3-cf6-i18n-h1-cfs2'));
 
     add_action('wp_enqueue_scripts', [$this, 'enquieAjaxUrl'], 999);
     add_action($dynamicHookName, [$this, 'addCommonPluginData'], 999);
@@ -155,7 +155,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     add_action($dynamicHookName, [$this, 'loadDataTablesNonces'], 1);
 
 
-    $ui->add($ui->createStyle('supsystic-tables-base')->setHookName($hookName)->setModuleSource($this, 'css/base.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-shared-shell-7'));
+    $ui->add($ui->createStyle('supsystic-tables-base')->setHookName($hookName)->setModuleSource($this, 'css/base.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-shared-shell-8'));
 
     /* Tooltipster */
     $ui->add($ui->createStyle('tables-tooltipster')->setHookName($hookName)->setModuleSource($this, 'css/tooltipster.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion));
@@ -181,7 +181,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
 
     $ui->add($ui->createStyle('supsystic-font-awesome')->setHookName($hookName)->setLocalSource('css/libraries/fontawesome/font-awesome.min.css')->setCachingAllowed($cachingAllowed)->setVersion('4.7.0'));
 
-    $ui->add($ui->createStyle('tables-ui-styles')->setHookName($hookName)->setLocalSource('css/supsystic-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-rtl-1'));
+    $ui->add($ui->createStyle('tables-ui-styles')->setHookName($hookName)->setLocalSource('css/supsystic-ui.css')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-rtl-1-gl2'));
 
     $ui->add($ui->createScript('tables-ui')->setHookName($hookName)->setLocalSource('js/supsystic.ui.js')->addDependency('jquery')->setCachingAllowed($cachingAllowed)->setVersion($pluginVersion . '-toggles-1'));
 
@@ -480,7 +480,7 @@ class SupsysticTables_Core_Module extends SupsysticTables_Core_BaseModule
     if (version_compare($oldVersion, $currentVersion) === -1) {
       if ($oldVersion !== false) {
         // Existing site updating, not a fresh install - skip the one-time
-        // Overview welcome landing (see SupsysticTables::resolveDefaultModule()).
+        // Overview landing of a new install (see SupsysticTables::resolveDefaultModule()).
         update_option('supsystic_tbl_default_page_visited', 1);
       }
 
